@@ -1,0 +1,19 @@
+.pageTransition {
+  position: relative;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 100vh;
+
+  min-height: 100dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageTransition {
+    animation: none;
+
+    transition: none;
+  }
+}

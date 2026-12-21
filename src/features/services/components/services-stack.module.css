@@ -1,0 +1,112 @@
+.explorer {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  gap: 24px;
+  isolation: isolate;
+}
+
+.stackItem {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 110px;
+}
+
+.cardLayer {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  transform-origin: center top;
+}
+
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    gap: 0;
+  }
+
+  .stackItem {
+    position: sticky;
+    top: calc(100px + var(--stack-index, 0) * 6px);
+    z-index: calc(var(--stack-index, 0) + 1);
+    scroll-margin-top: 0;
+  }
+}
+
+@media (max-width: 1023px), (max-height: 599px) {
+  .stack {
+    gap: 24px;
+  }
+
+  .stackItem {
+    position: relative;
+    top: auto;
+    scroll-margin-top: 110px;
+  }
+}
+
+@media (max-width: 767px) {
+  .stack {
+    gap: 20px;
+  }
+
+  .stackItem {
+    scroll-margin-top: 100px;
+  }
+
+  .cardLayer {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stackItem {
+    position: relative;
+    top: auto;
+  }
+
+  .cardLayer {
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+.mobileControls { display:none; }
+@media (max-width:767px) {
+ .mobileControls { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:20px; flex-wrap:wrap; }
+ .mobileControls button { display:grid; place-items:center; width:44px; height:44px; border:1px solid #35484D; border-radius:50%; background:#141D20; color:#F4EFE8; }
+ .mobileDots { display:flex; }
+ .mobileDots button { width:32px; border:0; background:transparent; }
+ .mobileDots span { width:6px; height:6px; border-radius:10px; background:#617174; }
+ .mobileDots button[aria-current="true"] span { width:18px; background:#E8845C; }
+ .mobileStatus { flex-basis:100%; text-align:center; font-size:11px; color:#93A3A5; }
+}
+
+
+/* YA-006-H5-START */
+
+@media (max-width: 767px) {
+
+  .mobileControls {
+    margin-top: 12px;
+    margin-bottom: 0;
+    padding: 0;
+    gap: 6px;
+  }
+
+  .mobileStatus {
+    margin: 0;
+    padding: 0;
+    line-height: 1.2;
+  }
+}
+
+/* YA-006-H5-END */

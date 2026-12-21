@@ -1,0 +1,41 @@
+﻿[data-work-section] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  scroll-margin-top: 100px;
+}
+
+[data-work-section] [data-work-results] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-work-section] [data-work-project-media] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-work-section] [data-project-comparison] {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  [data-work-section] {
+    scroll-margin-top: 84px;
+  }
+}
+
+@media (pointer: coarse), (hover: none),
+       (max-width: 1023px) {
+  [data-project-hover-preview] {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-project-hover-preview] {
+    display: none !important;
+  }
+}

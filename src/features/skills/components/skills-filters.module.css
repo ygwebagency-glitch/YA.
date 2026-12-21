@@ -1,0 +1,181 @@
+﻿.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 28px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid #35484d;
+  border-radius: 999px;
+  background: #141d20;
+  color: #93a3a5;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease,
+    transform 180ms ease;
+}
+
+.filterButton:hover:not(:disabled) {
+  color: #f4efe8;
+  border-color: #e8845c;
+}
+
+.filterButton[data-active="true"] {
+  border-color: #e8845c;
+  background: #e8845c;
+  color: #1a0c06;
+}
+
+.filterButton[data-active="true"]:hover {
+  color: #1a0c06;
+  background: #f29d78;
+}
+
+.filterButton:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.filterButton:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 4px;
+}
+
+.filterButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.activeDot {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  transition: opacity 250ms ease;
+}
+
+.filterButton[data-active="true"] .activeDot {
+  opacity: 1;
+}
+
+.filterLabel {
+  line-height: 1.2;
+}
+
+.filterCount {
+  color: #93a3a5;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.filterButton[data-active="true"] .filterCount {
+  color: #1a0c06;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #223034;
+}
+
+.statusLabel {
+  color: #93a3a5;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.counterNumber {
+  color: #e8845c;
+  font-family: var(--font-mono), monospace;
+  font-size: 20px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.counterLabel {
+  color: #93a3a5;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+@media (max-width: 767px) {
+  .filters {
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .filterGroup {
+    gap: 8px;
+  }
+
+  .filterButton {
+    min-height: 44px;
+    gap: 7px;
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+
+  .statusRow {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .statusLabel,
+  .counterLabel {
+    font-size: 9px;
+  }
+
+  .counterNumber {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterButton,
+  .activeDot {
+    transition: none;
+  }
+
+  .filterButton:active:not(:disabled) {
+    transform: none;
+  }
+}

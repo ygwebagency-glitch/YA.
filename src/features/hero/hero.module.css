@@ -1,0 +1,2175 @@
+/* =========================================
+   YA. PORTFOLIO
+   HERO — DESIGN B9
+   MIDNIGHT COPPER
+========================================= */
+
+.hero {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  padding-top: 144px;
+  padding-bottom: 80px;
+
+  background: var(--ya-bg);
+
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* =========================================
+   BACKGROUND SYSTEM
+========================================= */
+
+.background {
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backgroundGrid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(147, 163, 165, 0.16) 0.7px,
+      transparent 0.9px
+    );
+
+  background-size: 28px 28px;
+
+  opacity: 0.45;
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #000 5%,
+      transparent 80%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse at 50% 45%,
+      #000 5%,
+      transparent 80%
+    );
+}
+
+.backgroundGlow {
+  position: absolute;
+
+  top: 30%;
+  left: 50%;
+
+  width: min(1100px, 100%);
+  height: 680px;
+
+  transform: translateX(-50%);
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(232, 132, 92, 0.13) 0%,
+      rgba(201, 106, 67, 0.055) 35%,
+      transparent 72%
+    );
+}
+
+.backgroundVignette {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(11, 16, 18, 0.6) 0%,
+      transparent 30%,
+      transparent 75%,
+      var(--ya-bg) 100%
+    );
+}
+
+/* =========================================
+   HERO CONTAINER
+========================================= */
+
+.container {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1440px;
+
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  max-width: 1100px;
+
+  margin-inline: auto;
+
+  text-align: center;
+}
+
+/* =========================================
+   AVAILABILITY PILL
+========================================= */
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 34px;
+  padding: 7px 14px;
+
+  border: 1px solid rgba(232, 132, 92, 0.25);
+  border-radius: 9999px;
+
+  background: rgba(232, 132, 92, 0.065);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+
+  color: var(--ya-accent-light);
+}
+
+.availabilityIndicator {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+}
+
+.availabilityDot {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+
+  box-shadow:
+    0 0 10px rgba(232, 132, 92, 0.45);
+}
+
+.availabilityPulse {
+  position: absolute;
+  inset: 0;
+
+  border: 1px solid var(--ya-accent);
+  border-radius: 50%;
+
+  animation:
+    availabilityPulse 2.8s ease-out infinite;
+}
+
+.availabilityLabel {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+@keyframes availabilityPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.8;
+  }
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   PREMIUM HERO TYPOGRAPHY
+========================================= */
+
+.headline {
+  width: 100%;
+
+  margin: 25px 0 0;
+
+  color: var(--ya-text);
+
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 6.1vw, 96px);
+  font-weight: 700;
+
+  line-height: 1.045;
+  letter-spacing: -0.06em;
+}
+
+.headlineLine {
+  display: block;
+}
+
+.headlineAccent {
+  color: var(--ya-accent);
+
+  background: var(--ya-gradient-brand);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  width: 100%;
+  max-width: 580px;
+
+  margin: 25px auto 0;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+
+  line-height: 1.75;
+  letter-spacing: -0.01em;
+
+  text-wrap: pretty;
+}
+
+/* =========================================
+   CTA BUTTON SYSTEM
+========================================= */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-top: 30px;
+}
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 52px;
+
+  padding: 14px 25px;
+
+  border: 1px solid transparent;
+  border-radius: 9999px;
+
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.4;
+
+  text-decoration: none;
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 250ms ease;
+}
+
+.primaryButton {
+  min-width: 174px;
+
+  background: var(--ya-gradient-brand);
+
+  color: var(--ya-on-accent);
+
+  box-shadow:
+    0 5px 20px rgba(232, 132, 92, 0.12);
+}
+
+.secondaryButton {
+  min-width: 138px;
+
+  border-color: var(--ya-border-strong);
+
+  background: rgba(20, 29, 32, 0.65);
+
+  color: var(--ya-text);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.buttonInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  pointer-events: none;
+}
+
+.buttonIcon {
+  flex-shrink: 0;
+
+  width: 17px;
+  height: 17px;
+
+  transition: transform 250ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primaryButton:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 8px 28px rgba(232, 132, 92, 0.24);
+  }
+
+  .secondaryButton:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--ya-accent);
+
+    background: var(--ya-surface-elevated);
+  }
+
+  .primaryButton:hover .buttonIcon,
+  .secondaryButton:hover .buttonIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.primaryButton:active,
+.secondaryButton:active {
+  transform: scale(0.98);
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .hero {
+    padding-top: 165px;
+  }
+
+  .headline {
+    font-size: 96px;
+  }
+
+  .description {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .hero {
+    padding-top: 132px;
+  }
+
+  .headline {
+    font-size: clamp(48px, 6.3vw, 76px);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 64px;
+  }
+
+  .container {
+    padding-inline: 24px;
+  }
+
+  .headline {
+    font-size: clamp(44px, 6.6vw, 68px);
+  }
+
+  .description {
+    max-width: 540px;
+    font-size: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .hero {
+    min-height: 100svh;
+
+    padding-top: 108px;
+    padding-bottom: 48px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .content {
+    align-items: flex-start;
+
+    text-align: left;
+  }
+
+  .availability {
+    min-height: 30px;
+    padding: 6px 11px;
+
+    gap: 7px;
+  }
+
+  .availabilityLabel {
+    font-size: 10px;
+  }
+
+  .headline {
+    margin-top: 23px;
+
+    font-size: clamp(36px, 10.5vw, 52px);
+
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  .headlineLine {
+    display: inline;
+  }
+
+  .headlineLine + .headlineLine::before {
+    content: " ";
+  }
+
+  .description {
+    max-width: 100%;
+
+    margin: 19px 0 0;
+
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .actions {
+    flex-direction: column;
+
+    align-items: stretch;
+
+    width: 100%;
+
+    gap: 10px;
+    margin-top: 25px;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+
+    min-height: 50px;
+
+    font-size: 13px;
+  }
+
+  .backgroundGrid {
+    background-size: 22px 22px;
+  }
+
+  .backgroundGlow {
+    top: 28%;
+
+    width: 100%;
+    height: 450px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 374px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .headline {
+    font-size: 35px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .availabilityPulse {
+    animation: none;
+    opacity: 0;
+  }
+
+  .primaryButton,
+  .secondaryButton,
+  .buttonIcon {
+    transition: none;
+  }
+
+  .primaryButton:hover,
+  .secondaryButton:hover,
+  .primaryButton:active,
+  .secondaryButton:active,
+  .primaryButton:hover .buttonIcon,
+  .secondaryButton:hover .buttonIcon {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   DESIGN 004-C
+   INTERACTIVE STOREFRONT STACK
+========================================= */
+
+.storeStack {
+  position: relative;
+
+  width: 100%;
+  max-width: 1320px;
+
+  margin: 58px auto 0;
+
+  isolation: isolate;
+}
+
+.stackGlow {
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: 100%;
+  height: 100%;
+
+  transform: translateX(-50%);
+
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(232, 132, 92, 0.16),
+    rgba(201, 106, 67, 0.045) 45%,
+    transparent 72%
+  );
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Desktop 3D stage */
+
+.desktopStack {
+  position: relative;
+
+  width: 100%;
+
+  perspective: 1400px;
+}
+
+.stackStage {
+  position: relative;
+
+  width: 100%;
+  height: clamp(290px, 35vw, 490px);
+
+  transform-style: preserve-3d;
+  transform-origin: center center;
+}
+
+.storePosition {
+  position: absolute;
+
+  top: 0;
+  left: 50%;
+
+  width: min(46%, 620px);
+
+  transform: translateX(-50%);
+
+  transform-origin: center center;
+
+  will-change: transform;
+}
+
+.storePosition[data-active="true"] {
+  z-index: 5;
+}
+
+/* Browser card */
+
+.storeCard {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  padding: 0;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 12px;
+
+  background: var(--ya-surface);
+
+  color: var(--ya-text);
+
+  text-align: left;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.35);
+
+  transition:
+    transform 350ms var(--ya-ease),
+    border-color 350ms ease,
+    box-shadow 350ms ease;
+}
+
+.storeCardActive {
+  border-color: rgba(232, 132, 92, 0.65);
+
+  box-shadow:
+    0 0 0 1px rgba(232, 132, 92, 0.1),
+    0 24px 65px rgba(0, 0, 0, 0.5),
+    0 0 45px rgba(232, 132, 92, 0.08);
+}
+
+.storeCard:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .storeCard:hover {
+    transform: translateY(-12px);
+
+    border-color: var(--ya-accent);
+
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(232, 132, 92, 0.1);
+  }
+}
+
+/* Browser header */
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  min-height: 34px;
+  padding: 8px 12px;
+
+  border-bottom: 1px solid var(--ya-border);
+
+  background: var(--ya-bg-alt);
+}
+
+.browserDots {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  flex-shrink: 0;
+}
+
+.browserDots > span {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--ya-text-subtle);
+}
+
+.browserDots > span:nth-child(1) {
+  background: #f0616d;
+}
+
+.browserDots > span:nth-child(2) {
+  background: #ffc857;
+}
+
+.browserDots > span:nth-child(3) {
+  background: #6fcf97;
+}
+
+.browserAddress {
+  flex: 1;
+  min-width: 0;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+
+  text-align: center;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.browserSpacer {
+  flex-shrink: 0;
+  width: 28px;
+}
+
+/* Storefront screenshot */
+
+.storeImage {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+
+  aspect-ratio: 16 / 10;
+
+  background: var(--ya-surface-elevated);
+
+  overflow: hidden;
+}
+
+.storeScreenshot {
+  object-fit: cover;
+  object-position: top center;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Missing image fallback */
+
+.storePlaceholder {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 12px;
+  padding: 7%;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(232, 132, 92, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      var(--ya-surface-elevated),
+      var(--ya-bg)
+    );
+}
+
+.placeholderLabel {
+  color: var(--ya-accent);
+
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 0.8vw, 11px);
+
+  letter-spacing: 0.12em;
+}
+
+.placeholderTitle {
+  color: var(--ya-text);
+
+  font-family: var(--font-heading);
+  font-size: clamp(20px, 3vw, 42px);
+  font-weight: 700;
+
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.placeholderCategory {
+  color: var(--ya-text-muted);
+
+  font-size: 11px;
+}
+
+.placeholderGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+
+  margin-top: 12px;
+}
+
+.placeholderGrid > span {
+  height: clamp(28px, 5vw, 70px);
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 6px;
+
+  background: rgba(147, 163, 165, 0.035);
+}
+
+/* Card footer */
+
+.storeCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  min-height: 40px;
+  padding: 10px 14px;
+
+  border-top: 1px solid var(--ya-border);
+
+  background: var(--ya-surface);
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.storeCategory {
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+/* Carousel controls */
+
+.stackControls {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  margin-top: 18px;
+}
+
+.stackArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 50%;
+
+  background: var(--ya-surface);
+
+  color: var(--ya-text-muted);
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.stackArrow:hover {
+  border-color: var(--ya-accent);
+
+  background: var(--ya-surface-elevated);
+
+  color: var(--ya-accent);
+}
+
+.stackPagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 2px;
+}
+
+.paginationButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 24px;
+  min-height: 36px;
+
+  padding: 8px 5px;
+
+  border: 0;
+
+  background: transparent;
+}
+
+.paginationDot {
+  display: block;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 9999px;
+
+  background: var(--ya-text-subtle);
+
+  transition:
+    width 300ms var(--ya-ease),
+    background 300ms ease;
+}
+
+.paginationDotActive {
+  width: 22px;
+
+  background: var(--ya-accent);
+}
+
+.stackCaption {
+  margin-top: 10px;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* Mobile Embla carousel */
+
+.mobileStack {
+  display: none;
+}
+
+.emblaViewport {
+  width: 100%;
+
+  overflow: hidden;
+}
+
+.emblaContainer {
+  display: flex;
+
+  touch-action: pan-y pinch-zoom;
+}
+
+.emblaSlide {
+  flex: 0 0 85%;
+
+  min-width: 0;
+
+  padding-inline: 6px;
+  padding-block: 8px 18px;
+}
+
+/* Laptop */
+
+@media (max-width: 1199px) {
+  .storeStack {
+    margin-top: 48px;
+  }
+
+  .stackStage {
+    height: clamp(300px, 36vw, 440px);
+  }
+
+  .storePosition {
+    width: 46%;
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 768px)
+  and (max-width: 1023px) {
+
+  .storeStack {
+    margin-top: 44px;
+  }
+
+  .stackStage {
+    height: 340px;
+  }
+
+  .browserBar {
+    min-height: 28px;
+    padding: 6px 8px;
+  }
+
+  .storeCardFooter {
+    min-height: 34px;
+    padding: 8px 10px;
+  }
+
+  .storeCategory {
+    display: none;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .storeStack {
+    width: calc(100% + 40px);
+
+    max-width: none;
+
+    margin-top: 32px;
+    margin-inline: -20px;
+  }
+
+  .desktopStack {
+    display: none;
+  }
+
+  .mobileStack {
+    display: block;
+  }
+
+  .storeCard {
+    border-radius: 10px;
+  }
+
+  .browserBar {
+    min-height: 28px;
+
+    padding: 6px 9px;
+  }
+
+  .browserDots {
+    gap: 4px;
+  }
+
+  .browserDots > span {
+    width: 5px;
+    height: 5px;
+  }
+
+  .browserAddress {
+    font-size: 8px;
+  }
+
+  .storeCardFooter {
+    min-height: 36px;
+
+    padding: 8px 10px;
+
+    font-size: 10px;
+  }
+
+  .storeCategory {
+    font-size: 8px;
+  }
+
+  .stackControls {
+    gap: 10px;
+
+    margin-top: 0;
+  }
+
+  .stackArrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .paginationButton {
+    min-height: 44px;
+  }
+
+  .stackCaption {
+    margin-top: 8px;
+
+    font-size: 9px;
+  }
+
+  .placeholderTitle {
+    font-size: clamp(22px, 6vw, 36px);
+  }
+
+  .placeholderGrid > span {
+    height: 40px;
+  }
+}
+
+@media (max-width: 374px) {
+  .storeStack {
+    width: calc(100% + 32px);
+
+    margin-inline: -16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .storeCard,
+  .stackArrow,
+  .paginationDot {
+    transition: none;
+  }
+
+  .storeCard:hover {
+    transform: none;
+  }
+
+  .storePosition {
+    will-change: auto;
+  }
+}
+
+/* =========================================
+   HERO STACK — VISUAL LAYERING FIX
+========================================= */
+
+.desktopStack {
+  perspective: 1800px;
+  isolation: isolate;
+}
+
+.stackStage {
+  transform-style: flat;
+  isolation: isolate;
+}
+
+.storePosition {
+  width: min(40%, 580px);
+  opacity: 1;
+  isolation: isolate;
+  transform-style: flat;
+  backface-visibility: hidden;
+}
+
+.storePosition[data-active="true"] {
+  z-index: 10;
+}
+
+.storeCard {
+  background: #141d20;
+  opacity: 1;
+  isolation: isolate;
+  backface-visibility: hidden;
+}
+
+.browserBar {
+  background: #0f1619;
+}
+
+.storeImage {
+  background: #141d20;
+}
+
+.storeCardFooter {
+  background: #141d20;
+}
+
+.storePlaceholder {
+  background:
+    radial-gradient(
+      ellipse at 85% 15%,
+      rgba(232, 132, 92, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      #1a2528,
+      #0b1012
+    );
+}
+
+@media (min-width: 768px) {
+  .stackStage {
+    height: clamp(260px, 32vw, 445px);
+  }
+}
+
+@media (min-width: 768px)
+  and (max-width: 1023px) {
+  .storePosition {
+    width: 42%;
+  }
+
+  .stackStage {
+    height: 300px;
+  }
+}
+
+
+/* =========================================
+   DESIGN 004-D
+   PREMIUM FLOATING TECHNOLOGY BADGES
+========================================= */
+
+.floatingBadges {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 410px;
+
+  z-index: 11;
+
+  pointer-events: none;
+}
+
+.badgePosition {
+  position: absolute;
+
+  width: max-content;
+
+  transform-origin: center;
+}
+
+.floatingBadge {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-height: 45px;
+  padding: 9px 15px;
+
+  border: 1px solid rgba(147, 163, 165, 0.23);
+  border-radius: 9999px;
+
+  background: linear-gradient(
+    145deg,
+    #1a2528,
+    #0f1619
+  );
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  color: var(--ya-text);
+}
+
+.badgeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  color: var(--ya-accent);
+}
+
+.badgeIcon svg {
+  display: block;
+
+  width: 19px;
+  height: 19px;
+}
+
+.badgeIcon[data-icon="shopify"] svg {
+  width: 23px;
+  height: 23px;
+}
+
+.badgePosition[data-badge-id="ebay"] .floatingBadge {
+  gap: 8px;
+}
+
+.badgeIcon[data-icon="ebay"] {
+  width: 16px;
+  height: 16px;
+}
+
+.badgeIcon[data-icon="ebay"] svg {
+  width: 16px;
+  height: 16px;
+}
+
+.badgeText {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.badgeLabel {
+  color: var(--ya-text);
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  white-space: nowrap;
+}
+
+.badgeValue {
+  color: var(--ya-accent-light);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+
+  line-height: 1.2;
+}
+
+/* =========================================
+   INDIVIDUAL BADGE POSITIONS
+========================================= */
+
+.badgePosition[data-badge-id="shopify"] {
+  top: 14px;
+  left: 5%;
+
+  transform: rotate(-7deg);
+}
+
+.badgePosition[data-badge-id="liquid"] {
+  top: 245px;
+  left: 6%;
+
+  transform: rotate(5deg);
+}
+
+.badgePosition[data-badge-id="ebay"] {
+  top: 8px;
+  right: 5%;
+
+  transform: rotate(6deg);
+}
+
+.badgePosition[data-badge-id="speed"] {
+  top: 240px;
+  right: 6%;
+
+  transform: rotate(-5deg);
+}
+
+.badgePosition[data-badge-id="mobile"] {
+  top: 340px;
+  right: 12%;
+
+  transform: rotate(4deg);
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .badgePosition[data-badge-id="shopify"] {
+    left: 3%;
+  }
+
+  .badgePosition[data-badge-id="liquid"] {
+    left: 4%;
+  }
+
+  .badgePosition[data-badge-id="ebay"] {
+    right: 3%;
+  }
+
+  .badgePosition[data-badge-id="speed"] {
+    right: 4%;
+  }
+}
+
+/* =========================================
+   STANDARD DESKTOP
+========================================= */
+
+@media (min-width: 1200px)
+  and (max-width: 1439px) {
+
+  .floatingBadge {
+    min-height: 40px;
+
+    gap: 7px;
+    padding: 7px 11px;
+  }
+
+  .badgeLabel {
+    font-size: 11px;
+  }
+
+  .badgePosition[data-badge-id="shopify"] {
+    left: 3%;
+  }
+
+  .badgePosition[data-badge-id="liquid"] {
+    left: 3%;
+  }
+
+  .badgePosition[data-badge-id="ebay"] {
+    right: 3%;
+  }
+
+  .badgePosition[data-badge-id="speed"] {
+    right: 3%;
+  }
+
+  .badgePosition[data-badge-id="mobile"] {
+    right: 7%;
+  }
+}
+
+/* =========================================
+   LAPTOP AND TABLET
+========================================= */
+
+@media (max-width: 1199px) {
+  .floatingBadges {
+    position: relative;
+
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    height: auto;
+
+    gap: 8px;
+    margin-top: 25px;
+  }
+
+  .badgePosition[data-badge-id] {
+    position: relative;
+
+    inset: auto;
+
+    transform: none;
+  }
+
+  .floatingBadge {
+    min-height: 34px;
+
+    gap: 6px;
+    padding: 6px 10px;
+
+    box-shadow: none;
+  }
+
+  .badgeIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .badgeIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .badgeIcon[data-icon="shopify"] svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .badgeLabel {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .floatingBadges {
+    justify-content: flex-start;
+
+    gap: 7px;
+
+    margin-top: 20px;
+  }
+
+  .floatingBadge {
+    min-height: 31px;
+
+    gap: 5px;
+    padding: 5px 9px;
+
+    border-color: var(--ya-border);
+  }
+
+  .badgeIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .badgeIcon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .badgeLabel {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingBadge {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* =========================================
+   DESIGN 004-D V2
+   BALANCED SMOOTH FLOATING BADGES
+========================================= */
+
+.floatingBadges {
+  pointer-events: none;
+}
+
+.badgePosition[data-badge-id] {
+  transform: none;
+  width: max-content;
+}
+
+.badgeMotion {
+  display: block;
+  position: relative;
+
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.floatingBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 10px 15px;
+
+  border: 1px solid rgba(147, 163, 165, 0.22);
+  border-radius: 9999px;
+
+  background: linear-gradient(
+    145deg,
+    #1a2528,
+    #0f1619
+  );
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  transform: none;
+  animation: none;
+  transition: none;
+
+  backface-visibility: hidden;
+}
+
+.badgeText {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 2px;
+
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.badgeLabel {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1.4;
+  white-space: nowrap;
+
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.badgeIcon,
+.badgeIcon svg,
+.badgeValue {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* =========================================
+   SMOOTH CONTINUOUS FLOAT
+========================================= */
+
+@keyframes yaBadgeFloatSmooth {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================================
+   SYMMETRICAL DESKTOP POSITIONS
+========================================= */
+
+@media (min-width: 1200px) {
+  .floatingBadges {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 410px;
+  }
+
+  .badgePosition[data-badge-id] {
+    position: absolute;
+    transform: none;
+  }
+
+  .badgePosition[data-badge-id="shopify"] {
+    top: 24px;
+    left: 5%;
+    right: auto;
+  }
+
+  .badgePosition[data-badge-id="ebay"] {
+    top: 24px;
+    right: 5%;
+    left: auto;
+  }
+
+  .badgePosition[data-badge-id="liquid"] {
+    top: 185px;
+    left: 3%;
+    right: auto;
+  }
+
+  .badgePosition[data-badge-id="speed"] {
+    top: 185px;
+    right: 3%;
+    left: auto;
+  }
+
+  .badgePosition[data-badge-id="custom-themes"] {
+    top: 340px;
+    left: 7%;
+    right: auto;
+  }
+
+  .badgePosition[data-badge-id="mobile"] {
+    top: 340px;
+    right: 7%;
+    left: auto;
+  }
+}
+
+/* =========================================
+   DESKTOP ANIMATION
+========================================= */
+
+@media (min-width: 1200px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .badgeMotion {
+    animation:
+      yaBadgeFloatSmooth 6s ease-in-out infinite;
+
+    will-change: transform;
+  }
+
+  .badgePosition[data-badge-id="shopify"]
+  .badgeMotion,
+
+  .badgePosition[data-badge-id="ebay"]
+  .badgeMotion {
+    animation-delay: 0s;
+  }
+
+  .badgePosition[data-badge-id="liquid"]
+  .badgeMotion,
+
+  .badgePosition[data-badge-id="speed"]
+  .badgeMotion {
+    animation-delay: -2s;
+  }
+
+  .badgePosition[data-badge-id="custom-themes"]
+  .badgeMotion,
+
+  .badgePosition[data-badge-id="mobile"]
+  .badgeMotion {
+    animation-delay: -4s;
+  }
+}
+
+/* =========================================
+   STANDARD DESKTOP
+========================================= */
+
+@media (min-width: 1200px)
+  and (max-width: 1439px) {
+
+  .floatingBadge {
+    min-height: 40px;
+    padding: 8px 12px;
+    gap: 7px;
+  }
+
+  .badgeLabel {
+    font-size: 11px;
+  }
+
+  .badgePosition[data-badge-id="shopify"] {
+    left: 3%;
+  }
+
+  .badgePosition[data-badge-id="ebay"] {
+    right: 3%;
+  }
+
+  .badgePosition[data-badge-id="liquid"] {
+    left: 2%;
+  }
+
+  .badgePosition[data-badge-id="speed"] {
+    right: 2%;
+  }
+
+  .badgePosition[data-badge-id="custom-themes"] {
+    left: 5%;
+  }
+
+  .badgePosition[data-badge-id="mobile"] {
+    right: 5%;
+  }
+}
+
+/* =========================================
+   TABLET AND LAPTOP
+========================================= */
+
+@media (max-width: 1199px) {
+  .floatingBadges {
+    position: relative;
+
+    inset: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    width: 100%;
+    height: auto;
+
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .badgePosition[data-badge-id] {
+    position: relative;
+
+    inset: auto;
+
+    transform: none;
+  }
+
+  .badgeMotion {
+    animation: none;
+    transform: none;
+  }
+
+  .floatingBadge {
+    min-height: 34px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .badgeLabel {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   MOBILE BALANCED GRID
+========================================= */
+
+@media (max-width: 767px) {
+  .floatingBadges {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .badgePosition[data-badge-id] {
+    width: 100%;
+  }
+
+  .badgeMotion {
+    width: 100%;
+  }
+
+  .floatingBadge {
+    width: 100%;
+    min-height: 36px;
+
+    justify-content: flex-start;
+
+    padding: 7px 12px;
+  }
+
+  .badgeLabel {
+    font-size: 10px;
+  }
+
+  .badgePosition[data-badge-id="shopify"] {
+    order: 1;
+  }
+
+  .badgePosition[data-badge-id="ebay"] {
+    order: 2;
+  }
+
+  .badgePosition[data-badge-id="liquid"] {
+    order: 3;
+  }
+
+  .badgePosition[data-badge-id="speed"] {
+    order: 4;
+  }
+
+  .badgePosition[data-badge-id="custom-themes"] {
+    order: 5;
+  }
+
+  .badgePosition[data-badge-id="mobile"] {
+    order: 6;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeMotion {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
+
+
+/* =========================================
+   DESIGN 004-E
+   PREMIUM MAGNETIC CTA BUTTONS
+========================================= */
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+
+  isolation: isolate;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    border-color 300ms ease,
+    background 300ms ease,
+    box-shadow 350ms ease,
+    transform 250ms var(--ya-ease);
+}
+
+.primaryButton::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.23) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-130%);
+
+  pointer-events: none;
+}
+
+.secondaryButton::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 132, 92, 0.09),
+    transparent 75%
+  );
+
+  opacity: 0;
+
+  transition: opacity 350ms ease;
+}
+
+.buttonInner {
+  position: relative;
+  z-index: 1;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+}
+
+.buttonIcon {
+  flex-shrink: 0;
+
+  transition:
+    transform 350ms var(--ya-ease);
+}
+
+@media (hover: hover)
+  and (pointer: fine) {
+
+  .primaryButton:hover {
+    transform: none;
+
+    box-shadow:
+      0 8px 28px
+      rgba(232, 132, 92, 0.22);
+  }
+
+  .primaryButton:hover::before {
+    animation:
+      yaButtonShine 0.85s
+      ease-out both;
+  }
+
+  .secondaryButton:hover {
+    transform: none;
+
+    border-color:
+      rgba(232, 132, 92, 0.65);
+
+    background:
+      var(--ya-surface-elevated);
+  }
+
+  .secondaryButton:hover::before {
+    opacity: 1;
+  }
+
+  .primaryButton:hover .buttonIcon,
+  .secondaryButton:hover .buttonIcon {
+    transform: translate(3px, -3px);
+  }
+}
+
+.primaryButton:active,
+.secondaryButton:active {
+  transform: scale(0.97);
+}
+
+@keyframes yaButtonShine {
+  from {
+    transform: translateX(-130%);
+  }
+
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@media (max-width: 767px) {
+  .actions > div {
+    width: 100%;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    width: 100%;
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton,
+  .secondaryButton,
+  .buttonIcon {
+    transition: none;
+    transform: none;
+  }
+
+  .primaryButton:hover::before {
+    animation: none;
+  }
+
+  .primaryButton:hover .buttonIcon,
+  .secondaryButton:hover .buttonIcon {
+    transform: none;
+  }
+}
+
+
+/* =========================================
+   DESIGN 004-F
+   RESPONSIVE HERO SHOWCASE
+========================================= */
+
+.heroShowcase {
+  display: flex;
+  flex-direction: column;
+
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.heroStoreArea,
+.heroStatsArea {
+  width: 100%;
+  min-width: 0;
+}
+
+.heroStoreArea {
+  order: 1;
+}
+
+.heroStatsArea {
+  order: 2;
+}
+
+@media (max-width: 767px) {
+  .heroStoreArea {
+    order: 2;
+  }
+
+  .heroStatsArea {
+    order: 1;
+  }
+}
+/* YA mobile fan */
+@media (max-width:767px) {
+  .storeStack { width:100%; margin:26px auto 0; }
+  .desktopStack { display:block; perspective:1000px; }
+  .mobileStack { display:none; }
+  .stackStage { height:calc(clamp(130px, 42vw, 260px) * .625 + 116px); touch-action:pan-y pinch-zoom; }
+  .storePosition { width:clamp(130px, 42vw, 260px); max-width:48%; }
+  .storeCard { border-radius:8px; }
+  .browserBar { min-height:22px; padding:4px 6px; }
+  .storeCardFooter { min-height:26px; padding:5px 7px; font-size:9px; }
+  .storeCategory { display:none; }
+  .stackControls { margin-top:4px; }
+}
+

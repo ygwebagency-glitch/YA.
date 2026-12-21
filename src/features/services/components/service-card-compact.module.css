@@ -1,0 +1,109 @@
+﻿@media
+  (min-width: 1024px)
+  and (min-height: 600px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .serviceCard {
+    gap: 14px;
+  }
+
+  .serviceIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .serviceIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .largeNumber {
+    font-size: 48px;
+  }
+
+  .cardContent {
+    gap: 13px;
+  }
+
+  .introduction {
+    gap: 8px;
+  }
+
+  .title {
+    font-size: clamp(24px, 2.5vw, 36px);
+    line-height: 1.12;
+  }
+
+  .description {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .features,
+  .technologies {
+    gap: 8px;
+  }
+
+  .featuresGrid {
+    gap: 6px 12px;
+  }
+
+  .featureItem {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .featureIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .groupLabel {
+    font-size: 9px;
+  }
+
+  .technologyBadge {
+    min-height: 25px;
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  .cardFooter {
+    padding-top: 12px;
+  }
+
+  .exploreButton {
+    min-height: 42px;
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+}
+
+@media
+  (min-width: 1024px)
+  and (min-height: 600px)
+  and (max-height: 750px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .serviceCard {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .cardContent {
+    gap: 9px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .imageArea {
+    height: 145px !important;
+  }
+
+  .cardFooter {
+    padding-top: 9px;
+  }
+}

@@ -1,0 +1,258 @@
+﻿/* =========================================
+   YA. PORTFOLIO
+   DESIGN 004-H
+   HERO RESPONSIVE OPTIMIZATION
+========================================= */
+
+[data-hero-section] {
+  position: relative;
+
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  overflow-x: clip;
+}
+
+[data-hero-content-wrapper] {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-inline: auto;
+}
+
+[data-hero-section] #hero-heading {
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+[data-hero-content-wrapper] p {
+  text-wrap: pretty;
+}
+
+[data-hero-store-area] {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-hero-store-area] img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================
+   ULTRA-WIDE DESKTOP
+========================================= */
+
+@media (min-width: 1920px) {
+  [data-hero-content-wrapper] {
+    max-width: 1440px;
+  }
+
+  [data-hero-section] #hero-heading {
+    font-size: 96px;
+    line-height: 1.06;
+  }
+
+  [data-hero-badges] {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1440px)
+  and (max-width: 1919px) {
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(76px, 5.5vw, 96px);
+    line-height: 1.06;
+  }
+
+  [data-hero-content-wrapper] {
+    max-width: 1200px;
+  }
+}
+
+/* =========================================
+   STANDARD DESKTOP
+========================================= */
+
+@media (min-width: 1200px)
+  and (max-width: 1439px) {
+
+  [data-hero-content-wrapper] {
+    max-width: 76%;
+  }
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(58px, 5.4vw, 76px);
+    line-height: 1.08;
+  }
+
+  [data-hero-content-wrapper] p {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  [data-hero-badge] {
+    max-width: 145px;
+  }
+}
+
+/* =========================================
+   SMALL LAPTOP
+========================================= */
+
+@media (min-width: 1024px)
+  and (max-width: 1199px) {
+
+  [data-hero-content-wrapper] {
+    max-width: 900px;
+  }
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(56px, 6.2vw, 72px);
+    line-height: 1.08;
+  }
+
+  [data-hero-badges] {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (min-width: 768px)
+  and (max-width: 1023px) {
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(44px, 6.4vw, 62px);
+    line-height: 1.1;
+  }
+
+  [data-hero-content-wrapper] p {
+    max-width: 540px;
+    font-size: 15px;
+    line-height: 1.7;
+
+    margin-inline: auto;
+  }
+
+  [data-hero-badges] {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  [data-hero-section] {
+    padding-top: 112px;
+    padding-bottom: 48px;
+  }
+
+  [data-hero-content-wrapper] {
+    max-width: 520px;
+  }
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(36px, 9.5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.05em;
+  }
+
+  [data-hero-content-wrapper] p {
+    max-width: 440px;
+
+    font-size: 14px;
+    line-height: 1.75;
+
+    margin-inline: auto;
+  }
+
+  [data-hero-badges] {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+
+  [data-hero-store-area] {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  [data-hero-stats] {
+    max-width: 520px;
+  }
+
+  [data-hero-scroll] {
+    margin-top: 24px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 389px) {
+  [data-hero-section] {
+    padding-top: 100px;
+    padding-bottom: 40px;
+  }
+
+  [data-hero-section] #hero-heading {
+    font-size: clamp(30px, 9.3vw, 36px);
+    line-height: 1.12;
+  }
+
+  [data-hero-content-wrapper] p {
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  [data-hero-badges] {
+    gap: 6px;
+  }
+
+  [data-hero-badge] {
+    min-width: 0;
+  }
+
+  [data-hero-scroll] {
+    margin-top: 18px;
+  }
+}
+
+/* =========================================
+   TOUCH DEVICE ACCESSIBILITY
+========================================= */
+
+@media (pointer: coarse) {
+  [data-hero-content-wrapper] a {
+    min-height: 44px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-hero-badge] {
+    animation: none !important;
+  }
+}
+

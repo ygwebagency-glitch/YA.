@@ -1,0 +1,159 @@
+.marquee {
+  width: 100%;
+  min-width: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 2px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  width: max-content;
+  animation: compactSlide
+    var(--marquee-duration, 36s)
+    linear infinite;
+  animation-play-state: paused;
+}
+
+.group,
+.collection {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  width: max-content;
+}
+
+.collection {
+  gap: 12px;
+  padding-right: 12px;
+}
+
+.item {
+  flex: 0 0 190px;
+  width: 190px;
+}
+
+.marquee[data-running="true"] .track {
+  animation-play-state: running;
+}
+
+.viewport[data-direction="right"] .track {
+  animation-direction: reverse;
+}
+
+.marquee[data-running="true"]
+.viewport:hover .track {
+  animation-play-state: paused;
+}
+
+.viewport:focus-within {
+  mask-image: none;
+  overflow-x: auto;
+}
+
+.viewport:focus-within .track {
+  animation: none;
+  transform: none;
+}
+
+.viewport:focus-within
+.group[aria-hidden="true"],
+
+.viewport:focus-within
+.collection[aria-hidden="true"] {
+  display: none;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.signature {
+  color: #93a3a5;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.motionControl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #35484d;
+  border-radius: 999px;
+  background: #141d20;
+  color: #f4efe8;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.motionControl svg {
+  color: #e8845c;
+}
+
+.motionControl:hover {
+  border-color: #e8845c;
+}
+
+.motionControl:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 3px;
+}
+
+@keyframes compactSlide {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px),
+       (hover: none),
+       (pointer: coarse),
+       (prefers-reduced-motion: reduce) {
+  .viewport {
+    mask-image: none;
+    overflow-x: auto;
+  }
+
+  .track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .group[aria-hidden="true"],
+  .collection[aria-hidden="true"] {
+    display: none;
+  }
+}

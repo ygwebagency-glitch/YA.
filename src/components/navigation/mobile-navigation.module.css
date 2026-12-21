@@ -1,0 +1,673 @@
+/* =========================================
+   DESIGN 002-B — PREMIUM MOBILE NAVIGATION
+   YA. Midnight Copper
+   ========================================= */
+
+.menuButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid rgba(53, 72, 77, 0.72);
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(26, 37, 40, 0.68),
+      rgba(11, 16, 18, 0.5)
+    );
+
+  color: var(--ya-text);
+
+  box-shadow:
+    inset 0 1px 0 rgba(244, 239, 232, 0.035);
+
+  transition:
+    color 280ms ease,
+    border-color 280ms ease,
+    background 280ms ease,
+    transform 280ms var(--ya-ease);
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.menuButton svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.menuLineTop,
+.menuLineBottom {
+  transform-origin: 12px 12px;
+
+  transition:
+    transform 360ms var(--ya-ease);
+}
+
+.menuButtonOpen {
+  color: var(--ya-accent);
+  border-color: rgba(232, 132, 92, 0.55);
+}
+
+.menuButtonOpen .menuLineTop {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.menuButtonOpen .menuLineBottom {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (hover: hover) {
+  .menuButton:hover {
+    color: var(--ya-accent);
+    border-color: rgba(232, 132, 92, 0.58);
+    background:
+      linear-gradient(
+        145deg,
+        rgba(232, 132, 92, 0.09),
+        rgba(20, 29, 32, 0.72)
+      );
+  }
+}
+
+.menuButton:active {
+  transform: scale(0.96);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   DIALOG / BACKDROP
+   ========================================= */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+
+  padding:
+    max(14px, env(safe-area-inset-top))
+    14px
+    max(14px, env(safe-area-inset-bottom));
+
+  border: 0;
+
+  background: transparent;
+  color: var(--ya-text);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+
+  box-sizing: border-box;
+}
+
+.dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog::backdrop {
+  background:
+    radial-gradient(
+      ellipse at 50% 0,
+      rgba(232, 132, 92, 0.08),
+      transparent 56%
+    ),
+    rgba(4, 9, 11, 0.82);
+
+  -webkit-backdrop-filter:
+    blur(14px)
+    saturate(120%);
+
+  backdrop-filter:
+    blur(14px)
+    saturate(120%);
+}
+
+/* =========================================
+   GLASS MENU PANEL
+   ========================================= */
+
+.menuPanel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 560px;
+  max-height:
+    calc(
+      100dvh -
+      max(14px, env(safe-area-inset-top)) -
+      max(14px, env(safe-area-inset-bottom))
+    );
+
+  margin-inline: auto;
+
+  padding: 14px 20px 22px;
+
+  border: 1px solid rgba(53, 72, 77, 0.76);
+  border-radius: 26px;
+
+  background:
+    radial-gradient(
+      ellipse at 82% -18%,
+      rgba(232, 132, 92, 0.13),
+      transparent 48%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(26, 37, 40, 0.97),
+      rgba(11, 16, 18, 0.98)
+    );
+
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(244, 239, 232, 0.045);
+
+  transform-origin: top center;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ya-border-strong)
+    transparent;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.menuPanel::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 10%;
+  left: 10%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(233, 216, 180, 0.18),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding: 2px 2px 14px;
+  margin-bottom: 5px;
+
+  border-bottom: 1px solid rgba(53, 72, 77, 0.58);
+}
+
+/* =========================================
+   NAVIGATION LINKS
+   ========================================= */
+
+.navigation {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.navigationList {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.navigationItem {
+  position: relative;
+  border-bottom: 1px solid rgba(53, 72, 77, 0.46);
+}
+
+.navigationItem:last-child {
+  border-bottom: 0;
+}
+
+.navigationLink {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    28px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 10px 5px;
+
+  border-radius: 10px;
+
+  color: var(--ya-text);
+
+  transition:
+    color 280ms ease,
+    padding 320ms var(--ya-ease),
+    background 280ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.linkNumber {
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  font-weight: 500;
+
+  line-height: 1;
+  letter-spacing: 0.08em;
+
+  color: var(--ya-text-muted);
+
+  transition: color 280ms ease;
+}
+
+.linkLabel {
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 520;
+
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.linkIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 24px;
+  height: 24px;
+}
+
+.linkArrow {
+  width: 15px;
+  height: 15px;
+
+  color: var(--ya-text-subtle);
+
+  opacity: 0.58;
+
+  transition:
+    color 280ms ease,
+    opacity 280ms ease,
+    transform 320ms var(--ya-ease);
+}
+
+.activeDot {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+
+  box-shadow:
+    0 0 0 4px rgba(232, 132, 92, 0.08),
+    0 0 13px rgba(232, 132, 92, 0.42);
+}
+
+.activeLink {
+  color: var(--ya-accent);
+}
+
+.activeLink .linkNumber {
+  color: var(--ya-accent);
+}
+
+.activeLink .linkLabel {
+  color: var(--ya-accent);
+}
+
+@media (hover: hover) {
+  .navigationLink:hover {
+    padding-left: 11px;
+    color: var(--ya-accent);
+    background:
+      linear-gradient(
+        90deg,
+        rgba(232, 132, 92, 0.075),
+        transparent 72%
+      );
+  }
+
+  .navigationLink:hover .linkNumber {
+    color: var(--ya-accent);
+  }
+
+  .navigationLink:hover .linkArrow {
+    color: var(--ya-accent);
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+.navigationLink:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: -2px;
+}
+
+.navigationLink:active {
+  background: rgba(232, 132, 92, 0.09);
+}
+
+/* =========================================
+   MENU FOOTER / CTA
+   ========================================= */
+
+.menuFooter {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+
+  gap: 18px;
+
+  margin-top: 22px;
+}
+
+.hireButton {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 50px;
+
+  padding: 12px 24px;
+
+  border: 1px solid rgba(233, 216, 180, 0.42);
+  border-radius: var(--ya-radius-full);
+
+  background:
+    linear-gradient(
+      115deg,
+      var(--ya-accent) 0%,
+      var(--ya-accent-light) 54%,
+      var(--ya-champagne, #e9d8b4) 100%
+    );
+
+  color: var(--ya-on-accent);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 650;
+
+  line-height: 1.3;
+
+  box-shadow:
+    0 7px 26px rgba(232, 132, 92, 0.2),
+    inset 0 1px 0 rgba(244, 239, 232, 0.28);
+
+  overflow: hidden;
+
+  transition:
+    transform 280ms var(--ya-ease),
+    box-shadow 280ms ease,
+    filter 280ms ease;
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hireButton::before {
+  content: "";
+
+  position: absolute;
+  top: -130%;
+  left: -55%;
+
+  width: 45%;
+  height: 360%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(244, 239, 232, 0.34),
+      transparent
+    );
+
+  transform: rotate(22deg);
+
+  transition: left 620ms var(--ya-ease);
+
+  pointer-events: none;
+}
+
+.hireButton span,
+.hireIcon {
+  position: relative;
+  z-index: 1;
+}
+
+.hireIcon {
+  width: 17px;
+  height: 17px;
+
+  transition:
+    transform 280ms var(--ya-ease);
+}
+
+@media (hover: hover) {
+  .hireButton:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.06) brightness(1.04);
+
+    box-shadow:
+      0 10px 30px rgba(232, 132, 92, 0.28),
+      inset 0 1px 0 rgba(244, 239, 232, 0.34);
+  }
+
+  .hireButton:hover::before {
+    left: 118%;
+  }
+
+  .hireButton:hover .hireIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.hireButton:active {
+  transform: scale(0.98);
+}
+
+.hireButton:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 3px;
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid rgba(53, 72, 77, 0.72);
+  border-radius: 50%;
+
+  background: rgba(11, 16, 18, 0.46);
+  color: var(--ya-text-muted);
+
+  transition:
+    background 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms var(--ya-ease);
+
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .socialLink:hover {
+    color: var(--ya-accent);
+    border-color: rgba(232, 132, 92, 0.58);
+    background: rgba(232, 132, 92, 0.07);
+    transform: translateY(-2px);
+  }
+}
+
+.socialLink:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 3px;
+}
+
+.availability {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.availabilityDot {
+  position: relative;
+
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+}
+
+.availabilityDot::after {
+  content: "";
+
+  position: absolute;
+  inset: -3px;
+
+  border: 1px solid var(--ya-accent);
+  border-radius: 50%;
+
+  animation:
+    availabilityPulse 2.5s ease-out infinite;
+}
+
+@keyframes availabilityPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.8);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* =========================================
+   RESPONSIVE / REDUCED MOTION
+   ========================================= */
+
+@media (max-width: 374px) {
+  .dialog {
+    padding-inline: 10px;
+  }
+
+  .menuPanel {
+    padding-inline: 16px;
+  }
+
+  .navigationLink {
+    min-height: 50px;
+    gap: 8px;
+  }
+
+  .linkLabel {
+    font-size: 19px;
+  }
+}
+
+@media (max-height: 650px) {
+  .menuPanel {
+    padding-bottom: 16px;
+  }
+
+  .navigationLink {
+    min-height: 46px;
+  }
+
+  .menuFooter {
+    gap: 12px;
+    margin-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .menuLineTop,
+  .menuLineBottom,
+  .navigationLink,
+  .linkArrow,
+  .hireButton,
+  .hireButton::before,
+  .hireIcon,
+  .socialLink {
+    transition: none;
+  }
+
+  .availabilityDot::after {
+    animation: none;
+  }
+}

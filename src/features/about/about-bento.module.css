@@ -1,0 +1,25 @@
+﻿/* DESIGN 005-C - BENTO GRID LAYOUT */
+
+.introductionColumn {
+  display: flex;
+  flex-direction: column;
+
+  grid-column: span 8;
+
+  min-width: 0;
+  gap: 18px;
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .introductionColumn {
+    grid-column: span 7;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .introductionColumn {
+    grid-column: 1 / -1;
+    gap: 12px;
+  }
+}

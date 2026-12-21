@@ -1,0 +1,308 @@
+/* =========================================
+   DESIGN 033 — SPOTLIGHT REVEAL
+   ========================================= */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+
+  z-index: var(--ya-z-preloader, 1000);
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #0b1012;
+  color: #f4efe8;
+
+  clip-path: inset(0% 0% 0% 0%);
+
+  outline: none;
+  overscroll-behavior: none;
+}
+
+/* =========================================
+   CENTER COMPOSITION
+   ========================================= */
+
+.center {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   LOGO
+   ========================================= */
+
+.logoWrapper {
+  position: relative;
+
+  display: inline-block;
+
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(110px, 14vw, 240px);
+  font-weight: 700;
+
+  line-height: 1.05;
+  letter-spacing: -0.09em;
+
+  white-space: nowrap;
+
+  padding-right: 0.09em;
+
+  user-select: none;
+
+  will-change: transform, opacity;
+}
+
+.logoBase {
+  color: #263336;
+}
+
+.logoBaseAccent {
+  color: #52372d;
+}
+
+/* =========================================
+   MOVING SPOTLIGHT
+   ========================================= */
+
+.logoHighlight {
+  --spotlight-position: -100%;
+
+  position: absolute;
+  inset: 0;
+
+  color: #f4efe8;
+
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 35%,
+    #000 65%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 35%,
+    #000 65%,
+    transparent 100%
+  );
+
+  -webkit-mask-size: 50% 100%;
+  mask-size: 50% 100%;
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-position:
+    var(--spotlight-position) 0;
+
+  mask-position:
+    var(--spotlight-position) 0;
+
+  pointer-events: none;
+}
+
+.logoAccent {
+  color: #e8845c;
+}
+
+/* =========================================
+   COUNTER
+   ========================================= */
+
+.counterWrapper {
+  display: flex;
+
+  align-items: baseline;
+  justify-content: center;
+
+  gap: 3px;
+
+  margin-top: 20px;
+
+  font-family: var(--font-mono), monospace;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: 0.02em;
+
+  font-variant-numeric: tabular-nums;
+
+  color: #93a3a5;
+}
+
+.counterValue {
+  min-width: 3ch;
+  text-align: right;
+}
+
+.counterPercentage {
+  color: #e8845c;
+  font-size: 11px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.footer {
+  position: absolute;
+
+  left: 32px;
+  right: 32px;
+
+  bottom: max(
+    40px,
+    env(safe-area-inset-bottom)
+  );
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 40px;
+}
+
+.loadingLabel {
+  font-family: var(--font-mono), monospace;
+
+  font-size: 10px;
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+
+  color: #93a3a5;
+
+  text-transform: uppercase;
+}
+
+.skipButton {
+  position: absolute;
+
+  right: 0;
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+
+  padding: 8px 0 8px 12px;
+
+  border: 0;
+  background: transparent;
+
+  color: #93a3a5;
+
+  font-family: var(--font-body), sans-serif;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  cursor: pointer;
+
+  transition: color 180ms ease;
+}
+
+.skipButton:hover {
+  color: #e8845c;
+}
+
+.skipButton:focus-visible {
+  outline: 1px solid #e8845c;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1023px) {
+  .logoWrapper {
+    font-size: clamp(110px, 18vw, 190px);
+  }
+
+  .footer {
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 767px) {
+  .logoWrapper {
+    font-size: clamp(100px, 27vw, 150px);
+  }
+
+  .counterWrapper {
+    margin-top: 16px;
+    font-size: 12px;
+  }
+
+  .counterPercentage {
+    font-size: 10px;
+  }
+
+  .footer {
+    left: 20px;
+    right: 20px;
+
+    bottom: max(
+      20px,
+      env(safe-area-inset-bottom)
+    );
+
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .loadingLabel {
+    font-size: 9px;
+  }
+
+  .skipButton {
+    position: static;
+    padding: 8px 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .logoHighlight {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .skipButton {
+    transition: none;
+  }
+}

@@ -1,26 +1,41 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/utilities.css";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Backgrounds */
+  --color-background: var(--ya-bg);
+  --color-background-alt: var(--ya-bg-alt);
+  --color-surface: var(--ya-surface);
+  --color-surface-elevated: var(--ya-surface-elevated);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Text */
+  --color-foreground: var(--ya-text);
+  --color-muted: var(--ya-text-muted);
+  --color-subtle: var(--ya-text-subtle);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Brand */
+  --color-accent: var(--ya-accent);
+  --color-accent-light: var(--ya-accent-light);
+  --color-accent-dark: var(--ya-accent-dark);
+  --color-champagne: var(--ya-champagne);
+  --color-on-accent: var(--ya-on-accent);
+
+  /* Borders */
+  --color-border: var(--ya-border);
+  --color-border-strong: var(--ya-border-strong);
+
+  /* Functional colors */
+  --color-success: var(--ya-success);
+  --color-warning: var(--ya-warning);
+  --color-error: var(--ya-error);
+
+  /* Font families */
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-code: var(--font-mono);
 }

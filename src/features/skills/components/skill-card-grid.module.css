@@ -1,0 +1,38 @@
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.grid > li {
+  min-width: 0;
+}
+
+.grid > li > article,
+.grid > li > article > button {
+  width: 100%;
+}
+
+.empty {
+  padding: 20px;
+  color: #93a3a5;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 340px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

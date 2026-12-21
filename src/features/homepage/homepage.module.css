@@ -1,0 +1,155 @@
+.expertise {
+  position: relative;
+  padding-block: clamp(46px, 6vw, 84px);
+  border-top: 1px solid #223034;
+  border-bottom: 1px solid #223034;
+  background:
+    linear-gradient(110deg, rgba(232, 132, 92, .045), transparent 40%),
+    #0f1619;
+  color: #f4efe8;
+}
+
+.container {
+  width: min(100% - 64px, 1280px);
+  margin-inline: auto;
+}
+
+.platforms {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 36px;
+  border-bottom: 1px solid #223034;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .15em;
+}
+
+.platforms h2 {
+  max-width: 620px;
+  margin: 0;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(26px, 3.3vw, 42px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.platformMarks {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 38px);
+  flex-shrink: 0;
+}
+
+.platformMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.platformDivider {
+  width: 1px;
+  height: 34px;
+  background: #35484d;
+}
+
+.ebayMark {
+  gap: 0;
+  font-family: Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -.075em;
+}
+
+.ebayLetter:nth-child(1) { color: #e53238; }
+.ebayLetter:nth-child(2) { color: #0064d2; }
+.ebayLetter:nth-child(3) { color: #f5af02; }
+.ebayLetter:nth-child(4) { color: #86b817; }
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-top: 30px;
+}
+
+.principle {
+  min-width: 0;
+  padding: 10px clamp(18px, 3vw, 42px) 4px;
+  border-left: 1px solid #223034;
+}
+
+.principle:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.principleTop {
+  display: flex;
+  justify-content: space-between;
+  color: #e9d8b4;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.principleTop svg { color: #e8845c; }
+
+.principle h3 {
+  margin: 24px 0 8px;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.principle p {
+  max-width: 300px;
+  margin: 0;
+  color: #93a3a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 34px;
+  color: #e9d8b4;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.textLink:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 5px;
+}
+
+@media (max-width: 767px) {
+  .container { width: calc(100% - 40px); }
+  .platforms { align-items: flex-start; flex-direction: column; gap: 24px; padding-bottom: 26px; }
+  .platformMarks { gap: 20px; }
+  .platformMark { font-size: 18px; }
+  .ebayMark { font-size: 25px; }
+  .principles { grid-template-columns: 1fr; padding-top: 12px; }
+  .principle,
+  .principle:first-child { padding: 22px 0; border-left: 0; border-bottom: 1px solid #223034; }
+  .principle h3 { margin-top: 14px; }
+  .principle p { max-width: 420px; }
+  .textLink { margin-top: 24px; min-height: 44px; }
+}
+
+@media (max-width: 374px) {
+  .container { width: calc(100% - 32px); }
+}

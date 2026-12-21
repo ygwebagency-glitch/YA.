@@ -1,0 +1,87 @@
+﻿[data-services-section] {
+  scroll-margin-top: 100px;
+}
+
+[data-services-section] [data-service-card-layer] {
+  transform-origin: center top;
+}
+
+[data-services-section] [data-service-image-inner] {
+  transform-origin: center center;
+}
+
+/* Keep focused controls visible during reveal. */
+
+[data-services-section] [data-services-reveal]:focus-within,
+[data-services-section] [data-services-navigation]:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Desktop overlapping card arrangement.
+   Bottom-aligned sticky layers allow tall cards
+   to remain readable before the next card overlaps. */
+
+@media
+  (min-width: 1024px)
+  and (min-height: 801px)
+  and (prefers-reduced-motion: no-preference) {
+
+  [data-services-section] [data-services-stack] {
+    gap: 48px;
+  }
+
+  [data-services-section] [data-service-stack-item] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  [data-services-section] [data-service-card-layer] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-services-section]
+  [data-service-stack-item][data-stack-position="previous"]
+  [data-service-card-layer] {
+    filter: brightness(.94);
+  }
+
+  [data-services-section] [data-service-stack-item]:focus-within {
+    z-index: 20;
+  }
+
+  [data-services-section]
+  [data-service-stack-item]:focus-within
+  [data-service-card-layer] {
+    filter: none;
+  }
+}
+
+/* Smaller screens retain normal document flow. */
+
+@media (max-width: 1023px),
+       (max-height: 800px) {
+
+  [data-services-section] [data-service-stack-item],
+  [data-services-section] [data-service-card-layer] {
+    position: relative;
+    top: auto;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-services-section] [data-services-heading-line],
+  [data-services-section] [data-services-reveal],
+  [data-services-section] [data-services-navigation],
+  [data-services-section] [data-service-card-layer],
+  [data-services-section] [data-service-image-inner] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}

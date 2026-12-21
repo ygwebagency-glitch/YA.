@@ -1,0 +1,167 @@
+﻿.results {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 5vw, 64px);
+  width: 100%;
+  min-width: 0;
+}
+
+.projectIndex {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.indexHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #35484d;
+}
+
+.indexHeading h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.indexHeading span {
+  color: #93a3a5;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.discovery {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(28px, 4vw, 48px);
+  padding-top: 28px;
+  border-top: 1px solid #223034;
+}
+
+.discoveryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.eyebrow {
+  color: #e8845c;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.discoveryContent h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(18px, 2.4vw, 25px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+.discoveryContent p {
+  margin: 0;
+  color: #93a3a5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.discoveryContent .evidenceNote {
+  font-size: 12px;
+  color: #93a3a5;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 220px;
+  padding: 24px;
+  text-align: center;
+  border: 1px solid #223034;
+  border-radius: 20px;
+  background: #141d20;
+}
+
+.empty h3 {
+  color: #f4efe8;
+  font-size: 22px;
+}
+
+.empty p {
+  color: #93a3a5;
+  font-size: 14px;
+}
+
+.empty button {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #e8845c;
+  border-radius: 999px;
+  color: #e8845c;
+  cursor: pointer;
+  transition:
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.empty button:hover {
+  color: #1a0c06;
+  background: #e8845c;
+}
+
+.empty button:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .results {
+    gap: 28px;
+  }
+
+  .projectIndex {
+    gap: 12px;
+  }
+
+  .indexHeading {
+    gap: 10px;
+    padding-bottom: 12px;
+  }
+
+  .indexHeading span {
+    font-size: 9px;
+  }
+
+  .discovery {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+
+  .discoveryContent p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .empty button {
+    transition: none;
+  }
+}

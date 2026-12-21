@@ -1,0 +1,136 @@
+.cursor {
+  position: fixed;
+  inset: 0;
+
+  z-index: var(--ya-z-cursor, 1100);
+
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+}
+
+.dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+.ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: 1px solid
+    rgba(232, 132, 92, 0.75);
+
+  border-radius: 50%;
+
+  background: transparent;
+
+  pointer-events: none;
+
+  will-change: transform;
+
+  transition:
+    background 220ms ease,
+    border-color 220ms ease;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  color: var(--ya-on-accent);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+
+  letter-spacing: 0.02em;
+
+  opacity: 0;
+
+  transition: opacity 180ms ease;
+}
+
+/* Interactive state */
+
+.cursor[data-cursor-mode="interactive"]
+.ring {
+  background: rgba(232, 132, 92, 0.08);
+
+  border-color: var(--ya-accent);
+}
+
+/* Project state */
+
+.cursor[data-cursor-mode="project"]
+.ring {
+  background: var(--ya-accent);
+
+  border-color: var(--ya-accent);
+}
+
+.cursor[data-cursor-mode="project"]
+.dot {
+  opacity: 0;
+}
+
+.cursor[data-cursor-mode="project"]
+.label {
+  opacity: 1;
+}
+
+/* Hide native cursor only when
+   the custom cursor is active. */
+
+@media (hover: hover) and (pointer: fine) {
+  :global(html[data-custom-cursor="true"]),
+  :global(html[data-custom-cursor="true"] *) {
+    cursor: none !important;
+  }
+
+  :global(html[data-custom-cursor="true"] input),
+  :global(html[data-custom-cursor="true"] textarea),
+  :global(html[data-custom-cursor="true"] [contenteditable="true"]) {
+    cursor: text !important;
+  }
+
+  :global(html[data-custom-cursor="true"] select),
+  :global(html[data-custom-cursor="true"] [data-cursor="native"]),
+  :global(html[data-custom-cursor="true"] [data-cursor="native"] *) {
+    cursor: auto !important;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce),
+       (hover: none),
+       (pointer: coarse) {
+  .cursor {
+    display: none !important;
+  }
+}

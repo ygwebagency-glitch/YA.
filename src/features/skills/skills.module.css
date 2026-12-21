@@ -1,0 +1,75 @@
+﻿.skills {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  padding-block: clamp(72px, 9vw, 140px);
+  background: #0b1012;
+  color: #f4efe8;
+  scroll-margin-top: 100px;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  min-width: 0;
+}
+
+.backgroundGlow {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 40%,
+    rgba(232, 132, 92, 0.045),
+    transparent 65%
+  );
+}
+
+.surface {
+  min-width: 0;
+  border: 1px solid #223034;
+  border-radius: 18px;
+  background: #141d20;
+}
+
+.accent {
+  color: #e8845c;
+}
+
+.gradientText {
+  color: #e8845c;
+  background: linear-gradient(
+    135deg,
+    #e8845c,
+    #e9d8b4
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .skills {
+    scroll-margin-top: 84px;
+  }
+
+  .surface {
+    border-radius: 14px;
+  }
+}

@@ -1,0 +1,8764 @@
+YA. PORTFOLIO - 014-O SOURCE INSPECTION
+Generated: 2026-12-12 22:48:00
+
+========================================
+FILE: next.config.ts
+========================================
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  cacheComponents: true,
+  partialPrefetching: true,
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default nextConfig;
+
+
+========================================
+FILE: package.json
+========================================
+{
+  "name": "ya-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@hookform/resolvers": "^7.0.12",
+    "clsx": "^2.1.1",
+    "embla-carousel-react": "^8.6.0",
+    "gray-matter": "^4.0.3",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.88.0",
+    "next": "16.5.0",
+    "next-mdx-remote": "^6.0.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.92.0",
+    "resend": "^6.42.0",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
+
+
+========================================
+FILE: src/app/blog/[slug]/page.tsx
+========================================
+import { Suspense } from "react";
+
+import type { Metadata } from "next";
+
+import { notFound } from "next/navigation";
+
+import {
+  getArticleBySlug,
+  getPublishedArticles,
+} from "@/content/blog";
+
+import {
+  createPageMetadata,
+} from "@/lib/seo/metadata";
+
+import {
+  BlogArticlePage,
+  ArticleLoading,
+} from "@/features/blog-article";
+
+type ArticleRouteProps = {
+  params: Promise<{
+    slug: string;
+  }>;
+};
+
+export async function generateMetadata({
+  params,
+}: ArticleRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const article = getArticleBySlug(slug);
+
+  if (!article) {
+    return {
+      title: "Article Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  const base = createPageMetadata({
+    title: article.seo.title,
+    description: article.seo.description,
+    path: `/blog/${article.slug}`,
+    primaryKeyword: article.seo.primaryKeyword,
+    relatedKeywords: [...article.seo.relatedKeywords],
+    searchQuestions: [...article.seo.searchQuestions],
+  });
+
+  return {
+    ...base,
+
+    authors: article.author
+      ? [{ name: article.author }]
+      : undefined,
+
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      title: article.title,
+      description: article.excerpt,
+
+      ...(article.publishedAt
+        ? { publishedTime: article.publishedAt }
+        : {}),
+
+      ...(article.updatedAt
+        ? { modifiedTime: article.updatedAt }
+        : {}),
+
+      ...(article.author
+        ? { authors: [article.author] }
+        : {}),
+
+      ...(article.cover.src &&
+      !article.cover.temporary
+        ? {
+            images: [
+              {
+                url: article.cover.src,
+                alt: article.cover.alt,
+              },
+            ],
+          }
+        : {}),
+    },
+  };
+}
+
+async function ArticleContent({
+  params,
+}: ArticleRouteProps) {
+  const { slug } = await params;
+
+  const article = getArticleBySlug(slug);
+
+  if (!article) {
+    notFound();
+  }
+
+  return (
+    <BlogArticlePage
+      article={article}
+      articles={getPublishedArticles()}
+    />
+  );
+}
+
+export default function ArticleRoute({
+  params,
+}: ArticleRouteProps) {
+  return (
+    <Suspense fallback={<ArticleLoading />}>
+      <ArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+========================================
+FILE: src/app/layout.tsx
+========================================
+import { rootMetadata } from "@/lib/seo/metadata";
+
+import type { Metadata } from "next";
+
+import {
+  headingFont,
+  bodyFont,
+  monoFont,
+} from "@/config/fonts";
+
+import Providers from "@/components/providers/Providers";
+
+import "./globals.css";
+
+export const metadata: Metadata = rootMetadata;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={[
+          headingFont.variable,
+          bodyFont.variable,
+          monoFont.variable,
+          "antialiased",
+        ].join(" ")}
+      >
+        <Providers>
+          {children}
+        </Providers>
+      </body>
+    </html>
+  );
+}
+
+
+
+========================================
+FILE: src/app/not-found.tsx
+========================================
+import {
+  NotFoundPage,
+} from "@/features/not-found";
+
+export default function NotFound() {
+  return <NotFoundPage />;
+}
+
+========================================
+FILE: src/app/page.tsx
+========================================
+import ContactCTA from "@/features/contact/ContactCTA";
+import FAQ from "@/features/faq/FAQ";
+import Testimonials from "@/features/testimonials/Testimonials";
+import Process from "@/features/process/Process";
+import { Skills } from "@/features/skills";
+import { Work } from "@/features/work";
+import JsonLd from "@/lib/seo/JsonLd";
+import { getHomeStructuredData } from "@/lib/seo/structured-data";
+import { Services } from "@/features/services";
+import { About } from "@/features/about";
+import { Hero } from "@/features/hero";
+
+export default function HomePage() {
+  return (
+    <main id="main-content">
+      <JsonLd data={getHomeStructuredData()} />
+      <Hero />
+      <About />
+      <Services />
+      <Work />
+      <Skills />
+        <Process />
+        <Testimonials />
+        <FAQ />
+        <ContactCTA />
+
+      {/* About Section */}
+
+      {/* Services Section */}
+
+      {/* Selected Work Section */}
+
+      {/* Skills Section */}
+
+      {/* Process Section */}
+
+      {/* Testimonials Section */}
+
+      {/* FAQ Section */}
+
+      {/* Contact Section */}
+    </main>
+  );
+}
+
+
+
+
+
+========================================
+FILE: src/app/robots.ts
+========================================
+import type { MetadataRoute } from "next";
+
+import {
+  siteUrl,
+  indexingEnabled,
+} from "@/lib/seo/site.config";
+
+export default function robots(): MetadataRoute.Robots {
+  if (!indexingEnabled) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
+
+  const privatePaths = [
+    "/admin",
+    "/admin/",
+    "/api/",
+  ];
+
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: privatePaths,
+      },
+      {
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "OAI-SearchBot",
+          "PerplexityBot",
+        ],
+        allow: "/",
+        disallow: privatePaths,
+      },
+    ],
+
+    ...(siteUrl
+      ? {
+          sitemap: `${siteUrl}/sitemap.xml`,
+        }
+      : {}),
+  };
+}
+
+
+========================================
+FILE: src/app/services/[slug]/page.tsx
+========================================
+import { Suspense as RouteSuspense } from "react";
+import type { Metadata } from "next";
+
+import { notFound } from "next/navigation";
+
+import {
+  getActiveServicePages,
+  getServicePageBySlug,
+} from "@/content/services-page";
+
+import {
+  getServiceDetail,
+} from "@/content/service-details";
+
+import {
+  isServicePublished,
+} from "@/config/service-publication";
+
+import {
+  createPageMetadata,
+} from "@/lib/seo/metadata";
+
+import {
+  ServiceDetailPage,
+} from "@/features/service-detail";
+
+interface ServiceRouteProps {
+  params: Promise<{
+    slug: string;
+  }>;
+}
+
+export function generateStaticParams() {
+  return getActiveServicePages()
+    .filter(service =>
+      isServicePublished(service.slug)
+    )
+    .map(service => ({
+      slug: service.slug,
+    }));
+}
+
+export async function generateMetadata({
+  params,
+}: ServiceRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const service = getServicePageBySlug(slug);
+
+  if (
+    !service ||
+    !isServicePublished(service.slug)
+  ) {
+    notFound();
+  }
+
+  const detail = getServiceDetail(service.slug);
+
+  return createPageMetadata({
+    title: detail.seo.title,
+    description: detail.seo.description,
+    path: `/services/${service.slug}`,
+    primaryKeyword: detail.seo.primaryKeyword,
+    relatedKeywords: [
+      ...detail.seo.relatedKeywords,
+    ],
+    searchQuestions: [
+      ...detail.seo.searchQuestions,
+    ],
+  });
+}
+
+async function ServiceRouteContent({
+  params,
+}: ServiceRouteProps) {
+  const { slug } = await params;
+
+  const service = getServicePageBySlug(slug);
+
+  if (
+    !service ||
+    !isServicePublished(service.slug)
+  ) {
+    notFound();
+  }
+
+  return (
+    <ServiceDetailPage
+      service={service}
+      detail={getServiceDetail(service.slug)}
+    />
+  );
+}
+
+function ServiceRouteFallback() {
+  return (
+    <main
+      aria-busy="true"
+      aria-label="Loading service details"
+      style={{
+        minHeight: "75vh",
+        background: "#0B1012",
+        padding: "32px 20px",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+        }}
+      >
+        <p
+          style={{
+            color: "#E8845C",
+            fontSize: "12px",
+            letterSpacing: "0.12em",
+            marginBottom: "28px",
+          }}
+        >
+          YA. / SERVICE DETAILS
+        </p>
+
+        <div
+          aria-hidden="true"
+          style={{
+            width: "75%",
+            maxWidth: "680px",
+            height: "clamp(42px, 6vw, 72px)",
+            background: "#1A2528",
+            borderRadius: "12px",
+            marginBottom: "16px",
+          }}
+        />
+
+        <div
+          aria-hidden="true"
+          style={{
+            width: "55%",
+            height: "24px",
+            background: "#141D20",
+            borderRadius: "8px",
+            marginBottom: "32px",
+          }}
+        />
+
+        <div
+          aria-hidden="true"
+          style={{
+            width: "100%",
+            minHeight: "280px",
+            background:
+              "linear-gradient(135deg, #141D20, #0F1619)",
+            border: "1px solid #35484D",
+            borderRadius: "20px",
+          }}
+        />
+
+        <p
+          role="status"
+          style={{
+            color: "#93A3A5",
+            fontSize: "13px",
+            marginTop: "20px",
+          }}
+        >
+          Loading service details...
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export default function ServiceRoute(
+  props: ServiceRouteProps
+) {
+  return (
+    <RouteSuspense fallback={<ServiceRouteFallback />}>
+      <ServiceRouteContent {...props} />
+    </RouteSuspense>
+  );
+}
+
+
+========================================
+FILE: src/app/sitemap.ts
+========================================
+import type { MetadataRoute } from "next";
+
+import {
+  siteUrl,
+  indexingEnabled,
+} from "@/lib/seo/site.config";
+
+const publishedRoutes: string[] = [
+  "/",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  if (!siteUrl || !indexingEnabled) {
+    return [];
+  }
+
+  return publishedRoutes.map((path) => ({
+    url: new URL(path, siteUrl).toString(),
+  }));
+}
+
+
+
+========================================
+FILE: src/app/work/[slug]/page.tsx
+========================================
+import type { Metadata } from "next";
+
+import { notFound } from "next/navigation";
+
+import {
+  getActiveProjects,
+} from "@/content/projects";
+
+import {
+  getCaseStudy,
+} from "@/content/case-studies";
+
+import {
+  isProjectPublished,
+} from "@/config/project-publication";
+
+import {
+  createPageMetadata,
+} from "@/lib/seo/metadata";
+
+import {
+  CaseStudyPage,
+} from "@/features/case-study";
+
+interface ProjectRouteProps {
+  params: Promise<{
+    slug: string;
+  }>;
+}
+
+function resolveProject(slug: string) {
+  const project = getActiveProjects().find(
+    item => item.slug === slug
+  );
+
+  const detail = getCaseStudy(slug);
+
+  if (
+    !project ||
+    !detail ||
+    !isProjectPublished(slug)
+  ) {
+    notFound();
+  }
+
+  return { project, detail };
+}
+
+export function generateStaticParams() {
+  return getActiveProjects()
+    .filter(
+      project =>
+        isProjectPublished(project.slug) &&
+        Boolean(getCaseStudy(project.slug))
+    )
+    .map(project => ({
+      slug: project.slug,
+    }));
+}
+
+export async function generateMetadata({
+  params,
+}: ProjectRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+
+  const { project, detail } =
+    resolveProject(slug);
+
+  return createPageMetadata({
+    title: detail.seo.title,
+
+    description: detail.seo.description,
+
+    path: `/work/${project.slug}`,
+
+    primaryKeyword:
+      detail.seo.primaryKeyword,
+
+    relatedKeywords: [
+      ...detail.seo.relatedKeywords,
+    ],
+
+    searchQuestions: [
+      ...detail.seo.searchQuestions,
+    ],
+  });
+}
+
+export default async function ProjectRoute({
+  params,
+}: ProjectRouteProps) {
+  const { slug } = await params;
+
+  const { project, detail } =
+    resolveProject(slug);
+
+  return (
+    <CaseStudyPage
+      project={project}
+      detail={detail}
+    />
+  );
+}
+
+========================================
+FILE: src/content/blog.ts
+========================================
+import type {
+  BlogArticle,
+  BlogCategory,
+} from "@/types/blog";
+
+import {
+  isBlogPublished,
+} from "@/config/blog-publication";
+
+export const blogCategories: Record<
+  BlogCategory,
+  string
+> = {
+  shopify: "Shopify",
+  development: "Development",
+  "ui-ux": "UI/UX",
+  performance: "Performance",
+  seo: "SEO",
+};
+
+export const blogArticles:
+  readonly BlogArticle[] = [
+  {
+    id: "blog-01",
+    slug: "improve-shopify-store-performance",
+    title: "How to Improve Your Shopify Store's Performance",
+    excerpt:
+      "Explore practical approaches to image optimization, theme efficiency and a smoother shopping experience.",
+    category: "performance",
+    tags: [
+      "Shopify",
+      "Core Web Vitals",
+      "Performance",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/shopify-performance.jpg",
+      alt: "Illustrative laptop workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: true,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 1,
+    seo: {
+      title: "How to Improve Shopify Store Performance",
+      description:
+        "A planned guide to Shopify theme performance, image optimization and Core Web Vitals.",
+      primaryKeyword: "Shopify speed optimization",
+      relatedKeywords: [
+        "Shopify performance",
+        "Core Web Vitals",
+      ],
+      searchQuestions: [
+        "How can I make my Shopify store faster?",
+      ],
+    },
+  },
+  {
+    id: "blog-02",
+    slug: "shopify-store-design-principles",
+    title: "Essential Shopify Store Design Principles",
+    excerpt:
+      "A closer look at product presentation, storefront navigation and customer-focused e-commerce design.",
+    category: "shopify",
+    tags: [
+      "Shopify",
+      "E-commerce",
+      "Store Design",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/shopify-design.jpg",
+      alt: "Illustrative digital design workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: false,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 2,
+    seo: {
+      title: "Essential Shopify Store Design Principles",
+      description:
+        "A planned guide to Shopify storefront design and customer-focused shopping experiences.",
+      primaryKeyword: "Shopify store design",
+      relatedKeywords: [
+        "E-commerce UX",
+        "Shopify storefront design",
+      ],
+      searchQuestions: [
+        "What makes a good Shopify store design?",
+      ],
+    },
+  },
+  {
+    id: "blog-03",
+    slug: "building-responsive-websites",
+    title: "Building Better Responsive Websites",
+    excerpt:
+      "Explore flexible layouts, accessible interfaces and development practices for different screen sizes.",
+    category: "development",
+    tags: [
+      "Responsive Design",
+      "CSS",
+      "Frontend",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/responsive-websites.jpg",
+      alt: "Illustrative web development workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: false,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 3,
+    seo: {
+      title: "Building Better Responsive Websites",
+      description:
+        "A planned guide to responsive website layouts, accessible interfaces and frontend development.",
+      primaryKeyword: "Responsive website development",
+      relatedKeywords: [
+        "Mobile-first development",
+        "Responsive CSS",
+      ],
+      searchQuestions: [
+        "How do responsive websites work?",
+      ],
+    },
+  },
+  {
+    id: "blog-04",
+    slug: "ecommerce-user-experience",
+    title: "Designing a Better E-commerce User Experience",
+    excerpt:
+      "Understand how clear interfaces, thoughtful navigation and consistent design can support customer journeys.",
+    category: "ui-ux",
+    tags: [
+      "UI/UX",
+      "E-commerce",
+      "Accessibility",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/ecommerce-ux.jpg",
+      alt: "Illustrative interface design workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: false,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 4,
+    seo: {
+      title: "Designing a Better E-commerce User Experience",
+      description:
+        "A planned guide to customer-focused e-commerce interfaces and accessible design.",
+      primaryKeyword: "E-commerce user experience",
+      relatedKeywords: [
+        "E-commerce UX",
+        "Customer journey",
+      ],
+      searchQuestions: [
+        "How can I improve e-commerce usability?",
+      ],
+    },
+  },
+  {
+    id: "blog-05",
+    slug: "technical-seo-for-modern-websites",
+    title: "Technical SEO for Modern Websites",
+    excerpt:
+      "Explore crawlability, metadata, structured data and the technical foundations of search visibility.",
+    category: "seo",
+    tags: [
+      "Technical SEO",
+      "Structured Data",
+      "Next.js",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/technical-seo.jpg",
+      alt: "Illustrative technical development workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: false,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 5,
+    seo: {
+      title: "Technical SEO for Modern Websites",
+      description:
+        "A planned guide to crawlability, metadata and technical SEO foundations.",
+      primaryKeyword: "Technical SEO",
+      relatedKeywords: [
+        "Next.js SEO",
+        "Structured data",
+      ],
+      searchQuestions: [
+        "What is technical SEO?",
+      ],
+    },
+  },
+  {
+    id: "blog-06",
+    slug: "seo-geo-aeo-explained",
+    title: "SEO, GEO and AEO: Understanding Search Visibility",
+    excerpt:
+      "Explore the differences between traditional search optimization, generative search and answer-focused content.",
+    category: "seo",
+    tags: [
+      "SEO",
+      "GEO",
+      "AEO",
+      "AI Search",
+    ],
+    author: null,
+    publishedAt: null,
+    updatedAt: null,
+    cover: {
+      src: "/images/blog/ai-search.jpg",
+      alt: "Illustrative digital research workspace",
+      temporary: true,
+    },
+    sections: [],
+    sources: [],
+    featured: false,
+    status: "draft",
+    approvedForPublication: false,
+    enabled: true,
+    order: 6,
+    seo: {
+      title: "SEO, GEO and AEO Explained",
+      description:
+        "A planned introduction to traditional search, generative search and answer-focused optimization.",
+      primaryKeyword: "SEO GEO AEO",
+      relatedKeywords: [
+        "AI search visibility",
+        "Answer engine optimization",
+      ],
+      searchQuestions: [
+        "What is the difference between SEO, GEO and AEO?",
+      ],
+    },
+  },
+];
+
+export function getPublishedArticles():
+  BlogArticle[] {
+  return blogArticles
+    .filter(article =>
+      article.enabled &&
+      article.status === "published" &&
+      article.approvedForPublication &&
+      Boolean(article.author) &&
+      Boolean(article.publishedAt) &&
+      article.sections.some(section =>
+        section.paragraphs.some(
+          paragraph => paragraph.trim().length > 0
+        )
+      ) &&
+      isBlogPublished(article.slug)
+    )
+    .sort((a, b) => a.order - b.order);
+}
+
+export function getPreviewArticles():
+  BlogArticle[] {
+  return blogArticles
+    .filter(article =>
+      article.enabled &&
+      article.status === "draft"
+    )
+    .sort((a, b) => a.order - b.order);
+}
+
+export function getArticleBySlug(
+  slug: string
+): BlogArticle | undefined {
+  return getPublishedArticles().find(
+    article => article.slug === slug
+  );
+}
+
+========================================
+FILE: src/content/footer.ts
+========================================
+import {
+  contactCTAContent,
+} from "@/content/contact-cta";
+
+export const footerContent = {
+  copyrightYear: 2026,
+  brand: "YA.",
+  name: "Yousaf Abbas",
+
+  description:
+    "Shopify & Full Stack Web Developer.",
+
+  signature:
+    "Designed with purpose.",
+
+  navigation: [
+    {
+      label: "About",
+      href: "/#about",
+    },
+    {
+      label: "Services",
+      href: "/#services",
+    },
+    {
+      label: "Selected Work",
+      href: "/#work",
+    },
+    {
+      label: "Contact",
+      href: "/#contact",
+    },
+  ],
+
+  socials: [
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/yousafabbas/",
+    },
+    {
+      label: "GitHub",
+      href: "https://github.com/yousafabbas",
+    },
+    {
+      label: "Fiverr",
+      href: "https://www.fiverr.com/yousaf_abbas",
+    },
+    {
+      label: "WhatsApp",
+      href: contactCTAContent.whatsappHref,
+    },
+  ],
+} as const;
+
+========================================
+FILE: src/content/not-found.ts
+========================================
+import type {
+  RecoveryDestination,
+} from "@/types/not-found";
+
+export const notFoundContent = {
+  eyebrow: "A LITTLE OFF COURSE",
+
+  title: "Lost in the digital space?",
+
+  description:
+    "The page you are looking for may have moved or no longer exists. Find your way back to the right destination.",
+
+  primaryAction: "Back to Home",
+
+  secondaryAction: "Find a Page",
+
+  recoveryHeading: "Find your next destination.",
+
+  recoveryDescription:
+    "Explore the portfolio or search for the page you need.",
+} as const;
+
+export const recoveryDestinations:
+  readonly RecoveryDestination[] = [
+  {
+    id: "home",
+    title: "Home",
+    description: "Return to the main portfolio.",
+    href: "/",
+    icon: "home",
+    keywords: ["homepage", "main", "start"],
+    featured: false,
+  },
+  {
+    id: "about",
+    title: "About Me",
+    description: "Discover the person behind YA.",
+    href: "/about",
+    icon: "user",
+    keywords: ["yousaf", "abbas", "developer", "profile"],
+    featured: false,
+  },
+  {
+    id: "services",
+    title: "Services",
+    description: "Explore development solutions.",
+    href: "/services",
+    icon: "services",
+    keywords: [
+      "shopify",
+      "website",
+      "development",
+      "design",
+      "redesign",
+      "pricing",
+    ],
+    featured: true,
+  },
+  {
+    id: "work",
+    title: "Selected Work",
+    description: "Explore projects and case studies.",
+    href: "/work",
+    icon: "work",
+    keywords: [
+      "portfolio",
+      "projects",
+      "case studies",
+      "examples",
+    ],
+    featured: true,
+  },
+  {
+    id: "skills",
+    title: "Skills",
+    description: "Discover the technical toolkit.",
+    href: "/skills",
+    icon: "skills",
+    keywords: [
+      "technology",
+      "react",
+      "next.js",
+      "liquid",
+      "tools",
+    ],
+    featured: false,
+  },
+  {
+    id: "process",
+    title: "Process",
+    description: "Understand the development journey.",
+    href: "/process",
+    icon: "process",
+    keywords: [
+      "workflow",
+      "timeline",
+      "steps",
+      "method",
+    ],
+    featured: false,
+  },
+  {
+    id: "testimonials",
+    title: "Testimonials",
+    description: "Explore client feedback information.",
+    href: "/testimonials",
+    icon: "testimonials",
+    keywords: ["reviews", "feedback", "clients"],
+    featured: false,
+  },
+  {
+    id: "faq",
+    title: "Frequently Asked Questions",
+    description: "Find answers to common questions.",
+    href: "/faq",
+    icon: "faq",
+    keywords: ["help", "questions", "answers", "support"],
+    featured: false,
+  },
+  {
+    id: "blog",
+    title: "Insights",
+    description: "Explore development knowledge.",
+    href: "/blog",
+    icon: "blog",
+    keywords: [
+      "blog",
+      "articles",
+      "seo",
+      "performance",
+      "guides",
+    ],
+    featured: true,
+  },
+  {
+    id: "contact",
+    title: "Contact",
+    description: "Discuss your next project.",
+    href: "/contact",
+    icon: "contact",
+    keywords: [
+      "email",
+      "whatsapp",
+      "hire",
+      "booking",
+      "message",
+    ],
+    featured: true,
+  },
+];
+
+========================================
+FILE: src/content/search-index.ts
+========================================
+import type { SearchItem } from "@/types/search";
+
+export const searchIndex: SearchItem[] = [
+  {
+    id: "home",
+    title: "Home",
+    description: "Explore the portfolio",
+    href: "/",
+    category: "Page",
+    keywords: ["home", "portfolio", "developer"],
+  },
+  {
+    id: "about",
+    title: "About Me",
+    description: "Background and professional experience",
+    href: "/about",
+    category: "Page",
+    keywords: ["about", "experience", "developer", "bio"],
+  },
+  {
+    id: "services",
+    title: "Services",
+    description: "Explore development services",
+    href: "/services",
+    category: "Page",
+    keywords: ["services", "development", "design"],
+  },
+  {
+    id: "shopify-redesign",
+    title: "Shopify Store Redesign",
+    description: "Shopify storefront design and development",
+    href: "/services/shopify-store-redesign",
+    category: "Service",
+    keywords: ["shopify", "store", "redesign", "ecommerce"],
+  },
+  {
+    id: "shopify-theme",
+    title: "Custom Shopify Theme Development",
+    description: "Custom Shopify theme solutions",
+    href: "/services/custom-shopify-theme-development",
+    category: "Service",
+    keywords: ["shopify", "theme", "liquid", "custom"],
+  },
+  {
+    id: "responsive-websites",
+    title: "Custom Responsive Websites",
+    description: "Responsive website development",
+    href: "/services/custom-responsive-websites",
+    category: "Service",
+    keywords: ["website", "responsive", "frontend", "full stack"],
+  },
+  {
+    id: "optimization",
+    title: "Speed & UI/UX Optimization",
+    description: "Website performance and user experience",
+    href: "/services/speed-ui-ux-optimization",
+    category: "Service",
+    keywords: ["speed", "performance", "ui", "ux", "optimization"],
+  },
+  {
+    id: "work",
+    title: "Selected Work",
+    description: "Explore projects and case studies",
+    href: "/work",
+    category: "Page",
+    keywords: ["work", "projects", "case studies", "portfolio"],
+  },
+  {
+    id: "skills",
+    title: "Skills & Technologies",
+    description: "Development tools and technologies",
+    href: "/skills",
+    category: "Page",
+    keywords: ["skills", "technology", "tools", "stack"],
+  },
+  {
+    id: "process",
+    title: "Working Process",
+    description: "Explore the development process",
+    href: "/process",
+    category: "Page",
+    keywords: ["process", "workflow", "steps"],
+  },
+  {
+    id: "testimonials",
+    title: "Testimonials",
+    description: "Client experiences and feedback",
+    href: "/testimonials",
+    category: "Page",
+    keywords: ["reviews", "testimonials", "feedback"],
+  },
+  {
+    id: "faq",
+    title: "Frequently Asked Questions",
+    description: "Answers to common questions",
+    href: "/faq",
+    category: "Page",
+    keywords: ["faq", "questions", "answers", "help"],
+  },
+  {
+    id: "blog",
+    title: "Blog & Insights",
+    description: "Articles and development insights",
+    href: "/blog",
+    category: "Page",
+    keywords: ["blog", "articles", "insights", "learning"],
+  },
+  {
+    id: "contact",
+    title: "Contact & Booking",
+    description: "Discuss your next project",
+    href: "/contact",
+    category: "Page",
+    keywords: ["contact", "hire", "booking", "email", "quote"],
+  },
+];
+
+========================================
+FILE: src/hooks/useActiveNavigation.ts
+========================================
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
+import { navigationItems } from "@/config/navigation";
+
+function getRouteActiveHref(
+  pathname: string
+): string {
+  const activeItem = navigationItems.find(
+    (item) => {
+      if (item.href === "/") {
+        return pathname === "/";
+      }
+
+      return (
+        pathname === item.href ||
+        pathname.startsWith(`${item.href}/`)
+      );
+    }
+  );
+
+  return activeItem?.href ?? "";
+}
+
+export function useActiveNavigation() {
+  const pathname = usePathname();
+
+  const [activeSection, setActiveSection] =
+    useState("/");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    let frame = 0;
+    let disposed = false;
+
+    function updateActiveSection() {
+      if (disposed) return;
+
+      const activationLine = Math.min(
+        window.innerHeight * 0.35,
+        280
+      );
+
+      let activeHref = "/";
+      let nearestTop = -Infinity;
+
+      for (const item of navigationItems) {
+        const section =
+          document.getElementById(
+            item.sectionId
+          );
+
+        if (!section) continue;
+
+        const rect =
+          section.getBoundingClientRect();
+
+        const isCurrentSection =
+          rect.top <= activationLine &&
+          rect.bottom > activationLine;
+
+        if (
+          isCurrentSection &&
+          rect.top > nearestTop
+        ) {
+          nearestTop = rect.top;
+          activeHref = item.href;
+        }
+      }
+
+      setActiveSection((previous) =>
+        previous === activeHref
+          ? previous
+          : activeHref
+      );
+    }
+
+    function scheduleUpdate() {
+      if (frame || disposed) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateActiveSection();
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      scheduleUpdate,
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "resize",
+      scheduleUpdate
+    );
+
+    window.addEventListener(
+      "hashchange",
+      scheduleUpdate
+    );
+
+    window.addEventListener(
+      "ya:preloader-complete",
+      scheduleUpdate
+    );
+
+    const resizeObserver =
+      new ResizeObserver(scheduleUpdate);
+
+    resizeObserver.observe(document.body);
+
+    for (const item of navigationItems) {
+      const section =
+        document.getElementById(
+          item.sectionId
+        );
+
+      if (section) {
+        resizeObserver.observe(section);
+      }
+    }
+
+    document.fonts.ready.then(() => {
+      if (!disposed) {
+        scheduleUpdate();
+      }
+    });
+
+    scheduleUpdate();
+
+    return () => {
+      disposed = true;
+
+      cancelAnimationFrame(frame);
+
+      resizeObserver.disconnect();
+
+      window.removeEventListener(
+        "scroll",
+        scheduleUpdate
+      );
+
+      window.removeEventListener(
+        "resize",
+        scheduleUpdate
+      );
+
+      window.removeEventListener(
+        "hashchange",
+        scheduleUpdate
+      );
+
+      window.removeEventListener(
+        "ya:preloader-complete",
+        scheduleUpdate
+      );
+    };
+  }, [pathname]);
+
+  return pathname === "/"
+    ? activeSection
+    : getRouteActiveHref(pathname);
+}
+
+========================================
+FILE: src/types/search.ts
+========================================
+export type SearchCategory =
+  | "Page"
+  | "Service"
+  | "Project"
+  | "Article";
+
+export interface SearchItem {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  category: SearchCategory;
+  keywords: string[];
+}
+
+========================================
+FILE: src\components\internal-page\index.ts
+========================================
+export { default as PageShell } from "./PageShell";
+export { default as PageBreadcrumbs } from "./PageBreadcrumbs";
+export { default as PageHero } from "./PageHero";
+export { default as PageSection } from "./PageSection";
+export { default as PageSectionHeading } from "./PageSectionHeading";
+export { default as PageReveal } from "./PageReveal";
+export { default as PageCTA } from "./PageCTA";
+export { default as PageAction } from "./PageAction";
+
+========================================
+FILE: src\components\internal-page\internal-page.module.css
+========================================
+.shell {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  color: var(--ya-text, #f4efe8);
+  background: var(--ya-bg, #0b1012);
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: 20px clamp(48px, 7vw, 100px);
+  border-bottom: 1px solid #223034;
+}
+
+.heroGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 80% 25%,
+      rgba(232, 132, 92, .075),
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 10% 80%,
+      rgba(53, 72, 77, .12),
+      transparent 55%
+    );
+}
+
+.breadcrumbs {
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.breadcrumbList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.breadcrumbItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #93a3a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.breadcrumbItem a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.breadcrumbItem a:hover {
+  color: #f4efe8;
+}
+
+.breadcrumbItem span[aria-current] {
+  color: #e9d8b4;
+}
+
+.breadcrumbIcon {
+  flex-shrink: 0;
+  color: #617174;
+}
+
+.heroLayout {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.heroSplit {
+  grid-template-columns:
+    minmax(0, 1.1fr)
+    minmax(0, .9fr);
+}
+
+.heroCentered:not(.heroSplit) {
+  justify-items: center;
+  text-align: center;
+}
+
+.heroCentered:not(.heroSplit) .actions {
+  justify-content: center;
+}
+
+.heroContent,
+.heroArtwork {
+  min-width: 0;
+}
+
+.heroContent {
+  max-width: 900px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(42px, 6.5vw, 92px);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+  overflow-wrap: break-word;
+}
+
+.gradientText {
+  color: #e9d8b4;
+  background: linear-gradient(
+    135deg,
+    #e8845c,
+    #e9d8b4
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroDescription {
+  max-width: 680px;
+  margin: 22px 0 0;
+  color: #a8b5b6;
+  font-size: clamp(15px, 1.5vw, 19px);
+  line-height: 1.8;
+}
+
+.heroCentered .heroDescription {
+  margin-inline: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    transform 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.action svg {
+  flex-shrink: 0;
+  transition: transform 300ms ease;
+}
+
+.primaryAction {
+  background: linear-gradient(
+    135deg,
+    #e8845c,
+    #e9d8b4
+  );
+  color: #1a0c06;
+}
+
+.secondaryAction {
+  background: #141d20;
+  border-color: #35484d;
+  color: #f4efe8;
+}
+
+.action:focus-visible,
+.breadcrumbItem a:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 4px;
+}
+
+.section {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+
+.sectionCompact {
+  padding-block: clamp(32px, 4vw, 60px);
+}
+
+.sectionNormal {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.sectionLarge {
+  padding-block: clamp(56px, 8vw, 112px);
+}
+
+.sectionDivided {
+  border-top: 1px solid #223034;
+}
+
+.sectionHeading {
+  max-width: 800px;
+  margin-bottom: clamp(24px, 4vw, 48px);
+}
+
+.headingCentered {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.sectionDescription {
+  margin: 14px 0 0;
+  color: #93a3a5;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.ctaPanel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(24px, 4vw, 52px);
+  border: 1px solid #805c49;
+  border-radius: 24px;
+  background:
+    radial-gradient(
+      ellipse at 100% 100%,
+      rgba(232, 132, 92, .1),
+      transparent 65%
+    ),
+    #141d20;
+}
+
+.ctaContent {
+  min-width: 0;
+  max-width: 720px;
+}
+
+.ctaTitle {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.ctaDescription {
+  margin: 12px 0 0;
+  color: #93a3a5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ctaPanel .actions {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    transform: translateY(-2px);
+  }
+
+  .action:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  .primaryAction:hover {
+    box-shadow: 0 8px 30px
+      rgba(232, 132, 92, .12);
+  }
+
+  .secondaryAction:hover {
+    border-color: #e8845c;
+  }
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .heroSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ctaPanel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  .hero {
+    padding-block: 8px 40px;
+  }
+
+  .breadcrumbs {
+    margin-bottom: 20px;
+  }
+
+  .heroTitle {
+    font-size: clamp(36px, 9vw, 52px);
+  }
+
+  .heroDescription {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .action {
+    min-height: 48px;
+    padding-inline: 16px;
+    font-size: 13px;
+  }
+
+  .section {
+    scroll-margin-top: 84px;
+  }
+
+  .sectionCompact {
+    padding-block: 32px;
+  }
+
+  .sectionNormal {
+    padding-block: 44px;
+  }
+
+  .sectionLarge {
+    padding-block: 52px;
+  }
+
+  .sectionHeading {
+    margin-bottom: 24px;
+  }
+
+  .sectionTitle {
+    font-size: clamp(30px, 7vw, 42px);
+  }
+
+  .sectionDescription {
+    font-size: 15px;
+  }
+
+  .ctaPanel {
+    padding: 24px 20px;
+    border-radius: 18px;
+    gap: 20px;
+  }
+
+  .ctaPanel .actions {
+    width: 100%;
+  }
+
+  .ctaPanel .action {
+    flex: 1;
+  }
+}
+
+@media (max-width: 374px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .action {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action,
+  .action svg,
+  .breadcrumbItem a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+========================================
+FILE: src\components\internal-page\PageAction.tsx
+========================================
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+import type {
+  InternalPageAction,
+} from "@/types/internal-page";
+
+import styles from "./internal-page.module.css";
+
+export default function PageAction({
+  label,
+  href,
+  variant = "primary",
+}: InternalPageAction) {
+  const className = [
+    styles.action,
+    variant === "primary"
+      ? styles.primaryAction
+      : styles.secondaryAction,
+  ].join(" ");
+
+  const content = (
+    <>
+      <span>{label}</span>
+      <ArrowUpRight
+        size={17}
+        aria-hidden="true"
+      />
+    </>
+  );
+
+  if (href.startsWith("/") && !href.startsWith("//")) {
+    return (
+      <Link
+        href={href}
+        className={className}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      className={className}
+    >
+      {content}
+    </a>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageBreadcrumbs.tsx
+========================================
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+
+import type {
+  BreadcrumbItem,
+} from "@/types/internal-page";
+
+import styles from "./internal-page.module.css";
+
+interface PageBreadcrumbsProps {
+  items: readonly BreadcrumbItem[];
+}
+
+export default function PageBreadcrumbs({
+  items,
+}: PageBreadcrumbsProps) {
+  const breadcrumbs = [
+    { label: "Home", href: "/" },
+    ...items,
+  ];
+
+  return (
+    <nav
+      aria-label="Breadcrumb"
+      className={styles.breadcrumbs}
+    >
+      <ol className={styles.breadcrumbList}>
+        {breadcrumbs.map((item, index) => {
+          const current =
+            index === breadcrumbs.length - 1;
+
+          return (
+            <li
+              key={`${item.label}-${index}`}
+              className={styles.breadcrumbItem}
+            >
+              {index > 0 && (
+                <ChevronRight
+                  size={13}
+                  aria-hidden="true"
+                  className={styles.breadcrumbIcon}
+                />
+              )}
+
+              {item.href && !current ? (
+                <Link href={item.href}>
+                  {item.label}
+                </Link>
+              ) : (
+                <span
+                  aria-current={
+                    current ? "page" : undefined
+                  }
+                >
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageCTA.tsx
+========================================
+import type {
+  InternalPageAction,
+} from "@/types/internal-page";
+
+import PageSection from "./PageSection";
+import PageReveal from "./PageReveal";
+import PageAction from "./PageAction";
+
+import styles from "./internal-page.module.css";
+
+interface PageCTAProps {
+  id: string;
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  actions?: readonly InternalPageAction[];
+}
+
+export default function PageCTA({
+  id,
+  eyebrow = "LET'S WORK TOGETHER",
+  title = "Have a project in mind?",
+  description =
+    "Let's discuss your ideas and build the right solution for your business.",
+  actions = [
+    {
+      label: "Start a Project",
+      href: "/#contact",
+      variant: "primary",
+    },
+  ],
+}: PageCTAProps) {
+  const headingId = `${id}-heading`;
+
+  return (
+    <PageSection
+      id={id}
+      labelledBy={headingId}
+      spacing="compact"
+    >
+      <PageReveal>
+        <div
+          className={styles.ctaPanel}
+          data-internal-reveal
+        >
+          <div className={styles.ctaContent}>
+            <p className={styles.eyebrow}>
+              {eyebrow}
+            </p>
+
+            <h2
+              id={headingId}
+              className={styles.ctaTitle}
+            >
+              {title}
+            </h2>
+
+            <p className={styles.ctaDescription}>
+              {description}
+            </p>
+          </div>
+
+          <div className={styles.actions}>
+            {actions.map(action => (
+              <PageAction
+                key={action.href}
+                {...action}
+              />
+            ))}
+          </div>
+        </div>
+      </PageReveal>
+    </PageSection>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageHero.tsx
+========================================
+import type { ReactNode } from "react";
+
+import type {
+  BreadcrumbItem,
+  InternalPageHeroData,
+} from "@/types/internal-page";
+
+import PageBreadcrumbs from "./PageBreadcrumbs";
+import PageAction from "./PageAction";
+import PageReveal from "./PageReveal";
+
+import styles from "./internal-page.module.css";
+
+interface PageHeroProps {
+  content: InternalPageHeroData;
+  breadcrumbs: readonly BreadcrumbItem[];
+  artwork?: ReactNode;
+  align?: "left" | "center";
+}
+
+export default function PageHero({
+  content,
+  breadcrumbs,
+  artwork,
+  align = "left",
+}: PageHeroProps) {
+  return (
+    <header
+      className={styles.hero}
+      aria-labelledby="internal-page-title"
+    >
+      <div
+        className={styles.heroGlow}
+        aria-hidden="true"
+      />
+
+      <div className={styles.container}>
+        <PageBreadcrumbs items={breadcrumbs} />
+
+        <PageReveal
+          className={[
+            styles.heroLayout,
+            artwork ? styles.heroSplit : "",
+            align === "center"
+              ? styles.heroCentered
+              : "",
+          ].filter(Boolean).join(" ")}
+        >
+          <div className={styles.heroContent}>
+            <p
+              className={styles.eyebrow}
+              data-internal-reveal
+            >
+              {content.eyebrow}
+            </p>
+
+            <h1
+              id="internal-page-title"
+              className={styles.heroTitle}
+              data-internal-reveal
+            >
+              {content.title}
+
+              {content.accent && (
+                <span className={styles.gradientText}>
+                  {" "}{content.accent}
+                </span>
+              )}
+            </h1>
+
+            <p
+              className={styles.heroDescription}
+              data-internal-reveal
+            >
+              {content.description}
+            </p>
+
+            {Boolean(content.actions?.length) && (
+              <div
+                className={styles.actions}
+                data-internal-reveal
+              >
+                {content.actions?.map(action => (
+                  <PageAction
+                    key={action.href}
+                    {...action}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          {artwork && (
+            <div
+              className={styles.heroArtwork}
+              data-internal-reveal
+            >
+              {artwork}
+            </div>
+          )}
+        </PageReveal>
+      </div>
+    </header>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageReveal.tsx
+========================================
+"use client";
+
+import {
+  useEffect,
+  useRef,
+} from "react";
+
+import type { ReactNode } from "react";
+
+import {
+  createReplayReveal,
+} from "@/animations/scroll-replay";
+
+interface PageRevealProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export default function PageReveal({
+  children,
+  className,
+}: PageRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = ref.current;
+
+    if (!root) return;
+
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let cleanup: (() => void) | undefined;
+
+    function setup() {
+      cleanup?.();
+      cleanup = undefined;
+
+      if (!root || media.matches) return;
+
+      const elements = Array.from(
+        root.querySelectorAll<HTMLElement>(
+          "[data-internal-reveal]"
+        )
+      ).filter(element =>
+        !element.parentElement?.closest(
+          "[data-internal-reveal]"
+        )
+      );
+
+      cleanup = createReplayReveal(
+        root,
+        elements.length ? elements : [root]
+      );
+    }
+
+    setup();
+
+    media.addEventListener("change", setup);
+
+    return () => {
+      cleanup?.();
+      media.removeEventListener("change", setup);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      className={className}
+    >
+      {children}
+    </div>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageSection.tsx
+========================================
+import type { ReactNode } from "react";
+
+import styles from "./internal-page.module.css";
+
+interface PageSectionProps {
+  children: ReactNode;
+  id?: string;
+  labelledBy?: string;
+  className?: string;
+  spacing?: "compact" | "normal" | "large";
+  divided?: boolean;
+}
+
+export default function PageSection({
+  children,
+  id,
+  labelledBy,
+  className,
+  spacing = "normal",
+  divided = false,
+}: PageSectionProps) {
+  const spacingClass = {
+    compact: styles.sectionCompact,
+    normal: styles.sectionNormal,
+    large: styles.sectionLarge,
+  }[spacing];
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={labelledBy}
+      className={[
+        styles.section,
+        spacingClass,
+        divided ? styles.sectionDivided : "",
+        className,
+      ].filter(Boolean).join(" ")}
+    >
+      <div className={styles.container}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageSectionHeading.tsx
+========================================
+import styles from "./internal-page.module.css";
+
+interface PageSectionHeadingProps {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  description?: string;
+  align?: "left" | "center";
+}
+
+export default function PageSectionHeading({
+  id,
+  eyebrow,
+  title,
+  accent,
+  description,
+  align = "left",
+}: PageSectionHeadingProps) {
+  return (
+    <header
+      className={[
+        styles.sectionHeading,
+        align === "center"
+          ? styles.headingCentered
+          : "",
+      ].filter(Boolean).join(" ")}
+      data-internal-reveal
+    >
+      {eyebrow && (
+        <p className={styles.eyebrow}>
+          {eyebrow}
+        </p>
+      )}
+
+      <h2
+        id={id}
+        className={styles.sectionTitle}
+      >
+        {title}
+
+        {accent && (
+          <span className={styles.gradientText}>
+            {" "}{accent}
+          </span>
+        )}
+      </h2>
+
+      {description && (
+        <p className={styles.sectionDescription}>
+          {description}
+        </p>
+      )}
+    </header>
+  );
+}
+
+========================================
+FILE: src\components\internal-page\PageShell.tsx
+========================================
+import type { ReactNode } from "react";
+
+import styles from "./internal-page.module.css";
+
+interface PageShellProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export default function PageShell({
+  children,
+  className,
+}: PageShellProps) {
+  return (
+    <main
+      className={[
+        styles.shell,
+        className,
+      ].filter(Boolean).join(" ")}
+      data-internal-page
+    >
+      {children}
+    </main>
+  );
+}
+
+========================================
+FILE: src\components\navigation\DesktopNavigation.tsx
+========================================
+
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import {
+  navigationItems,
+} from "@/config/navigation";
+
+import styles from "./navbar.module.css";
+
+export default function DesktopNavigation() {
+  const pathname = usePathname();
+
+  const isActiveLink = (href: string) => {
+    if (href.includes("#")) {
+      return false;
+    }
+
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`)
+    );
+  };
+
+  return (
+    <nav
+      className={styles.desktopNavigation}
+      aria-label="Main navigation"
+    >
+      <ul className={styles.navigationList}>
+        {navigationItems.map((item) => {
+          const active = isActiveLink(item.href);
+
+          return (
+            <li
+              key={item.id}
+              className={styles.navigationItem}
+            >
+              <Link
+                href={item.href}
+                className={[
+                  styles.navigationLink,
+                  active ? styles.activeLink : "",
+                ].join(" ")}
+                aria-current={
+                  active ? "page" : undefined
+                }
+              >
+                <span className={styles.linkLabel}>
+                  {item.label}
+                </span>
+
+                <span
+                  className={styles.activeDot}
+                  aria-hidden="true"
+                />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+
+========================================
+FILE: src\components\navigation\index.ts
+========================================
+
+export { default as Navbar } from "./Navbar";
+
+
+========================================
+FILE: src\components\navigation\MobileMenuButton.tsx
+========================================
+
+import type { Ref } from "react";
+
+import styles from "./mobile-navigation.module.css";
+
+interface MobileMenuButtonProps {
+  open: boolean;
+  onClick: () => void;
+  buttonRef?: Ref<HTMLButtonElement>;
+}
+
+export default function MobileMenuButton({
+  open,
+  onClick,
+  buttonRef,
+}: MobileMenuButtonProps) {
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      className={[
+        styles.menuButton,
+        open ? styles.menuButtonOpen : "",
+      ].join(" ")}
+      aria-label={
+        open
+          ? "Close navigation menu"
+          : "Open navigation menu"
+      }
+      aria-expanded={open}
+      aria-controls="ya-mobile-menu"
+      onClick={onClick}
+    >
+      <svg
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          className={styles.menuLineTop}
+          d="M5 8H19"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+
+        <path
+          className={styles.menuLineBottom}
+          d="M5 16H19"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </svg>
+    </button>
+  );
+}
+
+
+========================================
+FILE: src\components\navigation\MobileMenuFooter.tsx
+========================================
+
+import Link from "next/link";
+
+import { Mail } from "lucide-react";
+
+import { socialLinks } from "@/config/social";
+import { navigationCTA } from "@/config/navigation";
+
+import GithubIcon from "@/icons/GithubIcon";
+import LinkedinIcon from "@/icons/LinkedinIcon";
+import ArrowUpRightIcon from "@/icons/ArrowUpRightIcon";
+
+import styles from "./mobile-navigation.module.css";
+
+const socialIcons = {
+  linkedin: LinkedinIcon,
+  github: GithubIcon,
+  email: Mail,
+};
+
+interface MobileMenuFooterProps {
+  onNavigate: () => void;
+}
+
+export default function MobileMenuFooter({
+  onNavigate,
+}: MobileMenuFooterProps) {
+  return (
+    <div
+      className={styles.menuFooter}
+      data-mobile-menu-footer
+    >
+      <Link
+        href={navigationCTA.href}
+        className={styles.hireButton}
+        onClick={onNavigate}
+      >
+        <span>{navigationCTA.label}</span>
+
+        <ArrowUpRightIcon
+          className={styles.hireIcon}
+        />
+      </Link>
+
+      <div className={styles.socialLinks}>
+        {socialLinks.map((social) => {
+          const Icon = socialIcons[social.id];
+
+          const external =
+            social.href.startsWith("https://");
+
+          return (
+            <a
+              key={social.id}
+              href={social.href}
+              className={styles.socialLink}
+              aria-label={social.label}
+              title={social.label}
+              target={
+                external ? "_blank" : undefined
+              }
+              rel={
+                external
+                  ? "noopener noreferrer"
+                  : undefined
+              }
+            >
+              <Icon
+                width={17}
+                height={17}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+            </a>
+          );
+        })}
+      </div>
+
+      <div className={styles.availability}>
+        <span
+          className={styles.availabilityDot}
+          aria-hidden="true"
+        />
+
+        <span>
+          Available for new projects
+        </span>
+      </div>
+    </div>
+  );
+}
+
+
+========================================
+FILE: src\components\navigation\MobileMenuLinks.tsx
+========================================
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+import { navigationItems } from "@/config/navigation";
+
+import { useActiveNavigation } from "@/hooks/useActiveNavigation";
+
+import ArrowUpRightIcon from "@/icons/ArrowUpRightIcon";
+
+import styles from "./mobile-navigation.module.css";
+
+interface MobileMenuLinksProps {
+  onNavigate: () => void;
+}
+
+export default function MobileMenuLinks({
+  onNavigate,
+}: MobileMenuLinksProps) {
+  const pathname = usePathname();
+
+  const activeHref = useActiveNavigation();
+
+  return (
+    <nav
+      className={styles.navigation}
+      aria-label="Mobile navigation"
+    >
+      <ul className={styles.navigationList}>
+        {navigationItems.map((item) => {
+          const active =
+            activeHref === item.href;
+
+          const currentPage =
+            pathname === item.href;
+
+          return (
+            <li
+              key={item.id}
+              className={styles.navigationItem}
+              data-mobile-menu-item
+            >
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                className={[
+                  styles.navigationLink,
+                  active
+                    ? styles.activeLink
+                    : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-current={
+                  active
+                    ? currentPage
+                      ? "page"
+                      : "location"
+                    : undefined
+                }
+              >
+                <span
+                  className={styles.linkNumber}
+                >
+                  {item.number}
+                </span>
+
+                <span
+                  className={styles.linkLabel}
+                >
+                  {item.label}
+                </span>
+
+                <span
+                  className={styles.linkIndicator}
+                  aria-hidden="true"
+                >
+                  {active ? (
+                    <span
+                      className={styles.activeDot}
+                    />
+                  ) : (
+                    <ArrowUpRightIcon
+                      className={styles.linkArrow}
+                    />
+                  )}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+========================================
+FILE: src\components\navigation\MobileMenuPanel.tsx
+========================================
+import NavbarLogo from "./NavbarLogo";
+import MobileMenuButton from "./MobileMenuButton";
+import MobileMenuLinks from "./MobileMenuLinks";
+import MobileMenuFooter from "./MobileMenuFooter";
+
+import styles from "./mobile-navigation.module.css";
+
+interface MobileMenuPanelProps {
+  onClose: () => void;
+  onNavigate: () => void;
+}
+
+export default function MobileMenuPanel({
+  onClose,
+  onNavigate,
+}: MobileMenuPanelProps) {
+  return (
+    <div
+      className={styles.menuPanel}
+      data-mobile-menu-panel
+      data-lenis-prevent
+    >
+      <div
+        className={styles.menuHeader}
+        data-mobile-menu-header
+      >
+        <NavbarLogo
+          onNavigate={onNavigate}
+        />
+
+        <MobileMenuButton
+          open={true}
+          onClick={onClose}
+        />
+      </div>
+
+      <MobileMenuLinks
+        onNavigate={onNavigate}
+      />
+
+      <MobileMenuFooter
+        onNavigate={onNavigate}
+      />
+    </div>
+  );
+}
+
+========================================
+FILE: src\components\navigation\mobile-navigation.module.css
+========================================
+
+/* ========================================
+   DESIGN 002-B
+   YA. MOBILE NAVIGATION
+   ======================================== */
+
+/* ========================================
+   CUSTOM MENU BUTTON
+   ======================================== */
+
+.menuButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--ya-text);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.menuButton svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.menuLineTop {
+  transform-origin: 12px 8px;
+
+  transition:
+    transform 350ms var(--ya-ease);
+}
+
+.menuLineBottom {
+  transform-origin: 12px 16px;
+
+  transition:
+    transform 350ms var(--ya-ease);
+}
+
+.menuButtonOpen {
+  color: var(--ya-accent);
+}
+
+.menuButtonOpen .menuLineTop {
+  transform:
+    translateY(4px) rotate(45deg);
+}
+
+.menuButtonOpen .menuLineBottom {
+  transform:
+    translateY(-4px) rotate(-45deg);
+}
+
+@media (hover: hover) {
+  .menuButton:hover {
+    background: var(--ya-surface-elevated);
+    border-color: var(--ya-accent);
+    color: var(--ya-accent);
+  }
+}
+
+.menuButton:focus-visible {
+  outline: 1px solid var(--ya-accent);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   FULL SCREEN DIALOG
+   ======================================== */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+
+  padding:
+    max(16px, env(safe-area-inset-top))
+    16px
+    max(16px, env(safe-area-inset-bottom));
+
+  border: 0;
+
+  background: transparent;
+  color: var(--ya-text);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+}
+
+.dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: rgba(4, 9, 11, 0.76);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ========================================
+   EXPANDED MENU PANEL
+   ======================================== */
+
+.menuPanel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 560px;
+
+  max-height: calc(100dvh - 32px);
+
+  margin-inline: auto;
+
+  padding: 14px 20px 24px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(232, 132, 92, 0.035),
+      transparent 50%
+    ),
+    var(--ya-bg-alt);
+
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.4);
+
+  transform-origin: top center;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color:
+    var(--ya-border-strong) transparent;
+}
+
+/* ========================================
+   MENU TOP HEADER
+   ======================================== */
+
+.menuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  padding-bottom: 16px;
+  margin-bottom: 6px;
+
+  border-bottom: 1px solid var(--ya-border);
+}
+
+/* ========================================
+   NUMBERED NAVIGATION
+   ======================================== */
+
+.navigation {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.navigationList {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.navigationItem {
+  position: relative;
+
+  border-bottom:
+    1px solid var(--ya-border);
+}
+
+.navigationLink {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    28px minmax(0, 1fr) 24px;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+
+  padding: 10px 4px;
+
+  color: var(--ya-text);
+
+  transition:
+    color 250ms ease,
+    padding 300ms var(--ya-ease);
+}
+
+.linkNumber {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: 0.04em;
+
+  color: var(--ya-text-muted);
+
+  transition:
+    color 250ms ease;
+}
+
+.linkLabel {
+  font-family: var(--font-heading), sans-serif;
+
+  font-size: clamp(19px, 5vw, 24px);
+  font-weight: 500;
+
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+.linkIndicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+}
+
+.linkArrow {
+  width: 16px;
+  height: 16px;
+
+  color: var(--ya-text-subtle);
+
+  opacity: 0.6;
+
+  transition:
+    color 250ms ease,
+    opacity 250ms ease,
+    transform 250ms var(--ya-ease);
+}
+
+.activeDot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+
+  box-shadow:
+    0 0 9px rgba(232, 132, 92, 0.45);
+}
+
+.activeLink .linkNumber {
+  color: var(--ya-accent);
+}
+
+.activeLink .linkLabel {
+  color: var(--ya-accent);
+}
+
+@media (hover: hover) {
+  .navigationLink:hover {
+    padding-left: 10px;
+    color: var(--ya-accent);
+  }
+
+  .navigationLink:hover .linkNumber {
+    color: var(--ya-accent);
+  }
+
+  .navigationLink:hover .linkArrow {
+    color: var(--ya-accent);
+    opacity: 1;
+
+    transform: translate(2px, -2px);
+  }
+}
+
+.navigationLink:focus-visible {
+  outline: 1px solid var(--ya-accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+/* ========================================
+   MENU FOOTER
+   ======================================== */
+
+.menuFooter {
+  display: flex;
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  gap: 20px;
+
+  margin-top: 24px;
+}
+
+/* Full width Hire Me button */
+
+.hireButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+
+  padding: 12px 24px;
+
+  border-radius: var(--ya-radius-full);
+
+  background: linear-gradient(
+    110deg,
+    var(--ya-accent),
+    #f2b28e
+  );
+
+  color: var(--ya-on-accent);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  transition:
+    transform 250ms var(--ya-ease),
+    box-shadow 250ms ease;
+}
+
+.hireIcon {
+  width: 18px;
+  height: 18px;
+
+  transition:
+    transform 250ms var(--ya-ease);
+}
+
+@media (hover: hover) {
+  .hireButton:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+      0 5px 24px rgba(232, 132, 92, 0.25);
+  }
+
+  .hireButton:hover .hireIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.hireButton:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   SOCIAL ICONS
+   ======================================== */
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.socialLink {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--ya-text-muted);
+
+  transition:
+    background 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease,
+    transform 250ms var(--ya-ease);
+}
+
+@media (hover: hover) {
+  .socialLink:hover {
+    color: var(--ya-accent);
+
+    border-color: var(--ya-accent);
+
+    background:
+      rgba(232, 132, 92, 0.05);
+
+    transform: translateY(-3px);
+  }
+}
+
+/* ========================================
+   AVAILABILITY INDICATOR
+   ======================================== */
+
+.availability {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.5;
+}
+
+.availabilityDot {
+  position: relative;
+
+  width: 6px;
+  height: 6px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+}
+
+.availabilityDot::after {
+  content: "";
+
+  position: absolute;
+  inset: -3px;
+
+  border: 1px solid var(--ya-accent);
+  border-radius: 50%;
+
+  animation:
+    availabilityPulse 2.5s ease-out infinite;
+}
+
+@keyframes availabilityPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.8);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+   ======================================== */
+
+@media (max-width: 374px) {
+  .dialog {
+    padding-inline: 12px;
+  }
+
+  .menuPanel {
+    padding-inline: 16px;
+  }
+
+  .navigationLink {
+    min-height: 50px;
+    gap: 8px;
+  }
+
+  .linkLabel {
+    font-size: 19px;
+  }
+}
+
+/* ========================================
+   SHORT SCREEN HEIGHT
+   ======================================== */
+
+@media (max-height: 740px) {
+  .menuPanel {
+    padding-bottom: 18px;
+  }
+
+  .navigationLink {
+    min-height: 46px;
+  }
+
+  .menuFooter {
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .menuHeader {
+    padding-bottom: 10px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .menuButton,
+  .menuLineTop,
+  .menuLineBottom,
+  .navigationLink,
+  .linkArrow,
+  .hireButton,
+  .hireIcon,
+  .socialLink {
+    transition: none;
+  }
+
+  .availabilityDot::after {
+    animation: none;
+  }
+}
+
+/* =========================================
+   DESIGN 002-C5
+   MOBILE NAVIGATION FINAL POLISH
+   ========================================= */
+
+.dialog {
+  box-sizing: border-box;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: none;
+}
+
+.dialog::-webkit-scrollbar {
+  display: none;
+}
+
+.dialog::backdrop {
+  background: rgba(4, 9, 11, 0.76);
+
+  -webkit-backdrop-filter: blur(12px);
+
+  backdrop-filter: blur(12px);
+}
+
+.menuPanel {
+  min-width: 0;
+
+  max-height: calc(
+    100dvh -
+    max(16px, env(safe-area-inset-top)) -
+    max(16px, env(safe-area-inset-bottom))
+  );
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    var(--ya-border-strong)
+    transparent;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.navigationLink {
+  -webkit-tap-highlight-color: transparent;
+
+  touch-action: manipulation;
+}
+
+.menuButton,
+.hireButton,
+.socialLink {
+  -webkit-tap-highlight-color: transparent;
+
+  touch-action: manipulation;
+}
+
+.menuButton:focus-visible,
+.navigationLink:focus-visible,
+.hireButton:focus-visible,
+.socialLink:focus-visible {
+  outline: 2px solid var(--ya-accent);
+
+  outline-offset: 3px;
+}
+
+.navigationLink:active {
+  background: rgba(244, 239, 232, 0.035);
+}
+
+@media (max-width: 374px) {
+  .menuPanel {
+    padding-inline: 16px;
+  }
+
+  .navigationLink {
+    min-height: 48px;
+  }
+}
+
+@media (max-height: 650px) {
+  .menuPanel {
+    margin-block: 0;
+  }
+
+  .menuHeader {
+    padding-bottom: 10px;
+  }
+
+  .navigationLink {
+    min-height: 44px;
+  }
+
+  .menuFooter {
+    margin-top: 16px;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menuPanel,
+  .navigationLink,
+  .menuButton,
+  .hireButton,
+  .socialLink {
+    animation: none;
+    transition: none;
+  }
+}
+
+========================================
+FILE: src\components\navigation\MobileNavigation.tsx
+========================================
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
+import { createPortal } from "react-dom";
+
+import { usePathname } from "next/navigation";
+
+import {
+  gsap,
+  useGSAP,
+} from "@/animations/gsap.config";
+
+import {
+  createMobileMenuAnimation,
+} from "@/animations/mobile-menu.animations";
+
+import MobileMenuButton from "./MobileMenuButton";
+import MobileMenuPanel from "./MobileMenuPanel";
+
+import styles from "./mobile-navigation.module.css";
+
+export default function MobileNavigation() {
+  const pathname = usePathname();
+
+  const [open, setOpen] = useState(false);
+
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
+
+  const triggerRef =
+    useRef<HTMLButtonElement>(null);
+
+  const timelineRef =
+    useRef<gsap.core.Timeline | null>(null);
+
+  const closingRef = useRef(false);
+
+  const previousPathRef = useRef(pathname);
+
+  const finishClose = useCallback(() => {
+    const dialog = dialogRef.current;
+
+    if (dialog?.open) {
+      dialog.close();
+    }
+
+    closingRef.current = false;
+
+    setOpen(false);
+  }, []);
+
+  const closeMenu = useCallback(() => {
+    if (closingRef.current) return;
+
+    closingRef.current = true;
+
+    const timeline = timelineRef.current;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (
+      reducedMotion ||
+      !timeline ||
+      timeline.progress() === 0
+    ) {
+      finishClose();
+
+      return;
+    }
+
+    timeline.eventCallback(
+      "onReverseComplete",
+      finishClose
+    );
+
+    timeline.timeScale(2).reverse();
+  }, [finishClose]);
+
+  const openMenu = useCallback(() => {
+    closingRef.current = false;
+
+    setOpen(true);
+  }, []);
+
+  const handleNavigate = useCallback(() => {
+    timelineRef.current?.kill();
+
+    finishClose();
+  }, [finishClose]);
+
+  useGSAP(
+    () => {
+      if (!open) return;
+
+      const dialog = dialogRef.current;
+
+      if (!dialog) return;
+
+      const html = document.documentElement;
+      const body = document.body;
+
+      const previousHtmlOverflow =
+        html.style.overflow;
+
+      const previousBodyOverflow =
+        body.style.overflow;
+
+      const motionQuery = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      );
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+
+      html.style.overflow = "hidden";
+      body.style.overflow = "hidden";
+
+      window.dispatchEvent(
+        new CustomEvent("ya:scroll-lock")
+      );
+
+      const timeline =
+        createMobileMenuAnimation({
+          root: dialog,
+          reducedMotion: motionQuery.matches,
+        });
+
+      timelineRef.current = timeline;
+
+      timeline.play(0);
+
+      const focusFrame =
+        requestAnimationFrame(() => {
+          const closeButton =
+            dialog.querySelector<HTMLButtonElement>(
+              'button[aria-expanded="true"]'
+            );
+
+          closeButton?.focus({
+            preventScroll: true,
+          });
+        });
+
+      function handleMotionChange() {
+        if (!motionQuery.matches) return;
+
+        if (closingRef.current) {
+          finishClose();
+        } else {
+          timeline.progress(1).pause();
+        }
+      }
+
+      motionQuery.addEventListener(
+        "change",
+        handleMotionChange
+      );
+
+      return () => {
+        cancelAnimationFrame(focusFrame);
+
+        motionQuery.removeEventListener(
+          "change",
+          handleMotionChange
+        );
+
+        timeline.kill();
+
+        timelineRef.current = null;
+
+        closingRef.current = false;
+
+        if (dialog.open) {
+          dialog.close();
+        }
+
+        html.style.overflow =
+          previousHtmlOverflow;
+
+        body.style.overflow =
+          previousBodyOverflow;
+
+        window.dispatchEvent(
+          new CustomEvent("ya:scroll-unlock")
+        );
+
+        const trigger = triggerRef.current;
+
+        if (
+          trigger &&
+          trigger.isConnected &&
+          trigger.getClientRects().length > 0
+        ) {
+          trigger.focus({
+            preventScroll: true,
+          });
+        }
+      };
+    },
+    {
+      dependencies: [open, finishClose],
+      revertOnUpdate: true,
+    }
+  );
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia(
+      "(min-width: 1024px)"
+    );
+
+    function handleResize() {
+      if (desktopQuery.matches) {
+        finishClose();
+      }
+    }
+
+    desktopQuery.addEventListener(
+      "change",
+      handleResize
+    );
+
+    return () => {
+      desktopQuery.removeEventListener(
+        "change",
+        handleResize
+      );
+    };
+  }, [finishClose]);
+
+  useEffect(() => {
+    if (previousPathRef.current === pathname) {
+      return;
+    }
+
+    previousPathRef.current = pathname;
+
+    if (!open) return;
+
+    const frame = requestAnimationFrame(() => {
+      finishClose();
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname, open, finishClose]);
+
+  return (
+    <>
+      <MobileMenuButton
+        open={open}
+        onClick={
+          open ? closeMenu : openMenu
+        }
+        buttonRef={triggerRef}
+      />
+
+      {open &&
+        createPortal(
+          <dialog
+            ref={dialogRef}
+            id="ya-mobile-menu"
+            className={styles.dialog}
+            aria-label="Website navigation"
+            data-lenis-prevent
+            onCancel={(event) => {
+              event.preventDefault();
+
+              closeMenu();
+            }}
+            onClick={(event) => {
+              if (
+                event.target ===
+                event.currentTarget
+              ) {
+                closeMenu();
+              }
+            }}
+          >
+            <MobileMenuPanel
+              onClose={closeMenu}
+              onNavigate={handleNavigate}
+            />
+          </dialog>,
+          document.body
+        )}
+    </>
+  );
+}
+
+========================================
+FILE: src\components\navigation\navbar.module.css
+========================================
+
+/* ========================================
+   DESIGN 002 â€” GLOBAL NAVIGATION
+   YA. Midnight Copper
+   ======================================== */
+
+/* Floating header positioning */
+
+.header {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  right: 0;
+
+  z-index: var(--ya-z-navbar);
+
+  width: 100%;
+  padding-inline: 32px;
+
+  pointer-events: none;
+
+  transition:
+    top 350ms var(--ya-ease);
+}
+
+/* Main glass capsule */
+
+.navbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  width: 100%;
+  max-width: 1200px;
+  height: 68px;
+
+  margin-inline: auto;
+  padding-inline: 28px 16px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: var(--ya-radius-full);
+
+  background: rgba(11, 19, 22, 0.82);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  pointer-events: auto;
+
+  transition:
+    height 350ms var(--ya-ease),
+    background 350ms ease,
+    border-color 350ms ease,
+    box-shadow 350ms ease,
+    backdrop-filter 350ms ease;
+}
+
+/* Scrolled navigation */
+
+.scrolled {
+  top: 16px;
+}
+
+.scrolled .navbar {
+  height: 60px;
+
+  background: rgba(11, 19, 22, 0.94);
+
+  border-color: rgba(147, 163, 165, 0.3);
+
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+
+  box-shadow:
+    0 10px 32px rgba(0, 0, 0, 0.28),
+    0 2px 14px rgba(232, 132, 92, 0.06);
+}
+
+/* ========================================
+   BRAND LOGO
+   ======================================== */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 6px;
+
+  color: var(--ya-text);
+
+  transition:
+    transform 250ms var(--ya-ease);
+}
+
+.logoText {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: -0.09em;
+}
+
+.logoDot {
+  color: var(--ya-accent);
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* ========================================
+   DESKTOP NAVIGATION
+   ======================================== */
+
+.desktopNavigation {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.navigationList {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.navigationItem {
+  position: relative;
+}
+
+.navigationLink {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+
+  padding: 8px 15px;
+
+  border-radius: var(--ya-radius-full);
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  transition:
+    color 250ms ease;
+}
+
+/* Sliding highlight pill */
+
+.navigationLink::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background: var(--ya-surface-elevated);
+
+  opacity: 0;
+  transform: scaleX(0.75);
+
+  transition:
+    opacity 250ms ease,
+    transform 250ms var(--ya-ease);
+}
+
+.linkLabel {
+  position: relative;
+}
+
+/* Active copper indicator */
+
+.activeDot {
+  position: absolute;
+
+  left: 50%;
+  bottom: -4px;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: var(--ya-accent);
+
+  box-shadow:
+    0 0 7px rgba(232, 132, 92, 0.45);
+
+  opacity: 0;
+
+  transform:
+    translateX(-50%) scale(0.5);
+
+  transition:
+    opacity 250ms ease,
+    transform 250ms var(--ya-ease);
+}
+
+.activeLink {
+  color: var(--ya-text);
+}
+
+.activeLink::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.activeLink .activeDot {
+  opacity: 1;
+  transform:
+    translateX(-50%) scale(1);
+}
+
+/* Hover interactions */
+
+@media (hover: hover) {
+  .navigationLink:hover {
+    color: var(--ya-text);
+  }
+
+  .navigationLink:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.navigationLink:focus-visible {
+  color: var(--ya-text);
+
+  outline: 1px solid var(--ya-accent);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   DESKTOP CTA
+   ======================================== */
+
+.desktopActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-shrink: 0;
+
+  margin-left: auto;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 40px;
+
+  padding: 10px 22px;
+
+  border: 1px solid rgba(242, 157, 120, 0.25);
+  border-radius: var(--ya-radius-full);
+
+  background: linear-gradient(
+    110deg,
+    var(--ya-accent),
+    #f2b28e
+  );
+
+  color: var(--ya-on-accent);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  transition:
+    transform 250ms var(--ya-ease),
+    box-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+.ctaIcon {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+
+  transition:
+    transform 250ms var(--ya-ease);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    transform: translateY(-2px);
+
+    filter: brightness(1.06);
+
+    box-shadow:
+      0 5px 24px rgba(232, 132, 92, 0.25);
+  }
+
+  .cta:hover .ctaIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   MOBILE MENU BUTTON
+   ======================================== */
+
+.mobileActions {
+  display: none;
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  padding: 0;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--ya-text-muted);
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+/* ========================================
+   SMALL DESKTOP
+   ======================================== */
+
+@media (max-width: 1199px) {
+  .navbar {
+    padding-inline: 24px 14px;
+  }
+
+  .navigationList {
+    gap: 2px;
+  }
+
+  .navigationLink {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+
+  .cta {
+    padding-inline: 18px;
+  }
+}
+
+/* ========================================
+   TABLET AND MOBILE
+   ======================================== */
+
+@media (max-width: 1023px) {
+  .header {
+    top: 16px;
+    padding-inline: 16px;
+  }
+
+  .navbar {
+    height: 56px;
+
+    padding-inline: 20px 8px;
+
+    gap: 12px;
+  }
+
+  .scrolled {
+    top: 12px;
+  }
+
+  .scrolled .navbar {
+    height: 56px;
+  }
+
+  .logoText {
+    font-size: 32px;
+  }
+
+  .desktopNavigation,
+  .desktopActions {
+    display: none;
+  }
+
+  .mobileActions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  .menuButton {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .navbar,
+  .logo,
+  .navigationLink,
+  .navigationLink::before,
+  .activeDot,
+  .cta,
+  .ctaIcon,
+  .menuButton {
+    transition: none;
+  }
+}
+/* =========================================
+   DESIGN 002-C3
+   PREMIUM SCROLL-BASED GLASS NAVBAR
+   ========================================= */
+
+.header {
+  --navbar-height: 68px;
+  --navbar-top: 24px;
+  --navbar-opacity: 0.82;
+  --navbar-blur: 18px;
+  --navbar-shadow-opacity: 0;
+  --navbar-border-opacity: 0.15;
+
+  top: var(--navbar-top);
+
+  transition: none;
+}
+
+.header .navbar {
+  height: var(--navbar-height);
+
+  background: rgba(
+    11,
+    19,
+    22,
+    var(--navbar-opacity)
+  );
+
+  border-color: rgba(
+    147,
+    163,
+    165,
+    var(--navbar-border-opacity)
+  );
+
+  -webkit-backdrop-filter:
+    blur(var(--navbar-blur))
+    saturate(135%);
+
+  backdrop-filter:
+    blur(var(--navbar-blur))
+    saturate(135%);
+
+  box-shadow:
+    0 12px 36px
+      rgba(
+        0,
+        0,
+        0,
+        var(--navbar-shadow-opacity)
+      ),
+    inset 0 1px 0
+      rgba(244, 239, 232, 0.025);
+
+  transition: none;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1023px) {
+  .header {
+    --navbar-height: 56px;
+    --navbar-top: 16px;
+  }
+
+  .header .navbar {
+    height: var(--navbar-height);
+  }
+}
+
+/* Browser fallback */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or
+  (-webkit-backdrop-filter: blur(1px))
+) {
+  .header .navbar {
+    background: rgba(15, 22, 25, 0.98);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header .navbar {
+    transition: none;
+  }
+}
+
+========================================
+FILE: src\components\navigation\Navbar.tsx
+========================================
+"use client";
+
+import { useNavbarScroll } from "@/hooks/useNavbarScroll";
+import { useNavbarEntrance } from "@/hooks/useNavbarEntrance";
+
+import NavbarLogo from "./NavbarLogo";
+import DesktopNavigation from "./DesktopNavigation";
+import NavbarCTA from "./NavbarCTA";
+import MobileNavigation from "./MobileNavigation";
+
+import styles from "./navbar.module.css";
+
+export default function Navbar() {
+  const headerRef = useNavbarScroll();
+
+  useNavbarEntrance(headerRef);
+
+  return (
+    <header
+      ref={headerRef}
+      className={styles.header}
+      data-navbar
+    >
+      <div
+        className={styles.navbar}
+        data-navbar-inner
+      >
+        <NavbarLogo />
+
+        <DesktopNavigation />
+
+        <div
+          className={styles.desktopActions}
+        >
+          <NavbarCTA />
+        </div>
+
+        <div
+          className={styles.mobileActions}
+        >
+          <MobileNavigation />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+========================================
+FILE: src\components\navigation\NavbarCTA.tsx
+========================================
+
+import Link from "next/link";
+
+import {
+  navigationCTA,
+} from "@/config/navigation";
+
+import ArrowUpRightIcon from "@/icons/ArrowUpRightIcon";
+
+import styles from "./navbar.module.css";
+
+export default function NavbarCTA() {
+  return (
+    <Link
+      href={navigationCTA.href}
+      className={styles.cta}
+    >
+      <span>{navigationCTA.label}</span>
+
+      <ArrowUpRightIcon
+        className={styles.ctaIcon}
+      />
+    </Link>
+  );
+}
+
+
+========================================
+FILE: src\components\navigation\NavbarLogo.tsx
+========================================
+import Link from "next/link";
+
+import styles from "./navbar.module.css";
+
+interface NavbarLogoProps {
+  onNavigate?: () => void;
+}
+
+export default function NavbarLogo({
+  onNavigate,
+}: NavbarLogoProps) {
+  return (
+    <Link
+      href="/"
+      className={styles.logo}
+      aria-label="YA. â€” Yousaf Abbas, Home"
+      onClick={onNavigate}
+    >
+      <span className={styles.logoText}>
+        YA
+        <span className={styles.logoDot}>
+          .
+        </span>
+      </span>
+    </Link>
+  );
+}
+
+========================================
+FILE: src\components\providers\Navbar.tsx
+========================================
+
+
+========================================
+FILE: src\components\providers\Providers.tsx
+========================================
+"use client";
+import Footer from "@/features/footer/Footer";
+
+import type { ReactNode } from "react";
+
+import { usePathname } from "next/navigation";
+
+import SmoothScrollProvider from
+  "./SmoothScrollProvider";
+
+import SpotlightPreloader from
+  "@/features/preloader/spotlight";
+
+import SearchProvider from
+  "@/features/search/SearchProvider";
+
+import CustomCursor from
+  "@/components/motion/CustomCursor";
+
+import { Navbar } from
+  "@/components/navigation";
+
+export default function Providers({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const pathname = usePathname();
+
+  const isAdminRoute =
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/");
+
+  if (isAdminRoute) {
+    return <>{children}</>;
+  }
+
+  return (
+    <SmoothScrollProvider>
+      <SearchProvider>
+        <SpotlightPreloader />
+
+        <Navbar />
+
+        {children}
+
+        <Footer />
+        <CustomCursor />
+      </SearchProvider>
+    </SmoothScrollProvider>
+  );
+}
+
+========================================
+FILE: src\components\providers\SmoothScrollProvider.tsx
+========================================
+"use client";
+
+import {
+  useEffect,
+  type ReactNode,
+} from "react";
+
+import { usePathname } from "next/navigation";
+
+import Lenis from "lenis";
+
+import {
+  gsap,
+  ScrollTrigger,
+} from "@/animations/gsap.config";
+
+import "lenis/dist/lenis.css";
+
+interface SmoothScrollProviderProps {
+  children: ReactNode;
+}
+
+export default function SmoothScrollProvider({
+  children,
+}: SmoothScrollProviderProps) {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const html = document.documentElement;
+
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const scrollLocks = new Set<string>();
+
+    let lenis: Lenis | null = null;
+    let refreshFrame = 0;
+    let disposed = false;
+
+    if (
+      html.hasAttribute("data-preloader-active")
+    ) {
+      scrollLocks.add("preloader");
+    }
+
+    function syncScrollState() {
+      if (!lenis) return;
+
+      const isLocked =
+        scrollLocks.size > 0 ||
+        html.hasAttribute(
+          "data-preloader-active"
+        );
+
+      if (isLocked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    }
+
+    function updateScrollTrigger() {
+      ScrollTrigger.update();
+    }
+
+    function updateLenis(time: number) {
+      lenis?.raf(time * 1000);
+    }
+
+    function refreshScrollTrigger() {
+      cancelAnimationFrame(refreshFrame);
+
+      refreshFrame = requestAnimationFrame(() => {
+        lenis?.resize();
+        ScrollTrigger.refresh();
+      });
+    }
+
+    function initializeLenis() {
+      if (
+        disposed ||
+        lenis ||
+        motionPreference.matches
+      ) {
+        return;
+      }
+
+      lenis = new Lenis({
+        duration: 1.2,
+
+        easing: (time: number) =>
+          Math.min(
+            1,
+            1.001 - Math.pow(2, -10 * time)
+          ),
+
+        orientation: "vertical",
+        gestureOrientation: "vertical",
+
+        smoothWheel: true,
+        syncTouch: false,
+
+        wheelMultiplier: 1,
+        touchMultiplier: 1,
+
+        infinite: false,
+        autoResize: true,
+        autoRaf: false,
+
+        anchors: {
+          offset: -100,
+        },
+
+        prevent: (node) =>
+          Boolean(
+            node.closest("[data-lenis-prevent]")
+          ),
+      });
+
+      lenis.on(
+        "scroll",
+        updateScrollTrigger
+      );
+
+      gsap.ticker.add(updateLenis);
+
+      syncScrollState();
+      refreshScrollTrigger();
+    }
+
+    function destroyLenis() {
+      if (!lenis) return;
+
+      gsap.ticker.remove(updateLenis);
+
+      lenis.off(
+        "scroll",
+        updateScrollTrigger
+      );
+
+      lenis.destroy();
+      lenis = null;
+    }
+
+    function handlePreloaderStart() {
+      scrollLocks.add("preloader");
+      syncScrollState();
+    }
+
+    function handlePreloaderComplete() {
+      scrollLocks.delete("preloader");
+      syncScrollState();
+      refreshScrollTrigger();
+    }
+
+    function handleScrollLock() {
+      scrollLocks.add("overlay");
+      syncScrollState();
+    }
+
+    function handleScrollUnlock() {
+      scrollLocks.delete("overlay");
+      syncScrollState();
+      refreshScrollTrigger();
+    }
+
+    function handleMotionChange() {
+      if (motionPreference.matches) {
+        destroyLenis();
+      } else {
+        initializeLenis();
+      }
+    }
+
+    const observer = new MutationObserver(() => {
+      if (
+        html.hasAttribute(
+          "data-preloader-active"
+        )
+      ) {
+        scrollLocks.add("preloader");
+      } else {
+        scrollLocks.delete("preloader");
+      }
+
+      syncScrollState();
+    });
+
+    observer.observe(html, {
+      attributes: true,
+      attributeFilter: [
+        "data-preloader-active",
+      ],
+    });
+
+    window.addEventListener(
+      "ya:preloader-start",
+      handlePreloaderStart
+    );
+
+    window.addEventListener(
+      "ya:preloader-complete",
+      handlePreloaderComplete
+    );
+
+    window.addEventListener(
+      "ya:scroll-lock",
+      handleScrollLock
+    );
+
+    window.addEventListener(
+      "ya:scroll-unlock",
+      handleScrollUnlock
+    );
+
+    motionPreference.addEventListener(
+      "change",
+      handleMotionChange
+    );
+
+    initializeLenis();
+
+    document.fonts.ready.then(() => {
+      if (!disposed) {
+        refreshScrollTrigger();
+      }
+    });
+
+    return () => {
+      disposed = true;
+
+      cancelAnimationFrame(refreshFrame);
+
+      observer.disconnect();
+
+      window.removeEventListener(
+        "ya:preloader-start",
+        handlePreloaderStart
+      );
+
+      window.removeEventListener(
+        "ya:preloader-complete",
+        handlePreloaderComplete
+      );
+
+      window.removeEventListener(
+        "ya:scroll-lock",
+        handleScrollLock
+      );
+
+      window.removeEventListener(
+        "ya:scroll-unlock",
+        handleScrollUnlock
+      );
+
+      motionPreference.removeEventListener(
+        "change",
+        handleMotionChange
+      );
+
+      destroyLenis();
+      scrollLocks.clear();
+    };
+  }, []);
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  return <>{children}</>;
+}
+
+========================================
+FILE: src\config\blog-publication.ts
+========================================
+export const publishedBlogSlugs:
+  readonly string[] = [];
+
+export function isBlogPublished(
+  slug: string
+): boolean {
+  return publishedBlogSlugs.includes(slug);
+}
+
+========================================
+FILE: src\config\cursor.config.ts
+========================================
+export const cursorConfig = {
+  animation: {
+    dotDuration: 0.12,
+    ringDuration: 0.3,
+    stateDuration: 0.22,
+    ease: "power3.out",
+  },
+
+  sizes: {
+    dot: 6,
+    default: 32,
+    interactive: 46,
+    project: 72,
+  },
+
+  selectors: {
+    interactive: [
+      "a[href]",
+      "button:not(:disabled)",
+      '[role="button"]',
+      '[data-cursor="hover"]',
+    ].join(", "),
+
+    native: [
+      "input",
+      "textarea",
+      "select",
+      '[contenteditable="true"]',
+      '[data-cursor="native"]',
+      "dialog",
+      "iframe",
+      "video[controls]",
+    ].join(", "),
+  },
+
+  projectLabel: "VIEW",
+} as const;
+
+========================================
+FILE: src\config\fonts.ts
+========================================
+
+import {
+  Space_Grotesk,
+  Inter,
+  JetBrains_Mono,
+} from "next/font/google";
+
+export const headingFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
+export const bodyFont = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+
+========================================
+FILE: src\config\internal-pages.ts
+========================================
+import type {
+  InternalPageDefinition,
+  InternalPageId,
+} from "@/types/internal-page";
+
+export const internalPages = {
+  about: {
+    id: "about",
+    label: "About",
+    path: "/about",
+    homepageAnchor: "/#about",
+  },
+
+  services: {
+    id: "services",
+    label: "Services",
+    path: "/services",
+    homepageAnchor: "/#services",
+  },
+
+  work: {
+    id: "work",
+    label: "Selected Work",
+    path: "/work",
+    homepageAnchor: "/#work",
+  },
+
+  skills: {
+    id: "skills",
+    label: "Skills",
+    path: "/skills",
+    homepageAnchor: "/#skills",
+  },
+
+  process: {
+    id: "process",
+    label: "Process",
+    path: "/process",
+    homepageAnchor: "/#process",
+  },
+
+  testimonials: {
+    id: "testimonials",
+    label: "Testimonials",
+    path: "/testimonials",
+  },
+
+  faq: {
+    id: "faq",
+    label: "FAQ",
+    path: "/faq",
+    homepageAnchor: "/#faq",
+  },
+
+  contact: {
+    id: "contact",
+    label: "Contact",
+    path: "/contact",
+    homepageAnchor: "/#contact",
+  },
+
+  blog: {
+    id: "blog",
+    label: "Blog",
+    path: "/blog",
+  },
+} as const satisfies Record<
+  InternalPageId,
+  InternalPageDefinition
+>;
+
+export function getInternalPage(
+  id: InternalPageId
+): InternalPageDefinition {
+  return internalPages[id];
+}
+
+========================================
+FILE: src\config\magnetic.config.ts
+========================================
+export const magneticConfig = {
+  strength: 0.18,
+
+  maxDistance: 12,
+
+  moveDuration: 0.45,
+
+  returnDuration: 0.65,
+
+  moveEase: "power3.out",
+
+  returnEase: "power3.out",
+
+  mediaQuery:
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+} as const;
+
+
+========================================
+FILE: src\config\navbar.config.ts
+========================================
+export const navbarConfig = {
+  scroll: {
+    start: 0,
+    end: 120,
+    activeThreshold: 40,
+  },
+
+  desktop: {
+    initialHeight: 68,
+    compactHeight: 60,
+    initialTop: 24,
+    compactTop: 16,
+  },
+
+  mobile: {
+    initialHeight: 56,
+    compactHeight: 56,
+    initialTop: 16,
+    compactTop: 12,
+  },
+
+  glass: {
+    initialOpacity: 0.82,
+    compactOpacity: 0.94,
+    initialBlur: 18,
+    compactBlur: 24,
+  },
+
+  shadow: {
+    initialOpacity: 0,
+    compactOpacity: 0.32,
+  },
+
+  border: {
+    initialOpacity: 0.15,
+    compactOpacity: 0.3,
+  },
+} as const;
+
+========================================
+FILE: src\config\navigation.ts
+========================================
+export interface NavigationItem {
+  id: string;
+  label: string;
+  href: string;
+  number: string;
+  sectionId: string;
+}
+
+export const navigationItems: NavigationItem[] = [
+  {
+    id: "home",
+    label: "Home",
+    href: "/",
+    number: "01",
+    sectionId: "hero",
+  },
+  {
+    id: "about",
+    label: "About",
+    href: "/about",
+    number: "02",
+    sectionId: "about",
+  },
+  {
+    id: "services",
+    label: "Services",
+    href: "/services",
+    number: "03",
+    sectionId: "services",
+  },
+  {
+    id: "work",
+    label: "Work",
+    href: "/work",
+    number: "04",
+    sectionId: "work",
+  },
+  {
+    id: "skills",
+    label: "Skills",
+    href: "/skills",
+    number: "05",
+    sectionId: "skills",
+  },
+  {
+    id: "process",
+    label: "Process",
+    href: "/process",
+    number: "06",
+    sectionId: "process",
+  },
+  {
+    id: "contact",
+    label: "Contact",
+    href: "/contact",
+    number: "07",
+    sectionId: "contact",
+  },
+];
+
+export const navigationCTA = {
+  label: "Hire Me",
+  href: "/contact",
+} as const;
+
+export const secondaryNavigation = [
+  {
+    id: "testimonials",
+    label: "Testimonials",
+    href: "/testimonials",
+    sectionId: "testimonials",
+  },
+  {
+    id: "faq",
+    label: "FAQ",
+    href: "/faq",
+    sectionId: "faq",
+  },
+  {
+    id: "blog",
+    label: "Blog",
+    href: "/blog",
+    sectionId: "blog",
+  },
+] as const;
+
+========================================
+FILE: src\config\page-transition.config.ts
+========================================
+export const pageTransitionConfig = {
+  entrance: {
+    duration: 0.65,
+    distance: 18,
+    opacity: 0,
+    ease: "power3.out",
+  },
+
+  reducedMotion: {
+    duration: 0,
+  },
+
+  preloader: {
+    fallbackDuration: 5500,
+  },
+
+  excludedRoutes: ["/admin"],
+} as const;
+
+========================================
+FILE: src\config\project-publication.ts
+========================================
+export const publishedProjectSlugs:
+  readonly string[] = [
+    "sadamart",
+    "medistore",
+    "travelgo",
+  ];
+
+export function isProjectPublished(
+  slug: string
+): boolean {
+  return publishedProjectSlugs.includes(slug);
+}
+
+========================================
+FILE: src\config\service-publication.ts
+========================================
+import type {
+  ServicePageSlug,
+} from "@/types/services-page";
+
+export const publishedServiceSlugs:
+  readonly ServicePageSlug[] = [
+    "shopify-store-redesign",
+    "custom-shopify-theme-development",
+    "custom-responsive-websites",
+    "speed-ui-ux-optimization",
+  ];
+
+export function isServicePublished(
+  slug: ServicePageSlug
+): boolean {
+  return publishedServiceSlugs.includes(slug);
+}
+
+========================================
+FILE: src\config\social.ts
+========================================
+
+export const socialLinks = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/yousafabbas/",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/yousafabbas",
+  },
+  {
+    id: "email",
+    label: "Email",
+    href: "mailto:yousafabbas.dev@gmail.com",
+  },
+] as const;
+
+
+========================================
+FILE: src\features\footer\components\BackToTop.tsx
+========================================
+"use client";
+
+import { ArrowUp } from "lucide-react";
+
+import styles from "../footer.module.css";
+
+export default function BackToTop() {
+  function scrollToTop() {
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduced ? "instant" : "smooth",
+    });
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={scrollToTop}
+      className={styles.backToTop}
+      aria-label="Back to top of page"
+      title="Back to top"
+    >
+      <ArrowUp
+        size={22}
+        aria-hidden="true"
+      />
+    </button>
+  );
+}
+
+========================================
+FILE: src\features\footer\components\FooterMotion.tsx
+========================================
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
+
+import { usePathname } from "next/navigation";
+
+import {
+  createReplayReveal,
+} from "@/animations/scroll-replay";
+
+import styles from "../footer.module.css";
+
+export default function FooterMotion({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const footer = ref.current;
+
+    if (!footer) return;
+
+    const media = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let cleanup: (() => void) | undefined;
+
+    function setup() {
+      cleanup?.();
+      cleanup = undefined;
+
+      if (!footer || media.matches) return;
+
+      const elements = Array.from(
+        footer.querySelectorAll<HTMLElement>(
+          "[data-footer-reveal]"
+        )
+      );
+
+      cleanup = createReplayReveal(
+        footer,
+        elements
+      );
+    }
+
+    setup();
+
+    media.addEventListener("change", setup);
+
+    return () => {
+      cleanup?.();
+      media.removeEventListener("change", setup);
+    };
+  }, [pathname]);
+
+  return (
+    <footer
+      ref={ref}
+      className={styles.footer}
+      data-site-footer
+    >
+      {children}
+    </footer>
+  );
+}
+
+========================================
+FILE: src\features\footer\footer.module.css
+========================================
+.footer {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  padding-top: 36px;
+  background: #0b1012;
+  color: #f4efe8;
+  overflow-x: clip;
+}
+
+.container {
+  width: 100%;
+  max-width: 1264px;
+  margin-inline: auto;
+  padding-inline: 32px;
+  box-sizing: border-box;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #223034;
+}
+
+.brand {
+  min-width: 0;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.08em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: #e8845c;
+}
+
+.description {
+  margin: 5px 0 0;
+  color: #93a3a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.backToTop {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  border: 1px solid #805c49;
+  border-radius: 50%;
+  background: #141d20;
+  color: #e9d8b4;
+  cursor: pointer;
+  transition:
+    background 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease,
+    transform 300ms ease;
+}
+
+.backToTop svg {
+  transition: transform 300ms
+    cubic-bezier(.22, 1, .36, 1);
+}
+
+.navigation {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: 20px;
+}
+
+.linkGroup {
+  min-width: 0;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links li {
+  min-width: 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #b0bdbc;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 250ms ease;
+}
+
+.links a svg {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.wordmarkStage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(110px, 19vw, 250px);
+  margin-top: 12px;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+
+.wordmarkGlow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 50% 100%,
+    rgba(232, 132, 92, .12),
+    transparent 68%
+  );
+}
+
+.wordmark {
+  color: #805c49;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(120px, 26vw, 340px);
+  font-weight: 700;
+  line-height: .8;
+  letter-spacing: -.09em;
+  white-space: nowrap;
+  background: linear-gradient(
+    180deg,
+    rgba(233, 216, 180, .48),
+    rgba(232, 132, 92, .20) 55%,
+    rgba(232, 132, 92, .035)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.wordmark span {
+  background: linear-gradient(
+    180deg,
+    #e8845c,
+    rgba(232, 132, 92, .08)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-block: 14px 20px;
+  border-top: 1px solid #223034;
+}
+
+.bottom p {
+  margin: 0;
+  color: #93a3a5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.logo:focus-visible,
+.backToTop:focus-visible,
+.links a:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links a:hover {
+    color: #e9d8b4;
+  }
+
+  .backToTop:hover {
+    background: #e8845c;
+    color: #1a0c06;
+    border-color: #e8845c;
+    transform: translateY(-3px);
+  }
+
+  .backToTop:hover svg {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .links {
+    gap: 2px 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding-top: 24px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .top {
+    padding-bottom: 16px;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+
+  .description {
+    max-width: 230px;
+    font-size: 12px;
+  }
+
+  .backToTop {
+    width: 46px;
+    height: 46px;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    gap: 20px;
+    padding-top: 16px;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .links a {
+    min-height: 44px;
+    font-size: 12px;
+  }
+
+  .label {
+    margin-bottom: 2px;
+  }
+
+  .wordmarkStage {
+    height: clamp(105px, 34vw, 180px);
+    margin-top: 4px;
+  }
+
+  .wordmark {
+    font-size: clamp(125px, 40vw, 240px);
+  }
+
+  .bottom {
+    padding-block: 12px 16px;
+  }
+
+  .bottom p {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 374px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .navigation {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backToTop,
+  .backToTop svg,
+  .links a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+========================================
+FILE: src\features\footer\Footer.tsx
+========================================
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
+import {
+  footerContent as content,
+} from "@/content/footer";
+
+import BackToTop from "./components/BackToTop";
+import FooterMotion from "./components/FooterMotion";
+
+import styles from "./footer.module.css";
+
+export default function Footer() {
+  return (
+    <FooterMotion>
+      <div className={styles.container}>
+        <div
+          className={styles.top}
+          data-footer-reveal
+        >
+          <div className={styles.brand}>
+            <Link
+              href="/"
+              className={styles.logo}
+              aria-label="Yousaf Abbas homepage"
+            >
+              YA<span>.</span>
+            </Link>
+
+            <p className={styles.description}>
+              {content.description}
+            </p>
+          </div>
+
+          <BackToTop />
+        </div>
+
+        <div
+          className={styles.navigation}
+          data-footer-reveal
+        >
+          <nav
+            className={styles.linkGroup}
+            aria-label="Footer navigation"
+          >
+            <p className={styles.label}>
+              EXPLORE
+            </p>
+
+            <ul className={styles.links}>
+              {content.navigation.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav
+            className={styles.linkGroup}
+            aria-label="Social profiles"
+          >
+            <p className={styles.label}>
+              CONNECT
+            </p>
+
+            <ul className={styles.links}>
+              {content.socials.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+
+                    <ArrowUpRight
+                      size={13}
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div
+          className={styles.wordmarkStage}
+          aria-hidden="true"
+        >
+          <div className={styles.wordmarkGlow} />
+
+          <div
+            className={styles.wordmark}
+            data-footer-reveal
+          >
+            YA<span>.</span>
+          </div>
+        </div>
+
+        <div className={styles.bottom}>
+          <p>
+            &copy; {content.copyrightYear}{" "}
+            {content.name}.
+          </p>
+
+          <p>{content.signature}</p>
+        </div>
+      </div>
+    </FooterMotion>
+  );
+}
+
+========================================
+FILE: src\features\footer\index.ts
+========================================
+export { default as Footer } from "./Footer";
+
+========================================
+FILE: src\features\not-found\components\ErrorArtwork.tsx
+========================================
+import styles from "../not-found.module.css";
+
+export default function ErrorArtwork() {
+  return (
+    <div
+      className={styles.artwork}
+      aria-hidden="true"
+    >
+      <div className={styles.grid} />
+
+      <div className={styles.spotlight} />
+
+      <div className={styles.orbitOuter}>
+        <span />
+      </div>
+
+      <div className={styles.orbitInner}>
+        <span />
+      </div>
+
+      <div className={styles.coordinates}>
+        <span>YA. / NAVIGATION</span>
+        <span>STATUS / 404</span>
+      </div>
+
+      <div className={styles.errorNumber}>
+        404
+      </div>
+
+      <div className={styles.artworkFooter}>
+        <span>DESTINATION UNAVAILABLE</span>
+
+        <span className={styles.signal}>
+          <i />
+          RECOVERY AVAILABLE
+        </span>
+      </div>
+    </div>
+  );
+}
+
+========================================
+FILE: src\features\not-found\components\ErrorContent.tsx
+========================================
+import Link from "next/link";
+
+import {
+  ArrowLeft,
+  Search,
+} from "lucide-react";
+
+import {
+  notFoundContent,
+} from "@/content/not-found";
+
+import styles from "../not-found.module.css";
+
+export default function ErrorContent() {
+  return (
+    <div className={styles.errorContent}>
+      <span className={styles.eyebrow}>
+        {notFoundContent.eyebrow}
+      </span>
+
+      <h1 id="not-found-title">
+        {notFoundContent.title}
+      </h1>
+
+      <p>{notFoundContent.description}</p>
+
+      <div className={styles.actions}>
+        <Link
+          href="/"
+          className={styles.primaryButton}
+        >
+          <ArrowLeft
+            size={18}
+            aria-hidden="true"
+          />
+
+          {notFoundContent.primaryAction}
+        </Link>
+
+        <a
+          href="#recovery-search"
+          className={styles.secondaryButton}
+        >
+          <Search
+            size={18}
+            aria-hidden="true"
+          />
+
+          {notFoundContent.secondaryAction}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+========================================
+FILE: src\features\not-found\components\RecoveryCard.tsx
+========================================
+import Link from "next/link";
+
+import {
+  ArrowUpRight,
+  BookOpen,
+  BriefcaseBusiness,
+  CircleHelp,
+  Code2,
+  House,
+  Layers,
+  Mail,
+  MessageSquare,
+  Route,
+  UserRound,
+} from "lucide-react";
+
+import type {
+  RecoveryDestination,
+} from "@/types/not-found";
+
+import styles from "../not-found.module.css";
+
+const icons = {
+  home: House,
+  user: UserRound,
+  services: Layers,
+  work: BriefcaseBusiness,
+  skills: Code2,
+  process: Route,
+  testimonials: MessageSquare,
+  faq: CircleHelp,
+  blog: BookOpen,
+  contact: Mail,
+};
+
+export default function RecoveryCard({
+  destination,
+}: {
+  destination: RecoveryDestination;
+}) {
+  const Icon = icons[destination.icon];
+
+  return (
+    <Link
+      href={destination.href}
+      className={styles.recoveryCard}
+    >
+      <span className={styles.cardIcon}>
+        <Icon
+          size={22}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+      </span>
+
+      <span className={styles.cardContent}>
+        <strong>{destination.title}</strong>
+
+        <span>{destination.description}</span>
+      </span>
+
+      <ArrowUpRight
+        className={styles.cardArrow}
+        size={18}
+        aria-hidden="true"
+      />
+    </Link>
+  );
+}
+
+========================================
+FILE: src\features\not-found\components\RecoverySearch.tsx
+========================================
+"use client";
+
+import {
+  useMemo,
+  useState,
+} from "react";
+
+import {
+  Search,
+  SearchX,
+  X,
+} from "lucide-react";
+
+import {
+  notFoundContent,
+  recoveryDestinations,
+} from "@/content/not-found";
+
+import RecoveryCard from "./RecoveryCard";
+
+import styles from "../not-found.module.css";
+
+export default function RecoverySearch() {
+  const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
+
+  const search = query.trim().toLowerCase();
+
+  const destinations = useMemo(() => {
+    if (!search) {
+      return showAll
+        ? recoveryDestinations
+        : recoveryDestinations.filter(
+            destination => destination.featured
+          );
+    }
+
+    const terms = search.split(/\s+/);
+
+    return recoveryDestinations.filter(
+      destination => {
+        const content = [
+          destination.title,
+          destination.description,
+          destination.href,
+          ...destination.keywords,
+        ].join(" ").toLowerCase();
+
+        return terms.every(
+          term => content.includes(term)
+        );
+      }
+    );
+  }, [search, showAll]);
+
+  return (
+    <section
+      id="recovery-search"
+      className={styles.recovery}
+      aria-labelledby="recovery-heading"
+    >
+      <div className={styles.recoveryHeading}>
+        <span className={styles.eyebrow}>
+          QUICK DESTINATIONS
+        </span>
+
+        <h2 id="recovery-heading">
+          {notFoundContent.recoveryHeading}
+        </h2>
+
+        <p>
+          {notFoundContent.recoveryDescription}
+        </p>
+      </div>
+
+      <div className={styles.searchField}>
+        <Search
+          size={20}
+          strokeWidth={1.5}
+          aria-hidden="true"
+        />
+
+        <input
+          type="search"
+          value={query}
+          aria-label="Find a portfolio page"
+          placeholder="Search services, projects, articles..."
+          onChange={event =>
+            setQuery(event.target.value)
+          }
+        />
+
+        {query && (
+          <button
+            type="button"
+            className={styles.clearButton}
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+          >
+            <X size={18} />
+          </button>
+        )}
+      </div>
+
+      <div className={styles.resultHeader}>
+        <span
+          role="status"
+          aria-live="polite"
+        >
+          {destinations.length}
+          {destinations.length === 1
+            ? " destination"
+            : " destinations"}
+        </span>
+
+        {!search && (
+          <button
+            type="button"
+            className={styles.toggleButton}
+            aria-expanded={showAll}
+            onClick={() =>
+              setShowAll(value => !value)
+            }
+          >
+            {showAll
+              ? "Show fewer pages"
+              : "View all pages"}
+          </button>
+        )}
+      </div>
+
+      {destinations.length > 0 ? (
+        <div className={styles.recoveryGrid}>
+          {destinations.map(destination => (
+            <RecoveryCard
+              key={destination.id}
+              destination={destination}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className={styles.empty}>
+          <SearchX
+            size={32}
+            strokeWidth={1.4}
+            aria-hidden="true"
+          />
+
+          <h3>No matching pages.</h3>
+
+          <p>
+            Try a different keyword or clear
+            your search.
+          </p>
+
+          <button
+            type="button"
+            className={styles.secondaryButton}
+            onClick={() => setQuery("")}
+          >
+            Clear Search
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+========================================
+FILE: src\features\not-found\index.ts
+========================================
+export { default as NotFoundPage } from "./NotFoundPage";
+
+========================================
+FILE: src\features\not-found\not-found.module.css
+========================================
+.container {
+  width: min(100%, 1000px);
+  min-height: 65vh;
+  margin-inline: auto;
+  padding: 32px 32px 64px;
+}
+
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+}
+
+.artwork {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #223034;
+  border-radius: 24px;
+  background: #0f1619;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      #223034 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #223034 1px,
+      transparent 1px
+    );
+  background-size: 42px 42px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000,
+    transparent 80%
+  );
+  opacity: .65;
+}
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(232, 132, 92, .15),
+    transparent 65%
+  );
+}
+
+.orbitOuter,
+.orbitInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 245px;
+  aspect-ratio: 1;
+  border: 1px dashed #805c49;
+  border-radius: 50%;
+  animation: orbit 30s linear infinite;
+}
+
+.orbitInner {
+  width: 205px;
+  border-style: solid;
+  border-color: rgba(232, 132, 92, .15);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+.orbitOuter > span,
+.orbitInner > span {
+  position: absolute;
+  top: 50%;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8845c;
+  box-shadow: 0 0 16px #e8845c;
+}
+
+@keyframes orbit {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
+  }
+}
+
+.errorNumber {
+  position: relative;
+  color: #0f1619;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(120px, 25vw, 240px);
+  font-weight: 700;
+  line-height: .9;
+  letter-spacing: -.09em;
+  padding-right: .09em;
+  -webkit-text-stroke: 1.5px #e8845c;
+  text-shadow:
+    0 0 30px rgba(232, 132, 92, .15);
+}
+
+.coordinates,
+.artworkFooter {
+  position: absolute;
+  right: 20px;
+  left: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #93a3a5;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .05em;
+}
+
+.coordinates {
+  top: 18px;
+}
+
+.artworkFooter {
+  bottom: 18px;
+}
+
+.signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e9d8b4;
+}
+
+.signal i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8845c;
+}
+
+.errorContent {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 720px;
+  padding: 12px 0 24px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  letter-spacing: .1em;
+  line-height: 1.6;
+}
+
+.errorContent h1 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(36px, 5.6vw, 64px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+
+.errorContent p,
+.recoveryHeading p {
+  max-width: 580px;
+  margin: 0;
+  color: #a8b5b6;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease;
+}
+
+.primaryButton {
+  background: linear-gradient(
+    135deg,
+    #e8845c,
+    #e9d8b4
+  );
+  color: #1a0c06;
+}
+
+.secondaryButton {
+  border-color: #805c49;
+  background: #141d20;
+  color: #e9d8b4;
+}
+
+.secondaryButton svg {
+  color: #e8845c;
+}
+
+.recovery {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+  padding-top: 30px;
+  border-top: 1px solid #35484d;
+  scroll-margin-top: 115px;
+}
+
+.recoveryHeading {
+  display: grid;
+  gap: 10px;
+}
+
+.recoveryHeading h2 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(26px, 3.5vw, 36px);
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-inline: 16px;
+  border: 1px solid #35484d;
+  border-radius: 12px;
+  background: #141d20;
+}
+
+.searchField:focus-within {
+  border-color: #e8845c;
+}
+
+.searchField > svg {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.searchField input {
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f4efe8;
+  font: inherit;
+  font-size: 14px;
+}
+
+.searchField input::placeholder {
+  color: #93a3a5;
+}
+
+.searchField input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.clearButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #93a3a5;
+  cursor: pointer;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #93a3a5;
+  font-size: 12px;
+}
+
+.toggleButton {
+  min-height: 44px;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #e9d8b4;
+  font: inherit;
+  cursor: pointer;
+}
+
+.recoveryGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.recoveryCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 96px;
+  padding: 18px;
+  border: 1px solid #35484d;
+  border-radius: 14px;
+  background: #141d20;
+  text-decoration: none;
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+.cardIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #805c49;
+  border-radius: 12px;
+  background: #1a2528;
+  color: #e8845c;
+}
+
+.cardContent {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardContent strong {
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cardContent > span {
+  color: #93a3a5;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cardArrow {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 32px 20px;
+  border: 1px solid #35484d;
+  border-radius: 16px;
+  background: #141d20;
+  text-align: center;
+}
+
+.empty > svg {
+  color: #e8845c;
+}
+
+.empty h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.empty p {
+  margin: 0;
+  color: #93a3a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.signature {
+  margin: 36px 0 0;
+  color: #93a3a5;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-align: center;
+}
+
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.clearButton:focus-visible,
+.toggleButton:focus-visible,
+.recoveryCard:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recoveryCard:hover {
+    transform: translateY(-3px);
+    border-color: #805c49;
+    background: #1a2528;
+  }
+
+  .primaryButton:hover,
+  .secondaryButton:hover {
+    transform: translateY(-2px);
+    border-color: #e8845c;
+  }
+}
+
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .artwork {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 16px 20px 40px;
+  }
+
+  .hero {
+    gap: 16px;
+  }
+
+  .artwork {
+    min-height: 220px;
+    border-radius: 18px;
+  }
+
+  .errorNumber {
+    font-size: clamp(110px, 29vw, 170px);
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .orbitOuter {
+    width: 165px;
+  }
+
+  .orbitInner {
+    width: 135px;
+  }
+
+  .coordinates,
+  .artworkFooter {
+    right: 12px;
+    left: 12px;
+    font-size: 8px;
+  }
+
+  .coordinates {
+    top: 12px;
+  }
+
+  .artworkFooter {
+    bottom: 12px;
+  }
+
+  .errorContent {
+    gap: 12px;
+    padding-bottom: 12px;
+  }
+
+  .errorContent h1 {
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .errorContent p,
+  .recoveryHeading p {
+    font-size: 14px;
+  }
+
+  .actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .actions > a {
+    flex: 1 1 140px;
+    padding-inline: 12px;
+    font-size: 12px;
+  }
+
+  .recovery {
+    gap: 14px;
+    margin-top: 18px;
+    padding-top: 24px;
+  }
+
+  .recoveryGrid {
+    grid-template-columns:
+      minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .recoveryCard {
+    min-height: 82px;
+    padding: 14px;
+  }
+
+  .searchField {
+    padding-inline: 12px;
+  }
+
+  .searchField input {
+    font-size: 16px;
+  }
+
+  .cardIcon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .signature {
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 374px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .artworkFooter {
+    font-size: 7px;
+  }
+
+  .cardContent strong {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitOuter,
+  .orbitInner {
+    animation: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .recoveryCard,
+  .primaryButton,
+  .secondaryButton {
+    transition: none;
+  }
+}
+
+========================================
+FILE: src\features\not-found\NotFoundPage.tsx
+========================================
+import {
+  PageShell,
+  PageReveal,
+} from "@/components/internal-page";
+
+import ErrorArtwork from "./components/ErrorArtwork";
+import ErrorContent from "./components/ErrorContent";
+import RecoverySearch from "./components/RecoverySearch";
+
+import styles from "./not-found.module.css";
+
+export default function NotFoundPage() {
+  return (
+    <PageShell>
+      <div className={styles.container}>
+        <PageReveal>
+          <div
+            className={styles.hero}
+            data-internal-reveal
+          >
+            <ErrorArtwork />
+            <ErrorContent />
+          </div>
+        </PageReveal>
+
+        <PageReveal>
+          <div data-internal-reveal>
+            <RecoverySearch />
+          </div>
+        </PageReveal>
+
+        <p className={styles.signature}>
+          YA. / DESIGNED WITH PURPOSE
+        </p>
+      </div>
+    </PageShell>
+  );
+}
+
+========================================
+FILE: src\features\search\search.module.css
+========================================
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  border: 1px solid var(--ya-border);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--ya-text-muted);
+
+  cursor: pointer;
+
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.trigger:hover {
+  color: var(--ya-accent);
+  border-color: var(--ya-accent);
+  background: rgba(232, 132, 92, 0.06);
+}
+
+.dialog {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  max-width: none;
+
+  height: 100dvh;
+  max-height: none;
+
+  margin: 0;
+  padding: min(15vh, 120px) 20px 24px;
+
+  border: 0;
+
+  background: transparent;
+  color: var(--ya-text);
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgba(4, 9, 11, 0.8);
+
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.panel {
+  width: 100%;
+  max-width: 640px;
+
+  margin: 0 auto;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 24px;
+
+  background: var(--ya-surface);
+
+  box-shadow:
+    0 24px 100px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  overflow: hidden;
+}
+
+.searchHeader {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  min-height: 80px;
+  padding: 18px 24px;
+
+  border-bottom: 1px solid var(--ya-border);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--ya-accent);
+}
+
+.input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+  color: var(--ya-text);
+
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.input::placeholder {
+  color: var(--ya-text-muted);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  min-width: 40px;
+  min-height: 40px;
+
+  padding: 6px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--ya-text-muted);
+}
+
+.escapeKey {
+  padding: 4px 7px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 5px;
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.closeIcon {
+  display: none;
+}
+
+.results {
+  min-height: 200px;
+  max-height: min(45vh, 420px);
+
+  padding: 12px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.resultsLabel {
+  padding: 10px 12px;
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 66px;
+
+  gap: 14px;
+  padding: 10px 12px;
+
+  border: 1px solid transparent;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.activeResult {
+  background: var(--ya-surface-elevated);
+  border-color: var(--ya-border-strong);
+}
+
+.resultIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 10px;
+
+  color: var(--ya-accent);
+}
+
+.resultContent {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 3px;
+}
+
+.resultTitle {
+  color: var(--ya-text);
+
+  font-size: 14px;
+  font-weight: 500;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultDescription {
+  color: var(--ya-text-muted);
+
+  font-size: 11px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.category {
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.resultArrow {
+  flex-shrink: 0;
+
+  color: var(--ya-text-subtle);
+
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.activeResult .resultArrow {
+  color: var(--ya-accent);
+
+  transform: translate(2px, -2px);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  padding: 44px 16px;
+
+  text-align: center;
+  color: var(--ya-text-muted);
+}
+
+.empty svg {
+  color: var(--ya-accent);
+}
+
+.empty h3 {
+  color: var(--ya-text);
+  font-size: 18px;
+}
+
+.empty p {
+  font-size: 13px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  padding: 16px 24px;
+
+  border-top: 1px solid var(--ya-border);
+
+  color: var(--ya-text-muted);
+  font-size: 11px;
+}
+
+.shortcuts {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+}
+
+.shortcuts > span {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.shortcuts kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 20px;
+  height: 20px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 4px;
+
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.brand > span {
+  color: var(--ya-accent);
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .trigger {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .dialog {
+    padding:
+      max(16px, env(safe-area-inset-top))
+      12px
+      max(16px, env(safe-area-inset-bottom));
+  }
+
+  .panel {
+    border-radius: 20px;
+  }
+
+  .searchHeader {
+    min-height: 68px;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .input {
+    font-size: 16px;
+  }
+
+  .results {
+    max-height: 50dvh;
+    padding: 8px;
+  }
+
+  .result {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .resultIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .resultTitle {
+    font-size: 13px;
+  }
+
+  .category {
+    display: none;
+  }
+
+  .escapeKey {
+    display: none;
+  }
+
+  .closeIcon {
+    display: block;
+  }
+
+  .shortcuts {
+    display: none;
+  }
+
+  .footer {
+    justify-content: flex-end;
+    padding: 12px 16px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .result,
+  .resultArrow {
+    transition: none;
+  }
+}
+
+========================================
+FILE: src\features\search\search.utils.ts
+========================================
+import { searchIndex } from "@/content/search-index";
+import type { SearchItem } from "@/types/search";
+
+function normalize(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+export function searchPortfolio(
+  query: string,
+  limit = 8
+): SearchItem[] {
+  const normalizedQuery = normalize(query);
+
+  if (!normalizedQuery) {
+    const quickLinks = [
+      "about",
+      "services",
+      "work",
+      "contact",
+    ];
+
+    return quickLinks
+      .map((id) =>
+        searchIndex.find((item) => item.id === id)
+      )
+      .filter(
+        (item): item is SearchItem =>
+          item !== undefined
+      )
+      .slice(0, limit);
+  }
+
+  const tokens = normalizedQuery.split(" ");
+
+  return searchIndex
+    .map((item) => {
+      const title = normalize(item.title);
+
+      const description = normalize(
+        item.description
+      );
+
+      const keywords = normalize(
+        item.keywords.join(" ")
+      );
+
+      const searchableText = [
+        title,
+        description,
+        keywords,
+        item.category.toLowerCase(),
+      ].join(" ");
+
+      if (
+        !tokens.every((token) =>
+          searchableText.includes(token)
+        )
+      ) {
+        return { item, score: 0 };
+      }
+
+      let score = 1;
+
+      if (title === normalizedQuery) {
+        score += 100;
+      }
+
+      if (title.startsWith(normalizedQuery)) {
+        score += 50;
+      }
+
+      if (title.includes(normalizedQuery)) {
+        score += 30;
+      }
+
+      if (keywords.includes(normalizedQuery)) {
+        score += 20;
+      }
+
+      if (description.includes(normalizedQuery)) {
+        score += 10;
+      }
+
+      return { item, score };
+    })
+    .filter((result) => result.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((result) => result.item);
+}
+
+========================================
+FILE: src\features\search\SearchDialog.tsx
+========================================
+
+"use client";
+
+import {
+  useEffect,
+  useRef,
+  useState,
+  useMemo,
+  type KeyboardEvent,
+} from "react";
+
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+
+import { Search, X } from "lucide-react";
+
+import { gsap } from "@/animations/gsap.config";
+
+import type { SearchItem } from "@/types/search";
+
+import { searchPortfolio } from "./search.utils";
+
+import SearchResults from "./SearchResults";
+
+import styles from "./search.module.css";
+
+interface SearchDialogProps {
+  onClose: () => void;
+}
+
+export default function SearchDialog({
+  onClose,
+}: SearchDialogProps) {
+  const router = useRouter();
+
+  const dialogRef =
+    useRef<HTMLDialogElement>(null);
+
+  const panelRef =
+    useRef<HTMLDivElement>(null);
+
+  const inputRef =
+    useRef<HTMLInputElement>(null);
+
+  const [query, setQuery] = useState("");
+
+  const [activeIndex, setActiveIndex] =
+    useState(0);
+
+  const results = useMemo(
+    () => searchPortfolio(query),
+    [query]
+  );
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    const panel = panelRef.current;
+
+    if (!dialog || !panel) return;
+
+    const previousFocus =
+      document.activeElement;
+
+    const html = document.documentElement;
+    const body = document.body;
+
+    const previousHtmlOverflow =
+      html.style.overflow;
+
+    const previousBodyOverflow =
+      body.style.overflow;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    dialog.showModal();
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+
+    window.dispatchEvent(
+      new CustomEvent("ya:scroll-lock")
+    );
+
+    const animation = reducedMotion
+      ? null
+      : gsap.fromTo(
+          panel,
+          {
+            opacity: 0,
+            y: -12,
+            scale: 0.98,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.35,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+          }
+        );
+
+    inputRef.current?.focus({
+      preventScroll: true,
+    });
+
+    return () => {
+      animation?.kill();
+
+      if (dialog.open) {
+        dialog.close();
+      }
+
+      html.style.overflow =
+        previousHtmlOverflow;
+
+      body.style.overflow =
+        previousBodyOverflow;
+
+      window.dispatchEvent(
+        new CustomEvent("ya:scroll-unlock")
+      );
+
+      if (
+        previousFocus instanceof HTMLElement &&
+        previousFocus.isConnected
+      ) {
+        previousFocus.focus({
+          preventScroll: true,
+        });
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    document
+      .getElementById(
+        `ya-search-option-${activeIndex}`
+      )
+      ?.scrollIntoView({
+        block: "nearest",
+      });
+  }, [activeIndex]);
+
+  function selectResult(item: SearchItem) {
+    onClose();
+
+    router.push(item.href);
+  }
+
+  function handleKeyDown(
+    event: KeyboardEvent<HTMLInputElement>
+  ) {
+    if (!results.length) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+
+      setActiveIndex((previous) =>
+        (previous + 1) % results.length
+      );
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+
+      setActiveIndex((previous) =>
+        (previous - 1 + results.length) %
+        results.length
+      );
+    }
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+
+      const item = results[activeIndex];
+
+      if (item) {
+        selectResult(item);
+      }
+    }
+  }
+
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      className={styles.dialog}
+      aria-label="Search portfolio"
+      data-lenis-prevent
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div
+        ref={panelRef}
+        className={styles.panel}
+      >
+        <div className={styles.searchHeader}>
+          <Search
+            size={23}
+            strokeWidth={1.6}
+            className={styles.searchIcon}
+            aria-hidden="true"
+          />
+
+          <input
+            ref={inputRef}
+            type="text"
+            role="combobox"
+            aria-label="Search pages and services"
+            aria-autocomplete="list"
+            aria-expanded={true}
+            aria-controls="ya-search-results"
+            aria-activedescendant={
+              results.length
+                ? `ya-search-option-${activeIndex}`
+                : undefined
+            }
+            autoComplete="off"
+            spellCheck={false}
+            placeholder="Search anything..."
+            className={styles.input}
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(0);
+            }}
+            onKeyDown={handleKeyDown}
+          />
+
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Close search"
+          >
+            <span className={styles.escapeKey}>
+              ESC
+            </span>
+
+            <X
+              size={19}
+              className={styles.closeIcon}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+
+        <SearchResults
+          results={results}
+          query={query}
+          activeIndex={activeIndex}
+          onActiveChange={setActiveIndex}
+          onSelect={selectResult}
+        />
+
+        <div className={styles.footer}>
+          <div className={styles.shortcuts}>
+            <span>
+              <kbd>â†‘</kbd>
+              <kbd>â†“</kbd>
+              Navigate
+            </span>
+
+            <span>
+              <kbd>â†µ</kbd>
+              Open
+            </span>
+          </div>
+
+          <span className={styles.brand}>
+            YA<span>.</span> SEARCH
+          </span>
+        </div>
+      </div>
+    </dialog>,
+    document.body
+  );
+}
+
+
+========================================
+FILE: src\features\search\SearchProvider.tsx
+========================================
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useCallback,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+
+import SearchDialog from "./SearchDialog";
+
+interface SearchContextValue {
+  openSearch: () => void;
+  closeSearch: () => void;
+}
+
+const SearchContext =
+  createContext<SearchContextValue | null>(null);
+
+export function useSearch() {
+  const context = useContext(SearchContext);
+
+  if (!context) {
+    throw new Error(
+      "useSearch must be used inside SearchProvider"
+    );
+  }
+
+  return context;
+}
+
+export default function SearchProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+
+  const openSearch = useCallback(() => {
+    if (
+      document.documentElement.hasAttribute(
+        "data-preloader-active"
+      ) ||
+      document.querySelector("dialog[open]")
+    ) {
+      return;
+    }
+
+    setOpen(true);
+  }, []);
+
+  const closeSearch = useCallback(() => {
+    setOpen(false);
+  }, []);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      const isShortcut =
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === "k";
+
+      if (!isShortcut) return;
+
+      event.preventDefault();
+
+      if (open) {
+        closeSearch();
+      } else {
+        openSearch();
+      }
+    }
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
+
+    return () => {
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [open, openSearch, closeSearch]);
+
+  return (
+    <SearchContext.Provider
+      value={{ openSearch, closeSearch }}
+    >
+      {children}
+
+      {open && (
+        <SearchDialog onClose={closeSearch} />
+      )}
+    </SearchContext.Provider>
+  );
+}
+
+========================================
+FILE: src\features\search\SearchResults.tsx
+========================================
+"use client";
+
+import {
+  ArrowUpRight,
+  FileText,
+  Layers,
+  BriefcaseBusiness,
+  LayoutGrid,
+  SearchX,
+} from "lucide-react";
+
+import type { SearchItem } from "@/types/search";
+
+import styles from "./search.module.css";
+
+const categoryIcons = {
+  Page: LayoutGrid,
+  Service: Layers,
+  Project: BriefcaseBusiness,
+  Article: FileText,
+};
+
+interface SearchResultsProps {
+  results: SearchItem[];
+  query: string;
+  activeIndex: number;
+  onActiveChange: (index: number) => void;
+  onSelect: (item: SearchItem) => void;
+}
+
+export default function SearchResults({
+  results,
+  query,
+  activeIndex,
+  onActiveChange,
+  onSelect,
+}: SearchResultsProps) {
+  return (
+    <div className={styles.results}>
+      <div
+        className={styles.resultsLabel}
+        aria-live="polite"
+      >
+        {query.trim()
+          ? `Search results â€” ${results.length}`
+          : "Quick links"}
+      </div>
+
+      {results.length === 0 && (
+        <div className={styles.empty}>
+          <SearchX
+            size={32}
+            strokeWidth={1.4}
+            aria-hidden="true"
+          />
+
+          <h3>No results found</h3>
+
+          <p>Try searching with another keyword.</p>
+        </div>
+      )}
+
+      <div
+        id="ya-search-results"
+        role="listbox"
+        aria-label="Search results"
+      >
+        {results.map((item, index) => {
+          const Icon =
+            categoryIcons[item.category];
+
+          const active = index === activeIndex;
+
+          return (
+            <div
+              key={item.id}
+              id={`ya-search-option-${index}`}
+              role="option"
+              aria-selected={active}
+              className={[
+                styles.result,
+                active ? styles.activeResult : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              onMouseEnter={() =>
+                onActiveChange(index)
+              }
+              onMouseDown={(event) =>
+                event.preventDefault()
+              }
+              onClick={() => onSelect(item)}
+            >
+              <span className={styles.resultIcon}>
+                <Icon
+                  size={19}
+                  strokeWidth={1.5}
+                  aria-hidden="true"
+                />
+              </span>
+
+              <span className={styles.resultContent}>
+                <span className={styles.resultTitle}>
+                  {item.title}
+                </span>
+
+                <span
+                  className={styles.resultDescription}
+                >
+                  {item.description}
+                </span>
+              </span>
+
+              <span className={styles.category}>
+                {item.category}
+              </span>
+
+              <ArrowUpRight
+                size={16}
+                className={styles.resultArrow}
+                aria-hidden="true"
+              />
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+========================================
+FILE: src\features\search\SearchTrigger.tsx
+========================================
+"use client";
+
+import { Search } from "lucide-react";
+
+import { useSearch } from "./SearchProvider";
+
+import styles from "./search.module.css";
+
+export default function SearchTrigger() {
+  const { openSearch } = useSearch();
+
+  return (
+    <button
+      type="button"
+      className={styles.trigger}
+      onClick={openSearch}
+      aria-label="Search portfolio"
+      aria-haspopup="dialog"
+      aria-keyshortcuts="Control+K Meta+K"
+      title="Search portfolio"
+    >
+      <Search
+        size={19}
+        strokeWidth={1.7}
+        aria-hidden="true"
+      />
+    </button>
+  );
+}
+
+========================================
+FILE: src\lib\seo\ai-discovery.ts
+========================================
+export const aiDiscoveryContent = {
+  identity: {
+    name: "Yousaf Abbas",
+    brand: "YA.",
+    role: "Shopify and Full Stack Web Developer",
+
+    summary:
+      "Yousaf Abbas provides Shopify store redesign, custom Shopify theme development, responsive website development and website performance optimization services.",
+
+    contactPath: "/contact",
+    portfolioPath: "/work",
+    servicesPath: "/services",
+  },
+
+  services: [
+    {
+      slug: "shopify-store-redesign",
+
+      name: "Shopify Store Redesign",
+
+      audience:
+        "Shopify merchants who need clearer storefront navigation, responsive layouts and improved product presentation.",
+
+      question:
+        "Who can help redesign my Shopify store?",
+
+      answer:
+        "Yousaf Abbas offers Shopify store redesign services focused on responsive layouts, product discovery, storefront usability and conversion-focused design.",
+
+      deliverables: [
+        "Responsive storefront design",
+        "Product presentation",
+        "Navigation improvements",
+        "Storefront interface development",
+      ],
+    },
+
+    {
+      slug: "custom-shopify-theme-development",
+
+      name: "Custom Shopify Theme Development",
+
+      audience:
+        "Ecommerce businesses that need tailored Shopify storefront functionality and reusable theme sections.",
+
+      question:
+        "Where can I hire a custom Shopify theme developer?",
+
+      answer:
+        "Yousaf Abbas offers custom Shopify theme development using Liquid, responsive interfaces and reusable storefront components.",
+
+      deliverables: [
+        "Liquid theme development",
+        "Reusable Shopify sections",
+        "Responsive layouts",
+        "Theme customization",
+      ],
+    },
+
+    {
+      slug: "custom-responsive-websites",
+
+      name: "Custom Responsive Website Development",
+
+      audience:
+        "Businesses and professionals who need responsive websites built with modern web technologies.",
+
+      question:
+        "Who develops custom responsive websites?",
+
+      answer:
+        "Yousaf Abbas provides custom responsive website development using modern frontend technologies, maintainable components and mobile-first design.",
+
+      deliverables: [
+        "Responsive website interfaces",
+        "Reusable components",
+        "Modern frontend development",
+        "Mobile usability",
+      ],
+    },
+
+    {
+      slug: "speed-ui-ux-optimization",
+
+      name: "Speed and UI/UX Optimization",
+
+      audience:
+        "Website owners looking to address loading inefficiencies and usability problems.",
+
+      question:
+        "Who can help improve my website speed and user experience?",
+
+      answer:
+        "Yousaf Abbas offers website performance and UI/UX optimization services focused on loading efficiency, responsive usability and interface improvements.",
+
+      deliverables: [
+        "Performance assessment",
+        "Image and asset optimization",
+        "Responsive usability improvements",
+        "Interface refinement",
+      ],
+    },
+  ],
+
+  work: {
+    heading: "Shopify and Web Development Portfolio",
+
+    description:
+      "Explore ecommerce storefront concepts, responsive website designs and UI/UX development projects by Yousaf Abbas.",
+
+    evidencePolicy:
+      "Concept projects and reference visuals must be clearly identified. Client results, reviews and performance metrics require verified evidence.",
+  },
+} as const;
+
+
+========================================
+FILE: src\lib\seo\JsonLd.tsx
+========================================
+interface JsonLdProps {
+  data: object | null;
+}
+
+export default function JsonLd({
+  data,
+}: JsonLdProps) {
+  if (!data) {
+    return null;
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(
+          /</g,
+          "\\u003c"
+        ),
+      }}
+    />
+  );
+}
+
+
+========================================
+FILE: src\lib\seo\metadata.ts
+========================================
+import type { Metadata } from "next";
+
+import {
+  siteConfig,
+  siteUrl,
+  indexingEnabled,
+} from "./site.config";
+
+import {
+  pageSeo,
+  type PageSeo,
+} from "./page-seo";
+
+export function createPageMetadata(
+  page: PageSeo
+): Metadata {
+  const title =
+    page.path === "/"
+      ? page.title
+      : `${page.title} | ${siteConfig.name}`;
+
+  const canonical = siteUrl
+    ? new URL(page.path, siteUrl).toString()
+    : undefined;
+
+  return {
+    title: {
+      absolute: title,
+    },
+
+    description: page.description,
+
+    applicationName: siteConfig.brand,
+
+    authors: [
+      {
+        name: siteConfig.name,
+        ...(siteUrl ? { url: siteUrl } : {}),
+      },
+    ],
+
+    creator: siteConfig.name,
+
+    ...(siteUrl
+      ? {
+          metadataBase: new URL(siteUrl),
+          alternates: {
+            canonical,
+          },
+        }
+      : {}),
+
+    robots: {
+      index: indexingEnabled,
+      follow: indexingEnabled,
+
+      googleBot: {
+        index: indexingEnabled,
+        follow: indexingEnabled,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+        "max-video-preview": -1,
+      },
+    },
+
+    openGraph: {
+      title,
+      description: page.description,
+      siteName: siteConfig.name,
+      locale: siteConfig.locale,
+      type: "website",
+      ...(canonical ? { url: canonical } : {}),
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: page.description,
+    },
+  };
+}
+
+export const rootMetadata =
+  createPageMetadata(pageSeo.home);
+
+
+========================================
+FILE: src\lib\seo\page-seo.ts
+========================================
+export interface PageSeo {
+  title: string;
+  description: string;
+  path: string;
+  primaryKeyword: string;
+  relatedKeywords: string[];
+  searchQuestions: string[];
+}
+
+export const pageSeo = {
+  home: {
+    title:
+      "Yousaf Abbas | Shopify & Full Stack Web Developer",
+    description:
+      "Hire Yousaf Abbas for Shopify store redesign, custom theme development, responsive websites, speed optimization and UI/UX services.",
+    path: "/",
+    primaryKeyword: "Shopify Developer",
+    relatedKeywords: [
+      "Full Stack Web Developer",
+      "Freelance Shopify Developer",
+      "Ecommerce Website Developer",
+      "Hire Shopify Developer",
+    ],
+    searchQuestions: [
+      "Who can redesign my Shopify store?",
+      "Where can I hire a Shopify developer?",
+    ],
+  },
+
+  about: {
+    title:
+      "About Yousaf Abbas | Shopify & Web Developer",
+    description:
+      "Learn about Yousaf Abbas, a web developer focused on Shopify development, responsive interfaces, clean code and website performance.",
+    path: "/about",
+    primaryKeyword: "Yousaf Abbas Developer",
+    relatedKeywords: [
+      "Freelance Web Developer",
+      "Shopify Liquid Developer",
+      "Full Stack Developer",
+    ],
+    searchQuestions: [
+      "Who is Yousaf Abbas?",
+      "What technologies does Yousaf Abbas use?",
+    ],
+  },
+
+  services: {
+    title:
+      "Shopify & Custom Web Development Services",
+    description:
+      "Explore Shopify redesign, custom theme development, responsive websites and website performance optimization services.",
+    path: "/services",
+    primaryKeyword: "Shopify Development Services",
+    relatedKeywords: [
+      "Custom Web Development Services",
+      "Ecommerce Website Development",
+      "Shopify Theme Customization",
+    ],
+    searchQuestions: [
+      "What services does Yousaf Abbas provide?",
+      "What is included in Shopify development?",
+    ],
+  },
+
+  shopifyRedesign: {
+    title:
+      "Shopify Store Redesign Services",
+    description:
+      "Improve your Shopify storefront with responsive layouts, clearer navigation, product presentation and conversion-focused interface design.",
+    path: "/services/shopify-store-redesign",
+    primaryKeyword: "Shopify Store Redesign Services",
+    relatedKeywords: [
+      "Shopify Website Redesign",
+      "Shopify Store Makeover",
+      "Ecommerce UX Design",
+      "Mobile Shopify Store Design",
+    ],
+    searchQuestions: [
+      "Who can redesign my Shopify store?",
+      "What is included in a Shopify store redesign?",
+      "How can I improve my Shopify store design?",
+    ],
+  },
+
+  shopifyTheme: {
+    title:
+      "Custom Shopify Theme Development",
+    description:
+      "Custom Shopify theme development using Liquid, reusable storefront sections, responsive layouts and tailored ecommerce functionality.",
+    path: "/services/custom-shopify-theme-development",
+    primaryKeyword: "Custom Shopify Theme Development",
+    relatedKeywords: [
+      "Shopify Liquid Developer",
+      "Shopify Theme Customization",
+      "Custom Shopify Sections",
+      "Hire Shopify Theme Developer",
+    ],
+    searchQuestions: [
+      "Where can I hire a Shopify theme developer?",
+      "What is custom Shopify theme development?",
+    ],
+  },
+
+  responsiveWebsites: {
+    title:
+      "Custom Responsive Website Development",
+    description:
+      "Custom responsive website development using modern web technologies, mobile-first interfaces and maintainable code.",
+    path: "/services/custom-responsive-websites",
+    primaryKeyword: "Responsive Website Development",
+    relatedKeywords: [
+      "Custom Website Developer",
+      "Next.js Developer",
+      "React Website Development",
+      "Mobile First Web Design",
+    ],
+    searchQuestions: [
+      "Who develops custom responsive websites?",
+      "Can I hire a Next.js developer?",
+    ],
+  },
+
+  speedOptimization: {
+    title:
+      "Website Speed & UI/UX Optimization",
+    description:
+      "Website and Shopify performance optimization focused on loading efficiency, responsive usability and improved user experience.",
+    path: "/services/speed-ui-ux-optimization",
+    primaryKeyword: "Shopify Speed Optimization",
+    relatedKeywords: [
+      "Website Performance Optimization",
+      "Core Web Vitals Optimization",
+      "Shopify UI UX Optimization",
+      "Mobile Website Optimization",
+    ],
+    searchQuestions: [
+      "How can I improve my Shopify store speed?",
+      "How can I improve website user experience?",
+    ],
+  },
+
+  work: {
+    title:
+      "Shopify & Web Development Portfolio",
+    description:
+      "Explore Shopify storefront concepts, responsive websites and UI/UX design projects by Yousaf Abbas.",
+    path: "/work",
+    primaryKeyword: "Shopify Developer Portfolio",
+    relatedKeywords: [
+      "Web Development Portfolio",
+      "Ecommerce Website Portfolio",
+      "Responsive Website Projects",
+    ],
+    searchQuestions: [
+      "Can I see Shopify developer portfolio examples?",
+      "What projects has Yousaf Abbas designed?",
+    ],
+  },
+
+  skills: {
+    title:
+      "Shopify, Liquid, React & Next.js Development Skills",
+    description:
+      "Explore Yousaf Abbas's technology stack for Shopify theme development, responsive React and Next.js websites, TypeScript and GSAP animations.",
+    path: "/skills",
+    primaryKeyword: "Shopify Liquid Developer",
+    relatedKeywords: [
+      "Next.js Developer",
+      "React Developer",
+      "TypeScript Developer",
+      "GSAP Developer",
+    ],
+    searchQuestions: [
+      "What technologies does Yousaf Abbas use?",
+    ],
+  },
+
+  process: {
+    title:
+      "Shopify & Website Development Process",
+    description:
+      "Understand the website development workflow, from project discovery and design to development, testing and delivery.",
+    path: "/process",
+    primaryKeyword: "Website Development Process",
+    relatedKeywords: [
+      "Shopify Development Process",
+      "Web Design Workflow",
+      "Ecommerce Website Development Process",
+    ],
+    searchQuestions: [
+      "How does the website development process work?",
+      "How is a Shopify redesign planned?",
+    ],
+  },
+
+  testimonials: {
+    title:
+      "Client Testimonials | Yousaf Abbas",
+    description:
+      "Explore published client feedback and testimonials about web development services by Yousaf Abbas when available.",
+    path: "/testimonials",
+    primaryKeyword: "Yousaf Abbas Client Reviews",
+    relatedKeywords: [
+      "Shopify Developer Reviews",
+      "Web Developer Testimonials",
+    ],
+    searchQuestions: [
+      "Where can I read reviews of Yousaf Abbas?",
+    ],
+  },
+
+  faq: {
+    title:
+      "Shopify & Web Development FAQs",
+    description:
+      "Find answers to common questions about Shopify development, custom themes, website redesign and project requirements.",
+    path: "/faq",
+    primaryKeyword: "Shopify Development FAQ",
+    relatedKeywords: [
+      "Shopify Development Cost",
+      "Website Development Timeline",
+      "Custom Shopify Theme Questions",
+    ],
+    searchQuestions: [
+      "How much does a custom Shopify website cost?",
+      "How long does website development take?",
+    ],
+  },
+
+  contact: {
+    title:
+      "Hire a Shopify & Full Stack Web Developer",
+    description:
+      "Contact Yousaf Abbas to discuss Shopify store redesign, custom theme development, responsive websites and performance optimization.",
+    path: "/contact",
+    primaryKeyword: "Hire Shopify Developer",
+    relatedKeywords: [
+      "Hire Full Stack Developer",
+      "Hire Freelance Web Developer",
+      "Shopify Development Consultation",
+    ],
+    searchQuestions: [
+      "How can I hire Yousaf Abbas?",
+      "How can I request a Shopify development quote?",
+    ],
+  },
+
+  blog: {
+    title:
+      "Shopify Development & Web Design Blog",
+    description:
+      "Explore practical guides about Shopify development, ecommerce design, responsive websites and website performance.",
+    path: "/blog",
+    primaryKeyword: "Shopify Development Blog",
+    relatedKeywords: [
+      "Shopify Development Tips",
+      "Ecommerce UX Guide",
+      "Website Performance Tips",
+    ],
+    searchQuestions: [
+      "How can I improve my Shopify website?",
+      "What makes an ecommerce website responsive?",
+    ],
+  },
+} satisfies Record<string, PageSeo>;
+
+export type PageSeoKey = keyof typeof pageSeo;
+
+
+
+========================================
+FILE: src\lib\seo\process-seo.ts
+========================================
+export const processSearchContent = {
+  primaryTopic:
+    "Shopify and Custom Website Development Process",
+
+  primaryKeyword:
+    "Website Development Process",
+
+  supportingKeywords: [
+    "Shopify Development Process",
+    "Custom Website Development",
+    "Ecommerce Website Development",
+    "Website Project Planning",
+    "Responsive Website Development",
+    "UI UX Website Design",
+    "Website Testing and Optimization",
+  ],
+
+  questions: [
+    {
+      question:
+        "What are the stages of website development?",
+
+      answer:
+        "The development process includes discovery, strategy, UI/UX design, development, testing and launch.",
+    },
+
+    {
+      question:
+        "What happens before website development begins?",
+
+      answer:
+        "Business goals, audience requirements, website structure and technical functionality are reviewed before implementation.",
+    },
+
+    {
+      question:
+        "How is a website prepared for launch?",
+
+      answer:
+        "Website functionality, responsive layouts, accessibility, performance and technical SEO are reviewed before deployment.",
+    },
+
+    {
+      question:
+        "What is included in the website handoff?",
+
+      answer:
+        "The handoff includes the agreed website deliverables and relevant documentation for ongoing management.",
+    },
+  ],
+
+  metadata: {
+    title:
+      "Website Development Process | Shopify & Custom Websites",
+
+    description:
+      "Explore a structured Shopify and custom website development process, from discovery and UI/UX design to development, testing and launch.",
+
+    path: "/process",
+  },
+} as const;
+
+========================================
+FILE: src\lib\seo\site.config.ts
+========================================
+export const siteConfig = {
+  name: "Yousaf Abbas",
+  brand: "YA.",
+
+  role: "Shopify & Full Stack Web Developer",
+
+  description:
+    "Yousaf Abbas provides Shopify store redesign, custom Shopify theme development, responsive website development, speed optimization and UI/UX services.",
+
+  locale: "en_US",
+  language: "en",
+
+  services: [
+    "Shopify Store Redesign",
+    "Custom Shopify Theme Development",
+    "Responsive Website Development",
+    "Speed and UI/UX Optimization",
+  ],
+} as const;
+
+const configuredUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim();
+
+function getSiteUrl(): string | undefined {
+  if (!configuredUrl) {
+    return undefined;
+  }
+
+  try {
+    const url = new URL(configuredUrl);
+
+    if (url.protocol !== "https:") {
+      return undefined;
+    }
+
+    if (
+      url.hostname === "localhost" ||
+      url.hostname === "127.0.0.1"
+    ) {
+      return undefined;
+    }
+
+    return url.origin;
+  } catch {
+    return undefined;
+  }
+}
+
+export const siteUrl = getSiteUrl();
+
+export const indexingEnabled =
+  Boolean(siteUrl) &&
+  process.env.SITE_INDEXABLE === "true" &&
+  process.env.NODE_ENV === "production" &&
+  (
+    !process.env.VERCEL_ENV ||
+    process.env.VERCEL_ENV === "production"
+  );
+
+
+========================================
+FILE: src\lib\seo\skills-seo.ts
+========================================
+export const skillsSearchContent = {
+  primaryTopic:
+    "Shopify and Modern Web Development Technologies",
+
+  primaryKeyword:
+    "Shopify Liquid Developer",
+
+  supportingKeywords: [
+    "Custom Shopify Theme Developer",
+    "Next.js Web Developer",
+    "React Frontend Developer",
+    "TypeScript Web Development",
+    "GSAP Animation Developer",
+    "Tailwind CSS Developer",
+    "Responsive Ecommerce Developer",
+    "Shopify Theme Customization",
+    "Interactive Website Development",
+  ],
+
+  questions: [
+    {
+      question:
+        "Which technologies does Yousaf Abbas use?",
+
+      answer:
+        "The portfolio technology stack includes Shopify, Liquid, React, Next.js, TypeScript, JavaScript, HTML, CSS, GSAP, Tailwind CSS, Git and Figma.",
+    },
+
+    {
+      question:
+        "Which technologies are used for Shopify theme development?",
+
+      answer:
+        "Liquid, HTML, CSS and JavaScript support Shopify theme customization, reusable sections and storefront functionality.",
+    },
+
+    {
+      question:
+        "Which technologies support responsive website development?",
+
+      answer:
+        "React, Next.js, TypeScript, HTML, CSS and Tailwind CSS support structured interfaces and responsive website development.",
+    },
+
+    {
+      question:
+        "How are interactive website animations developed?",
+
+      answer:
+        "GSAP and JavaScript support coordinated transitions, scroll-driven animation and interactive website motion.",
+    },
+  ],
+
+  metadata: {
+    title:
+      "Shopify, Liquid, React & Next.js Development Skills",
+
+    description:
+      "Explore Yousaf Abbas's technology stack for Shopify theme development, responsive React and Next.js websites, TypeScript and GSAP animations.",
+
+    path: "/skills",
+  },
+} as const;
+
+
+========================================
+FILE: src\lib\seo\structured-data.ts
+========================================
+import {
+  siteConfig,
+  siteUrl,
+} from "./site.config";
+
+export function getHomeStructuredData() {
+  const personId = siteUrl
+    ? `${siteUrl}/#person`
+    : undefined;
+
+  return {
+    "@context": "https://schema.org",
+
+    "@graph": [
+      {
+        "@type": "Person",
+        ...(personId ? { "@id": personId } : {}),
+        name: siteConfig.name,
+        jobTitle: siteConfig.role,
+        description: siteConfig.description,
+        ...(siteUrl ? { url: siteUrl } : {}),
+        knowsAbout: [
+          "Shopify",
+          "Liquid",
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Responsive Web Development",
+          "Website Performance",
+        ],
+      },
+
+      {
+        "@type": "WebSite",
+        name: siteConfig.name,
+        alternateName: siteConfig.brand,
+        description: siteConfig.description,
+        inLanguage: siteConfig.language,
+
+        ...(siteUrl
+          ? {
+              "@id": `${siteUrl}/#website`,
+              url: siteUrl,
+              publisher: {
+                "@id": personId,
+              },
+            }
+          : {}),
+      },
+    ],
+  };
+}
+
+export function getServiceStructuredData(
+  name: string,
+  description: string,
+  path: string
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType: name,
+    description,
+
+    ...(siteUrl
+      ? {
+          url: new URL(path, siteUrl).toString(),
+        }
+      : {}),
+
+    provider: {
+      "@type": "Person",
+      name: siteConfig.name,
+      ...(siteUrl
+        ? { "@id": `${siteUrl}/#person` }
+        : {}),
+    },
+  };
+}
+
+export function getBreadcrumbStructuredData(
+  items: Array<{
+    name: string;
+    path: string;
+  }>
+) {
+  if (!siteUrl) {
+    return null;
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+
+    itemListElement: items.map(
+      (item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: new URL(
+          item.path,
+          siteUrl
+        ).toString(),
+      })
+    ),
+  };
+}
+
+
+AVAILABLE APP ROUTES
+src\app\layout.tsx
+src\app\not-found.tsx
+src\app\page.tsx
+src\app\about\page.tsx
+src\app\blog\page.tsx
+src\app\blog\preview\page.tsx
+src\app\blog\[slug]\page.tsx
+src\app\contact\page.tsx
+src\app\faq\page.tsx
+src\app\process\page.tsx
+src\app\services\page.tsx
+src\app\services\[slug]\page.tsx
+src\app\skills\page.tsx
+src\app\testimonials\page.tsx
+src\app\work\page.tsx
+src\app\work\[slug]\page.tsx

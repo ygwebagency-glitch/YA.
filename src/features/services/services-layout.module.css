@@ -1,0 +1,55 @@
+﻿.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(0,.85fr)
+    minmax(0,1.65fr);
+  align-items: start;
+  gap: clamp(32px,4vw,64px);
+  width: 100%;
+  min-width: 0;
+}
+
+.navigationColumn {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+}
+
+.cardsColumn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 24px;
+}
+
+@media (min-width:1920px) {
+  .layout {
+    gap: 72px;
+  }
+}
+
+@media (min-width:768px) and (max-width:1023px) {
+  .layout {
+    grid-template-columns:
+      minmax(0,.85fr)
+      minmax(0,1.35fr);
+    gap: 24px;
+  }
+
+  .cardsColumn {
+    gap: 18px;
+  }
+}
+
+@media (max-width:767px) {
+  .layout {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+
+  .cardsColumn {
+    gap: 16px;
+  }
+}

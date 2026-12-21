@@ -1,0 +1,106 @@
+
+:root {
+  /* ========================================
+     YA. — MIDNIGHT COPPER DESIGN SYSTEM
+     ======================================== */
+
+  /* Backgrounds */
+  --ya-bg: #0b1012;
+  --ya-bg-alt: #0f1619;
+  --ya-surface: #141d20;
+  --ya-surface-elevated: #1a2528;
+
+  /* Borders */
+  --ya-border: #223034;
+  --ya-border-strong: #35484d;
+
+  /* Typography */
+  --ya-text: #f4efe8;
+  --ya-text-muted: #93a3a5;
+  --ya-text-subtle: #617174;
+
+  /* Brand colors */
+  --ya-accent: #e8845c;
+  --ya-accent-light: #f29d78;
+  --ya-accent-dark: #c96a43;
+  --ya-champagne: #e9d8b4;
+  --ya-on-accent: #1a0c06;
+
+  /* Functional colors */
+  --ya-success: #6fcf97;
+  --ya-warning: #ffc857;
+  --ya-error: #f0616d;
+
+  /* Gradients */
+  --ya-gradient-brand: linear-gradient(
+    135deg,
+    #e8845c 0%,
+    #e9d8b4 100%
+  );
+
+  /* Container widths */
+  --ya-container: 1200px;
+  --ya-container-wide: 1320px;
+  --ya-container-padding: 32px;
+
+  /* Section spacing */
+  --ya-section-spacing: 112px;
+
+  /* Spacing scale */
+  --ya-space-1: 4px;
+  --ya-space-2: 8px;
+  --ya-space-3: 12px;
+  --ya-space-4: 16px;
+  --ya-space-5: 20px;
+  --ya-space-6: 24px;
+  --ya-space-8: 32px;
+  --ya-space-10: 40px;
+  --ya-space-12: 48px;
+  --ya-space-16: 64px;
+
+  /* Border radius */
+  --ya-radius-sm: 8px;
+  --ya-radius-md: 12px;
+  --ya-radius-lg: 16px;
+  --ya-radius-xl: 24px;
+  --ya-radius-section: 32px;
+  --ya-radius-full: 9999px;
+
+  /* Shadows */
+  --ya-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --ya-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.25);
+  --ya-shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.35);
+
+  /* Animation timing */
+  --ya-duration-fast: 180ms;
+  --ya-duration-normal: 300ms;
+  --ya-duration-slow: 600ms;
+
+  --ya-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layer management */
+  --ya-z-base: 0;
+  --ya-z-content: 10;
+  --ya-z-sticky: 30;
+  --ya-z-navbar: 100;
+  --ya-z-dropdown: 150;
+  --ya-z-overlay: 200;
+  --ya-z-modal: 300;
+  --ya-z-transition: 900;
+  --ya-z-preloader: 1000;
+  --ya-z-cursor: 1100;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --ya-container-padding: 24px;
+    --ya-section-spacing: 88px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --ya-container-padding: 20px;
+    --ya-section-spacing: 72px;
+  }
+}

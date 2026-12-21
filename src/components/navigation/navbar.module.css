@@ -1,0 +1,535 @@
+/* =========================================
+   DESIGN 002 — PREMIUM FLOATING NAVBAR
+   YA. Midnight Copper
+   ========================================= */
+
+.header {
+  position: fixed;
+  top: var(--navbar-top, 24px);
+  right: 0;
+  left: 0;
+  z-index: var(--ya-z-navbar);
+
+  width: 100%;
+  padding-inline: clamp(16px, 3vw, 32px);
+
+  pointer-events: none;
+}
+
+.navbar {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 2.4vw, 32px);
+
+  width: 100%;
+  max-width: 1180px;
+  height: var(--navbar-height, 68px);
+
+  margin-inline: auto;
+  padding-inline: 26px 12px;
+
+  border: 1px solid rgba(
+    147,
+    163,
+    165,
+    var(--navbar-border-opacity, 0.15)
+  );
+  border-radius: var(--ya-radius-full);
+
+  background:
+    radial-gradient(
+      ellipse at 78% -90%,
+      rgba(232, 132, 92, 0.12),
+      transparent 58%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(20, 29, 32, 0.92),
+      rgba(11, 16, 18, var(--navbar-opacity, 0.82))
+    );
+
+  box-shadow:
+    0 12px 36px
+      rgba(
+        0,
+        0,
+        0,
+        var(--navbar-shadow-opacity, 0)
+      ),
+    inset 0 1px 0 rgba(244, 239, 232, 0.035);
+
+  -webkit-backdrop-filter:
+    blur(var(--navbar-blur, 18px))
+    saturate(135%);
+
+  backdrop-filter:
+    blur(var(--navbar-blur, 18px))
+    saturate(135%);
+
+  pointer-events: auto;
+  isolation: isolate;
+}
+
+.navbar::before {
+  content: "";
+
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      105deg,
+      transparent 15%,
+      rgba(232, 132, 92, 0.09) 52%,
+      transparent 82%
+    );
+
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.navbar::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  right: 16%;
+  left: 16%;
+
+  height: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(233, 216, 180, 0.16),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================
+   BRAND
+   ========================================= */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  color: var(--ya-text);
+
+  transition:
+    color 280ms var(--ya-ease),
+    transform 280ms var(--ya-ease);
+}
+
+.logoText {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+
+  line-height: 1;
+  letter-spacing: -0.095em;
+}
+
+.logoDot {
+  color: var(--ya-accent);
+
+  text-shadow:
+    0 0 14px rgba(232, 132, 92, 0.32);
+
+  transition:
+    color 280ms ease,
+    text-shadow 280ms ease;
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    color: var(--ya-accent-light);
+    transform: translateY(-1px);
+  }
+
+  .logo:hover .logoDot {
+    color: var(--ya-accent-light);
+    text-shadow:
+      0 0 18px rgba(232, 132, 92, 0.5);
+  }
+}
+
+.logo:focus-visible {
+  outline: 1px solid var(--ya-accent);
+  outline-offset: 5px;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+   ========================================= */
+
+.desktopNavigation {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.navigationList {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+
+  margin: 0;
+  padding: 4px;
+
+  border: 1px solid rgba(53, 72, 77, 0.42);
+  border-radius: var(--ya-radius-full);
+
+  background: rgba(11, 16, 18, 0.28);
+
+  list-style: none;
+}
+
+.navigationItem {
+  position: relative;
+}
+
+.navigationLink {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+
+  padding: 8px 13px;
+
+  border-radius: var(--ya-radius-full);
+
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  transition:
+    color 280ms ease,
+    background 280ms ease,
+    box-shadow 280ms ease;
+}
+
+.navigationLink::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(232, 132, 92, 0.11),
+      rgba(233, 216, 180, 0.045)
+    );
+
+  opacity: 0;
+
+  transition:
+    opacity 280ms ease;
+}
+
+.linkLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.activeDot {
+  position: absolute;
+  right: 0;
+  bottom: 3px;
+  left: 0;
+
+  width: 18px;
+  height: 2px;
+
+  margin-inline: auto;
+
+  border-radius: var(--ya-radius-full);
+
+  background: var(--ya-accent);
+
+  box-shadow:
+    0 0 9px rgba(232, 132, 92, 0.42);
+
+  opacity: 0;
+
+  transform: scaleX(0.2);
+
+  transition:
+    opacity 280ms ease,
+    transform 380ms var(--ya-ease);
+}
+
+.activeLink {
+  color: var(--ya-text);
+}
+
+.activeLink::before {
+  opacity: 1;
+}
+
+.activeLink .activeDot {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .navigationLink:hover {
+    color: var(--ya-text);
+  }
+
+  .navigationLink:hover::before {
+    opacity: 1;
+  }
+}
+
+.navigationLink:focus-visible {
+  color: var(--ya-text);
+
+  outline: 1px solid var(--ya-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   DESKTOP CTA
+   ========================================= */
+
+.desktopActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+
+  margin-left: auto;
+}
+
+.cta {
+  position: relative;
+  isolation: isolate;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+
+  padding: 11px 21px;
+
+  border: 1px solid rgba(233, 216, 180, 0.42);
+  border-radius: var(--ya-radius-full);
+
+  background:
+    linear-gradient(
+      115deg,
+      var(--ya-accent) 0%,
+      var(--ya-accent-light) 54%,
+      var(--ya-champagne, #e9d8b4) 100%
+    );
+
+  color: var(--ya-on-accent);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 650;
+
+  line-height: 1;
+  white-space: nowrap;
+
+  box-shadow:
+    0 5px 22px rgba(232, 132, 92, 0.18),
+    inset 0 1px 0 rgba(244, 239, 232, 0.28);
+
+  overflow: hidden;
+
+  transition:
+    transform 280ms var(--ya-ease),
+    box-shadow 280ms ease,
+    filter 280ms ease;
+}
+
+.cta::before {
+  content: "";
+
+  position: absolute;
+  top: -130%;
+  left: -55%;
+
+  width: 45%;
+  height: 360%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(244, 239, 232, 0.34),
+      transparent
+    );
+
+  transform: rotate(22deg);
+
+  transition:
+    left 620ms var(--ya-ease);
+
+  pointer-events: none;
+}
+
+.cta span,
+.ctaIcon {
+  position: relative;
+  z-index: 1;
+}
+
+.ctaIcon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+
+  transition:
+    transform 280ms var(--ya-ease);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    transform: translateY(-2px);
+
+    filter: saturate(1.06) brightness(1.04);
+
+    box-shadow:
+      0 8px 28px rgba(232, 132, 92, 0.28),
+      inset 0 1px 0 rgba(244, 239, 232, 0.34);
+  }
+
+  .cta:hover::before {
+    left: 118%;
+  }
+
+  .cta:hover .ctaIcon {
+    transform: translate(2px, -2px);
+  }
+}
+
+.cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--ya-accent);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   TABLET / MOBILE
+   ========================================= */
+
+.mobileActions {
+  display: none;
+}
+
+@media (max-width: 1199px) {
+  .navbar {
+    padding-inline: 22px 10px;
+  }
+
+  .navigationList {
+    gap: 0;
+  }
+
+  .navigationLink {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .cta {
+    padding-inline: 17px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .header {
+    top: var(--navbar-top, 16px);
+    padding-inline: 14px;
+  }
+
+  .navbar {
+    height: var(--navbar-height, 56px);
+    padding-inline: 18px 8px;
+  }
+
+  .logoText {
+    font-size: 30px;
+  }
+
+  .desktopNavigation,
+  .desktopActions {
+    display: none;
+  }
+
+  .mobileActions {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 374px) {
+  .header {
+    padding-inline: 10px;
+  }
+
+  .navbar {
+    padding-inline: 16px 6px;
+  }
+}
+
+/* =========================================
+   FALLBACK / REDUCED MOTION
+   ========================================= */
+
+@supports not (
+  (backdrop-filter: blur(1px)) or
+  (-webkit-backdrop-filter: blur(1px))
+) {
+  .navbar {
+    background: rgba(15, 22, 25, 0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .logoDot,
+  .navigationLink,
+  .navigationLink::before,
+  .activeDot,
+  .cta,
+  .cta::before,
+  .ctaIcon {
+    transition: none;
+  }
+}

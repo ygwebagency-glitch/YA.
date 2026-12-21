@@ -1,0 +1,114 @@
+﻿D:\ya-portfolio\src\components\navigation\mobile-navigation.module.css:537 @media (max-height: 740px) {
+D:\ya-portfolio\src\components\navigation\mobile-navigation.module.css:659 @media (max-height: 650px) {
+D:\ya-portfolio\src\features\about\about-responsive.css:10 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\about\about-responsive.css:38 padding-block: 140px;
+D:\ya-portfolio\src\features\about\about-responsive.css:46 padding-block: clamp(88px, 8vw, 116px);
+D:\ya-portfolio\src\features\about\about.module.css:12 padding-block: clamp(72px, 8vw, 128px);
+D:\ya-portfolio\src\features\about\about.module.css:36 height: 680px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:52 min-height: 210px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:149 height: 500px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:204 min-height: 142px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:306 min-height: 180px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:334 min-height: 185px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:380 min-height: 118px;
+D:\ya-portfolio\src\features\about\components\about-capabilities.module.css:401 min-height: 160px;
+D:\ya-portfolio\src\features\about\components\about-introduction.module.css:33 height: 420px;
+D:\ya-portfolio\src\features\about\components\about-introduction.module.css:191 min-height: 230px;
+D:\ya-portfolio\src\features\about\components\about-introduction.module.css:311 min-height: 210px;
+D:\ya-portfolio\src\features\about\components\about-introduction.module.css:344 min-height: 220px;
+D:\ya-portfolio\src\features\about\components\about-portrait.module.css:19 min-height: 300px;
+D:\ya-portfolio\src\features\about\components\about-portrait.module.css:108 height: 112px;
+D:\ya-portfolio\src\features\about\components\about-portrait.module.css:315 max-height: 480px;
+D:\ya-portfolio\src\features\about\components\about-resume.module.css:17 min-height: 360px;
+D:\ya-portfolio\src\features\about\components\about-resume.module.css:29 min-height: 340px;
+D:\ya-portfolio\src\features\about\components\about-resume.module.css:156 height: 500px;
+D:\ya-portfolio\src\features\about\components\about-resume.module.css:377 min-height: 320px;
+D:\ya-portfolio\src\features\about\components\about-resume.module.css:397 min-height: 230px;
+D:\ya-portfolio\src\features\contact\contact-cta.module.css:9 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\faq\faq.module.css:9 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\footer\footer.module.css:137 height: clamp(110px, 19vw, 250px);
+D:\ya-portfolio\src\features\footer\footer.module.css:286 height: clamp(105px, 34vw, 180px);
+D:\ya-portfolio\src\features\hero\hero-responsive.css:165 padding-top: 112px;
+D:\ya-portfolio\src\features\hero\hero-responsive.css:212 padding-top: 100px;
+D:\ya-portfolio\src\features\hero\hero.module.css:17 padding-top: 144px;
+D:\ya-portfolio\src\features\hero\hero.module.css:77 height: 680px;
+D:\ya-portfolio\src\features\hero\hero.module.css:403 padding-top: 165px;
+D:\ya-portfolio\src\features\hero\hero.module.css:421 padding-top: 132px;
+D:\ya-portfolio\src\features\hero\hero.module.css:435 padding-top: 120px;
+D:\ya-portfolio\src\features\hero\hero.module.css:461 padding-top: 108px;
+D:\ya-portfolio\src\features\hero\hero.module.css:540 height: 450px;
+D:\ya-portfolio\src\features\hero\hero.module.css:641 height: clamp(290px, 35vw, 490px);
+D:\ya-portfolio\src\features\hero\hero.module.css:1049 height: clamp(300px, 36vw, 440px);
+D:\ya-portfolio\src\features\hero\hero.module.css:1067 height: 340px;
+D:\ya-portfolio\src\features\hero\hero.module.css:1257 height: clamp(260px, 32vw, 445px);
+D:\ya-portfolio\src\features\hero\hero.module.css:1268 height: 300px;
+D:\ya-portfolio\src\features\hero\hero.module.css:1285 height: 410px;
+D:\ya-portfolio\src\features\hero\hero.module.css:1702 height: 410px;
+D:\ya-portfolio\src\features\hero\hero.module.css:2153 .stackStage { height:calc(clamp(130px, 42vw, 260px) * .625 + 116px); touch-action:pan-y pinch-zoom; }
+D:\ya-portfolio\src\features\process\compact-process.module.css:9 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\process\process.module.css:8 padding-block: clamp(72px, 9vw, 140px);
+D:\ya-portfolio\src\features\process\process.module.css:14 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\process\process.module.css:38 height: 720px;
+D:\ya-portfolio\src\features\process\process.module.css:94 height: 400px;
+D:\ya-portfolio\src\features\search\search.module.css:44 padding: min(15vh, 120px) 20px 24px;
+D:\ya-portfolio\src\features\search\search.module.css:155 min-height: 200px;
+D:\ya-portfolio\src\features\search\search.module.css:156 max-height: min(45vh, 420px);
+D:\ya-portfolio\src\features\services\services-motion.css:2 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\services\services-motion.css:27 and (min-height: 801px)
+D:\ya-portfolio\src\features\services\services-motion.css:66 (max-height: 800px) {
+D:\ya-portfolio\src\features\services\services-overlap.css:16 and (min-height: 600px)
+D:\ya-portfolio\src\features\services\services-overlap.css:33 max-height: calc(100dvh - 125px);
+D:\ya-portfolio\src\features\services\services-overlap.css:97 height: clamp(140px, 27vh, 260px);
+D:\ya-portfolio\src\features\services\services-overlap.css:117 (max-height: 599px),
+D:\ya-portfolio\src\features\services\services-overlap.css:168 [data-services-section] [data-service-image] { height:125px; min-height:0; aspect-ratio:auto; }
+D:\ya-portfolio\src\features\services\services-overlap.css:302 height: 125px !important;
+D:\ya-portfolio\src\features\services\services-overlap.css:303 min-height: 125px !important;
+D:\ya-portfolio\src\features\services\services-overlap.css:304 max-height: 125px !important;
+D:\ya-portfolio\src\features\services\services-responsive.css:11 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\services\services-responsive.css:38 padding-block: 140px;
+D:\ya-portfolio\src\features\services\services-responsive.css:49 and (min-height: 801px) {
+D:\ya-portfolio\src\features\services\services-responsive.css:64 and (max-height: 800px) {
+D:\ya-portfolio\src\features\services\services.module.css:6 padding-block: clamp(72px, 9vw, 140px);
+D:\ya-portfolio\src\features\services\services.module.css:23 height: 680px;
+D:\ya-portfolio\src\features\services\components\service-card-compact.module.css:3 and (min-height: 600px)
+D:\ya-portfolio\src\features\services\components\service-card-compact.module.css:85 and (min-height: 600px)
+D:\ya-portfolio\src\features\services\components\service-card-compact.module.css:86 and (max-height: 750px)
+D:\ya-portfolio\src\features\services\components\service-card-compact.module.css:103 height: 145px !important;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:19 scroll-margin-top: 120px;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:32 height: 360px;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:103 min-height: 220px;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:446 min-height: 200px;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:483 min-height: 180px;
+D:\ya-portfolio\src\features\services\components\service-card.module.css:581 and (min-height: 600px)
+D:\ya-portfolio\src\features\services\components\service-card.module.css:663 and (min-height: 600px)
+D:\ya-portfolio\src\features\services\components\service-card.module.css:664 and (max-height: 750px)
+D:\ya-portfolio\src\features\services\components\service-card.module.css:681 height: 145px !important;
+D:\ya-portfolio\src\features\services\components\services-navigation.module.css:248 (max-height:800px) {
+D:\ya-portfolio\src\features\services\components\services-stack.module.css:21 scroll-margin-top: 110px;
+D:\ya-portfolio\src\features\services\components\services-stack.module.css:31 @media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+D:\ya-portfolio\src\features\services\components\services-stack.module.css:44 @media (max-width: 1023px), (max-height: 599px) {
+D:\ya-portfolio\src\features\services\components\services-stack.module.css:52 scroll-margin-top: 110px;
+D:\ya-portfolio\src\features\services\components\services-stack.module.css:62 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\skills\skills-motion.css:6 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\skills\skills.module.css:8 padding-block: clamp(72px, 9vw, 140px);
+D:\ya-portfolio\src\features\skills\skills.module.css:11 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\skills\components\skill-card.module.css:33 min-height: 190px;
+D:\ya-portfolio\src\features\skills\components\skill-card.module.css:50 min-height: 190px;
+D:\ya-portfolio\src\features\skills\components\skill-card.module.css:243 min-height: 190px;
+D:\ya-portfolio\src\features\skills\components\skill-card.module.css:255 min-height: 194px;
+D:\ya-portfolio\src\features\skills\components\skills-explorer.module.css:6 padding-block: clamp(72px, 9vw, 140px);
+D:\ya-portfolio\src\features\skills\components\skills-explorer.module.css:28 height: 620px;
+D:\ya-portfolio\src\features\skills\components\skills-explorer.module.css:58 height: 400px;
+D:\ya-portfolio\src\features\testimonials\testimonials.module.css:9 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\work\work-motion.css:4 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\work\work-responsive.css:6 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\work\work.module.css:6 padding-block: clamp(72px, 9vw, 140px);
+D:\ya-portfolio\src\features\work\work.module.css:9 scroll-margin-top: 100px;
+D:\ya-portfolio\src\features\work\work.module.css:25 height: 680px;
+D:\ya-portfolio\src\features\work\components\before-after.module.css:64 min-height: 200px;
+D:\ya-portfolio\src\features\work\components\project-list.module.css:73 min-height: 118px;
+D:\ya-portfolio\src\features\work\components\project-list.module.css:285 min-height: 260px;
+D:\ya-portfolio\src\features\work\components\project-list.module.css:400 min-height: 100px;
+D:\ya-portfolio\src\features\work\components\project-media.module.css:65 min-height: 180px;
+D:\ya-portfolio\src\features\work\components\work-explorer.module.css:93 min-height: 220px;
+D:\ya-portfolio\src\styles\base.css:5 scroll-padding-top: 112px;

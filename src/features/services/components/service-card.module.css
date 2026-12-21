@@ -1,0 +1,701 @@
+.serviceCard {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(22px, 2.5vw, 34px);
+  border: 1px solid #35484D;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    #1A2528 0%,
+    #141D20 45%,
+    #141D20 100%
+  );
+  box-shadow: 0 18px 50px rgba(0,0,0,.16);
+  scroll-margin-top: 120px;
+}
+
+.serviceCard[data-active="true"] {
+  border-color: rgba(232,132,92,.48);
+}
+
+.cardGlow {
+  position: absolute;
+  top: -140px;
+  right: -140px;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(
+    circle,
+    rgba(232,132,92,.09),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.headerIdentity {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 14px;
+}
+
+.serviceIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(232,132,92,.25);
+  border-radius: 14px;
+  background: rgba(232,132,92,.08);
+  color: #E8845C;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 7px;
+}
+
+.serviceLabel {
+  color: #E8845C;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.category {
+  color: #93A3A5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.largeNumber {
+  color: transparent;
+  -webkit-text-stroke: 1px #617174;
+  font-family: var(--font-heading);
+  font-size: clamp(42px,5vw,72px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.08em;
+  user-select: none;
+}
+
+.imageArea {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  overflow: hidden;
+  border: 1px solid #35484D;
+  border-radius: 16px;
+  background: #0B1012;
+}
+
+.imageInner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.75) brightness(.88);
+  transition:
+    transform 700ms cubic-bezier(.22,1,.36,1),
+    filter 500ms ease;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11,16,18,.7),
+    transparent 35%,
+    transparent 50%,
+    rgba(11,16,18,.85)
+  );
+  pointer-events: none;
+}
+
+.imageTop,
+.imageBottom {
+  position: absolute;
+  right: 18px;
+  left: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.imageTop {
+  top: 16px;
+}
+
+.imageBottom {
+  bottom: 16px;
+  align-items: flex-end;
+}
+
+.imageLabel {
+  color: #F4EFE8;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .1em;
+}
+
+.imageCorner {
+  color: #E9D8B4;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.imageCategory {
+  color: #F4EFE8;
+  font-family: var(--font-heading);
+  font-size: clamp(15px,2vw,22px);
+  font-weight: 500;
+}
+
+.previewLabel {
+  flex-shrink: 0;
+  color: #F4EFE8;
+  background: rgba(11,16,18,.7);
+  border: 1px solid rgba(244,239,232,.18);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 9px;
+}
+
+.imageFallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px;
+  color: #E8845C;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(232,132,92,.12),
+      transparent 60%
+    ),
+    #0F1619;
+}
+
+.fallbackLogo {
+  color: #F4EFE8;
+  font-family: var(--font-heading);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.fallbackLogo span {
+  color: #E8845C;
+}
+
+.fallbackText {
+  color: #93A3A5;
+  font-size: 12px;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.title {
+  margin: 0;
+  color: #F4EFE8;
+  font-family: var(--font-heading);
+  font-size: clamp(27px,3.1vw,44px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  overflow-wrap: break-word;
+}
+
+.description {
+  max-width: 660px;
+  margin: 0;
+  color: #93A3A5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #35484D;
+}
+
+.features,
+.technologies {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.groupLabel {
+  color: #93A3A5;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .11em;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 10px;
+  color: #F4EFE8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.featureIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(232,132,92,.1);
+  color: #E8845C;
+}
+
+.technologyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technologyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 7px 12px;
+  color: #93A3A5;
+  background: #0F1619;
+  border: 1px solid #35484D;
+  border-radius: 999px;
+  font-size: 11px;
+  transition:
+    color 250ms ease,
+    border-color 250ms ease;
+}
+
+.technologyDot {
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #E8845C;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 22px;
+  border-top: 1px solid #35484D;
+}
+
+.exploreButton {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 52px;
+  padding: 14px 24px;
+  overflow: hidden;
+  color: #1A0C06;
+  background: linear-gradient(
+    135deg,
+    #E8845C,
+    #E9D8B4
+  );
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.exploreButton::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255,255,255,.35),
+    transparent 80%
+  );
+  content: "";
+  transform: translateX(-120%);
+  transition: transform 650ms ease;
+}
+
+.exploreButton svg {
+  transition: transform 300ms ease;
+}
+
+.exploreButton:focus-visible {
+  outline: 2px solid #E8845C;
+  outline-offset: 5px;
+}
+
+.cardPosition {
+  flex-shrink: 0;
+  color: #E8845C;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardPosition span {
+  color: #93A3A5;
+}
+
+@media (hover:hover) {
+  .serviceCard:hover .image {
+    transform: scale(1.045);
+    filter: saturate(.9) brightness(.95);
+  }
+
+  .technologyBadge:hover {
+    color: #F4EFE8;
+    border-color: #E8845C;
+  }
+
+  .exploreButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,132,92,.18);
+  }
+
+  .exploreButton:hover::before {
+    transform: translateX(120%);
+  }
+
+  .exploreButton:hover svg {
+    transform: translate(2px,-2px);
+  }
+}
+
+@media (max-width:1023px) {
+  .serviceCard {
+    padding: 22px;
+    gap: 20px;
+  }
+
+  .featuresGrid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .imageArea {
+    min-height: 200px;
+  }
+}
+
+@media (max-width:767px) {
+  .serviceCard {
+    padding: 20px;
+    gap: 20px;
+    border-radius: 20px;
+    scroll-margin-top: 90px;
+  }
+
+  .serviceIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .serviceIcon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .headerIdentity {
+    gap: 10px;
+  }
+
+  .largeNumber {
+    font-size: 42px;
+  }
+
+  .category {
+    font-size: 11px;
+  }
+
+  .imageArea {
+    aspect-ratio: 16 / 11;
+    min-height: 180px;
+    border-radius: 12px;
+  }
+
+  .imageTop,
+  .imageBottom {
+    right: 12px;
+    left: 12px;
+  }
+
+  .imageTop {
+    top: 12px;
+  }
+
+  .imageBottom {
+    bottom: 12px;
+  }
+
+  .imageLabel {
+    font-size: 8px;
+  }
+
+  .imageCategory {
+    font-size: 14px;
+  }
+
+  .previewLabel {
+    font-size: 8px;
+    padding: 4px 7px;
+  }
+
+  .cardContent {
+    gap: 20px;
+  }
+
+  .title {
+    font-size: clamp(26px,7vw,34px);
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .featuresGrid {
+    gap: 11px;
+  }
+
+  .cardFooter {
+    gap: 12px;
+    padding-top: 18px;
+  }
+
+  .exploreButton {
+    min-height: 48px;
+    padding: 12px 18px;
+    gap: 12px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width:359px) {
+  .serviceCard {
+    padding: 16px;
+  }
+
+  .cardFooter {
+    flex-wrap: wrap;
+  }
+
+  .imageBottom {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .image,
+  .technologyBadge,
+  .exploreButton,
+  .exploreButton::before,
+  .exploreButton svg {
+    transition: none;
+  }
+
+  .serviceCard:hover .image,
+  .exploreButton:hover,
+  .exploreButton:hover svg {
+    transform: none;
+  }
+
+  .exploreButton::before {
+    display: none;
+  }
+}
+
+/* YA-006-H-COMPACT-START */
+@media
+  (min-width: 1024px)
+  and (min-height: 600px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .serviceCard {
+    gap: 14px;
+  }
+
+  .serviceIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .serviceIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .largeNumber {
+    font-size: 48px;
+  }
+
+  .cardContent {
+    gap: 13px;
+  }
+
+  .introduction {
+    gap: 8px;
+  }
+
+  .title {
+    font-size: clamp(24px, 2.5vw, 36px);
+    line-height: 1.12;
+  }
+
+  .description {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .features,
+  .technologies {
+    gap: 8px;
+  }
+
+  .featuresGrid {
+    gap: 6px 12px;
+  }
+
+  .featureItem {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .featureIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .groupLabel {
+    font-size: 9px;
+  }
+
+  .technologyBadge {
+    min-height: 25px;
+    padding: 4px 9px;
+    font-size: 10px;
+  }
+
+  .cardFooter {
+    padding-top: 12px;
+  }
+
+  .exploreButton {
+    min-height: 42px;
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+}
+
+@media
+  (min-width: 1024px)
+  and (min-height: 600px)
+  and (max-height: 750px)
+  and (prefers-reduced-motion: no-preference) {
+
+  .serviceCard {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .cardContent {
+    gap: 9px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
+
+  .imageArea {
+    height: 145px !important;
+  }
+
+  .cardFooter {
+    padding-top: 9px;
+  }
+}
+
+/* YA-006-H-COMPACT-END */
+@media (max-width:767px) {
+ .serviceCard { gap:12px; }
+ .cardContent { gap:8px; }
+ .introduction { gap:8px; }
+ .title { font-size:21px; line-height:1.2; }
+ .description { font-size:13px; line-height:1.55; }
+ .features,.technologies,.divider { display:none; }
+ .cardFooter { padding-top:10px; }
+ .exploreButton { min-height:44px; }
+ .largeNumber { font-size:32px; }
+}
+

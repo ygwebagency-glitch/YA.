@@ -1,0 +1,103 @@
+﻿/* =========================================
+   YA. PORTFOLIO
+   DESIGN 005-G - RESPONSIVE ABOUT
+========================================= */
+
+[data-about-section] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  scroll-margin-top: 100px;
+  overflow-x: clip;
+}
+
+[data-about-section],
+[data-about-section] * {
+  box-sizing: border-box;
+}
+
+[data-about-section] article,
+[data-about-section] figure {
+  min-width: 0;
+}
+
+[data-about-section] h2,
+[data-about-section] h3,
+[data-about-section] p {
+  overflow-wrap: break-word;
+}
+
+[data-about-section] img {
+  max-width: 100%;
+}
+
+/* Ultra-wide desktop */
+
+@media (min-width: 1920px) {
+  [data-about-section] {
+    padding-block: 140px;
+  }
+}
+
+/* Standard desktop */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  [data-about-section] {
+    padding-block: clamp(88px, 8vw, 116px);
+  }
+}
+
+/* Tablet */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  [data-about-section] {
+    padding-block: 88px;
+    scroll-margin-top: 88px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  [data-about-section] {
+    padding-block: 72px;
+    scroll-margin-top: 76px;
+  }
+
+  [data-about-section] article,
+  [data-about-section] figure {
+    max-width: 100%;
+  }
+
+  [data-about-section] a,
+  [data-about-section] button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  [data-about-section] #about-heading {
+    text-wrap: balance;
+  }
+}
+
+/* Compact mobile */
+
+@media (max-width: 374px) {
+  [data-about-section] {
+    padding-block: 60px;
+  }
+
+  [data-about-section] #about-heading {
+    font-size: clamp(29px, 9vw, 34px);
+    letter-spacing: -0.045em;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-about-section] [data-about-reveal],
+  [data-about-section] [data-about-image-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

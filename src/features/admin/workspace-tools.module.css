@@ -1,0 +1,336 @@
+.searchTrigger,
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid #223034;
+  border-radius: 9px;
+  background: #141d20;
+  color: #93a3a5;
+  cursor: pointer;
+  transition: border-color 180ms, color 180ms;
+}
+
+.searchTrigger:hover,
+.iconButton:hover {
+  border-color: #e8845c66;
+  color: #e8845c;
+}
+
+.searchTrigger {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.searchTrigger kbd {
+  padding: 3px 6px;
+  border: 1px solid #35484d;
+  border-radius: 4px;
+  color: #93a3a5;
+  font-size: 10px;
+}
+
+.iconButton {
+  flex-shrink: 0;
+  width: 38px;
+  padding: 0;
+}
+
+.searchDialog,
+.notificationDialog {
+  position: fixed;
+  max-width: none;
+  padding: 0;
+  border: 1px solid #35484d;
+  background: #141d20;
+  color: #f4efe8;
+  box-shadow: 0 24px 90px #0008;
+}
+
+.searchDialog {
+  inset: 12vh 0 auto;
+  width: min(620px, calc(100vw - 32px));
+  max-height: 78dvh;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+
+.searchDialog::backdrop,
+.notificationDialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(7px);
+}
+
+.dialogContent {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.dialogHeader h2 {
+  margin: 0;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.dialogHeader p {
+  margin-top: 6px;
+  color: #93a3a5;
+  font-size: 12px;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 14px;
+  border: 1px solid #35484d;
+  border-radius: 12px;
+  background: #0f1619;
+  color: #e8845c;
+}
+
+.searchField:focus-within {
+  border-color: #e8845c;
+}
+
+.searchField input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f4efe8;
+  font-size: 13px;
+}
+
+.searchField input::placeholder {
+  color: #93a3a5;
+}
+
+.resultCount {
+  color: #93a3a5;
+  font-size: 11px;
+}
+
+.results {
+  display: grid;
+  gap: 6px;
+  max-height: 42dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #0f1619;
+  color: #93a3a5;
+  cursor: pointer;
+}
+
+.result[data-active="true"],
+.result:hover {
+  border-color: #e8845c44;
+  background: #e8845c0c;
+  color: #e8845c;
+}
+
+.resultIcon,
+.largeIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #e8845c26;
+  border-radius: 10px;
+  background: #e8845c0b;
+  color: #e8845c;
+}
+
+.resultText {
+  flex: 1;
+  min-width: 0;
+}
+
+.resultText strong,
+.resultText small {
+  display: block;
+}
+
+.resultText strong {
+  color: #f4efe8;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.resultText small {
+  margin-top: 4px;
+  color: #93a3a5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.result > svg {
+  flex-shrink: 0;
+}
+
+.dialogFooter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 15px;
+  border-top: 1px solid #223034;
+  color: #93a3a5;
+  font-size: 10px;
+}
+
+.notificationDialog {
+  inset: 0 0 0 auto;
+  width: min(420px, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border-radius: 18px 0 0 18px;
+}
+
+.notificationContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.notificationStatus {
+  padding: 12px;
+  border: 1px solid #35484d;
+  border-radius: 8px;
+  background: #0f1619;
+  color: #e9d8b4;
+  font-size: 11px;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 36px 16px;
+  text-align: center;
+}
+
+.empty > svg {
+  color: #93a3a5;
+}
+
+.largeIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+}
+
+.empty strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.empty p {
+  max-width: 260px;
+  color: #93a3a5;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.notificationCategories {
+  display: grid;
+  gap: 10px;
+}
+
+.notificationCategories h3 {
+  margin-bottom: 6px;
+  color: #93a3a5;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.notificationCategories > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #223034;
+  border-radius: 10px;
+  background: #0f1619;
+  color: #f4efe8;
+  font-size: 12px;
+}
+
+.notificationCategories svg {
+  color: #e8845c;
+}
+
+.notificationContent .dialogFooter {
+  margin-top: auto;
+}
+
+@media (max-width: 900px) {
+  .searchTrigger span,
+  .searchTrigger kbd {
+    display: none;
+  }
+
+  .searchTrigger {
+    width: 38px;
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .searchDialog {
+    top: 5vh;
+    max-height: 90dvh;
+  }
+
+  .dialogContent {
+    padding: 16px;
+  }
+
+  .results {
+    max-height: 52dvh;
+  }
+
+  .notificationContent {
+    padding: 18px;
+  }
+
+  .notificationDialog {
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .searchTrigger,
+  .iconButton {
+    transition: none;
+  }
+}

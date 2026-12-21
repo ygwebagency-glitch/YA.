@@ -1,0 +1,368 @@
+/* YA. Portfolio - Design 006-H
+   Scroll-driven sticky overlapping cards */
+
+[data-services-section] {
+  --service-sticky-top: 100px;
+  overflow: clip;
+}
+
+[data-services-section]
+[data-service-card-layer] {
+  transform-origin: center top;
+}
+
+@media
+  (min-width: 1024px)
+  and (min-height: 600px)
+  and (prefers-reduced-motion: no-preference) {
+
+  [data-services-section]
+  [data-services-layout] {
+    align-items: start;
+  }
+
+  [data-services-section]
+  [data-services-navigation-column] {
+    align-self: stretch;
+  }
+
+  [data-services-section]
+  [data-services-navigation] {
+    position: sticky !important;
+    top: var(--service-sticky-top) !important;
+    max-height: calc(100dvh - 125px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    gap: 16px;
+  }
+
+  [data-services-section]
+  [data-service-navigation-item] {
+    min-height: 60px;
+    padding-block: 12px;
+  }
+
+  [data-services-section]
+  [data-services-stack] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    gap: 0 !important;
+    padding-bottom: 24px;
+  }
+
+  [data-services-section]
+  [data-service-stack-item] {
+    position: sticky !important;
+    top: calc(
+      var(--service-sticky-top) +
+      var(--stack-index) * 6px
+    );
+    z-index: calc(var(--stack-index) + 1);
+    min-height: 0 !important;
+    margin-bottom: 0;
+    scroll-margin-top: 0;
+  }
+
+  [data-services-section]
+  [data-service-card-layer] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-services-section]
+  [data-service-card-layer]::before,
+
+  [data-services-section]
+  [data-service-card-layer]::after {
+    display: none;
+  }
+
+  [data-services-section]
+  [data-service-card] {
+    position: relative;
+    min-height: 0;
+    border-radius: 22px;
+    padding: 24px;
+    gap: 15px;
+    background: #141D20;
+    box-shadow:
+      0 -8px 35px rgba(0,0,0,.2),
+      0 18px 50px rgba(0,0,0,.25);
+  }
+
+  [data-services-section]
+  [data-service-image] {
+    height: clamp(140px, 27vh, 260px);
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  [data-services-section]
+  [data-service-stack-item]:focus-within {
+    z-index: 100;
+  }
+
+  [data-services-section]
+  [data-service-stack-item]:focus-within
+  [data-service-card-layer] {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+@media
+  (max-width: 1023px),
+  (max-height: 599px),
+  (prefers-reduced-motion: reduce) {
+
+  [data-services-section]
+  [data-service-stack-item] {
+    position: relative !important;
+    top: auto !important;
+    min-height: 0 !important;
+    scroll-margin-top: 12px;
+  }
+
+  [data-services-section]
+  [data-service-card-layer] {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  [data-services-section]
+  [data-services-stack] {
+    gap: 24px !important;
+  }
+}
+
+/* YA-006-H-V2-START */
+
+[data-services-section]
+[data-services-stack] {
+  padding-bottom: 0 !important;
+}
+
+[data-services-section]
+[data-services-cards-column] {
+  gap: 0;
+}
+
+[data-services-section]
+[data-service-navigation-item] {
+  cursor: pointer;
+}
+
+/* YA-006-H-V2-END */
+@media (max-width:767px) {
+ [data-services-section] [data-services-navigation-column] { display:none; }
+ [data-services-section] [data-services-stack] { display:grid; gap:0 !important; padding:0 18px 16px 0 !important; touch-action:pan-y pinch-zoom; }
+ [data-services-section] [data-services-stack]::before,
+ [data-services-section] [data-services-stack]::after { content:""; grid-area:1/1; border:1px solid #35484D; border-radius:16px; background:#141D20; pointer-events:none; }
+ [data-services-section] [data-services-stack]::before { transform:translate(18px,16px) scale(.97); z-index:0; }
+ [data-services-section] [data-services-stack]::after { transform:translate(9px,8px) scale(.99); z-index:1; }
+ [data-services-section] [data-service-stack-item] { grid-area:1/1; align-self:stretch; visibility:hidden; opacity:0; pointer-events:none; z-index:2; transform:translateX(8px) scale(.98); transition:opacity .35s,transform .45s,visibility .35s; }
+ [data-services-section] [data-service-stack-item][data-stack-position="active"] { visibility:visible; opacity:1; pointer-events:auto; z-index:3; transform:none; }
+ [data-services-section] [data-service-card] { min-height:0; padding:14px; gap:12px; border-radius:16px; background:#141D20; }
+ [data-services-section] [data-service-image] { height:125px; min-height:0; aspect-ratio:auto; }
+}
+@media (max-width:767px) and (prefers-reduced-motion:reduce) {
+ [data-services-section] [data-service-stack-item] { transition:none; }
+}
+
+
+
+
+/* YA-006-H6-START */
+
+@media (max-width: 767px) {
+
+  [data-services-section]
+  [data-services-stack] {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    align-items: stretch;
+    isolation: isolate;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    padding: 0 12px 12px 0 !important;
+    gap: 0 !important;
+
+    overflow: visible;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* All cards share the same dimensions */
+
+  [data-services-section]
+  [data-service-stack-item] {
+    position: relative !important;
+    inset: auto !important;
+
+    grid-area: 1 / 1;
+    align-self: stretch;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+
+    transform:
+      translate3d(-12px, 4px, 0)
+      scale(0.975);
+
+    transform-origin: center center;
+
+    z-index: 2;
+
+    transition:
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease,
+      visibility 0s linear 650ms;
+  }
+
+  /* Active card */
+
+  [data-services-section]
+  [data-service-stack-item][data-stack-position="active"] {
+    position: relative !important;
+
+    grid-area: 1 / 1;
+    align-self: stretch;
+
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+
+    z-index: 3;
+
+    transition:
+      transform 650ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 420ms ease,
+      visibility 0s;
+  }
+
+  /* Equal card layers */
+
+  [data-services-section]
+  [data-service-card-layer] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+
+    transform: none !important;
+  }
+
+  /* Equal card dimensions and compact content */
+
+  [data-services-section]
+  [data-service-card] {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    box-sizing: border-box;
+
+    padding: 14px;
+    gap: 12px;
+
+    border-radius: 16px;
+    background: #141d20;
+  }
+
+  /* Consistent image dimensions */
+
+  [data-services-section]
+  [data-service-image] {
+    height: 125px !important;
+    min-height: 125px !important;
+    max-height: 125px !important;
+
+    flex-shrink: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Compact and equal decorative layers */
+
+  [data-services-section]
+  [data-services-stack]::before,
+
+  [data-services-section]
+  [data-services-stack]::after {
+    content: "";
+
+    position: absolute;
+    inset: 0 12px 12px 0;
+
+    width: auto;
+    height: auto;
+    min-height: 0;
+
+    grid-area: auto;
+
+    background: #141d20;
+    border: 1px solid #35484d;
+    border-radius: 16px;
+
+    pointer-events: none;
+    transform-origin: center top;
+  }
+
+  [data-services-section]
+  [data-services-stack]::before {
+    transform:
+      translate3d(12px, 12px, 0)
+      scale(0.985);
+
+    z-index: 0;
+  }
+
+  [data-services-section]
+  [data-services-stack]::after {
+    transform:
+      translate3d(6px, 6px, 0)
+      scale(0.995);
+
+    z-index: 1;
+  }
+}
+
+/* Accessibility: reduced motion */
+
+@media (max-width: 767px)
+and (prefers-reduced-motion: reduce) {
+
+  [data-services-section]
+  [data-service-stack-item] {
+
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* YA-006-H6-END */

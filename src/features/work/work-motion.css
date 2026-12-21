@@ -1,0 +1,37 @@
+﻿[data-work-section] {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: 100px;
+}
+
+[data-work-section] [data-work-heading-line],
+[data-work-section] [data-work-reveal],
+[data-work-section] [data-work-project-media],
+[data-work-section] [data-project-row] {
+  transform-origin: center top;
+}
+
+[data-work-section] [data-work-results] {
+  min-width: 0;
+}
+
+[data-work-section] [data-project-comparison] {
+  isolation: isolate;
+}
+
+[data-work-section] [data-comparison-stage] {
+  overscroll-behavior-x: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-work-section] [data-work-heading-line],
+  [data-work-section] [data-work-reveal],
+  [data-work-section] [data-work-project-media],
+  [data-work-section] [data-project-row],
+  [data-work-section] [data-work-results] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

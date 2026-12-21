@@ -1,0 +1,469 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BusinessMode {
+  PERSONAL
+  AGENCY
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  MANAGER
+  EDITOR
+  SUPPORT
+  ANALYST
+}
+
+enum ClientStatus {
+  LEAD
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum ConversationStatus {
+  OPEN
+  PENDING
+  RESOLVED
+  ARCHIVED
+}
+
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+  INTERNAL
+}
+
+enum MessageDeliveryStatus {
+  PENDING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum ProjectStatus {
+  PROPOSED
+  APPROVED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+  CANCELLED
+}
+
+enum BookingStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum PricingMode {
+  QUOTE
+  FIXED
+  STARTING_FROM
+}
+
+enum WebsiteEventType {
+  PAGE_VIEW
+  CTA_CLICK
+  WHATSAPP_CLICK
+  EMAIL_CLICK
+  SERVICE_VIEW
+  PROJECT_VIEW
+  ARTICLE_VIEW
+  INQUIRY_SUBMITTED
+  BOOKING_REQUESTED
+}
+
+enum NotificationType {
+  NEW_INQUIRY
+  NEW_MESSAGE
+  NEW_BOOKING
+  PROJECT_UPDATE
+  ANALYTICS_MILESTONE
+  SYSTEM
+}
+
+model Workspace {
+  id        String       @id @default(cuid())
+  slug      String       @unique
+  name      String
+  mode      BusinessMode @default(PERSONAL)
+  timezone  String       @default("Asia/Karachi")
+  currency  String       @default("USD")
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime     @updatedAt @db.Timestamptz(3)
+
+  memberships     Membership[]
+  clients         Client[]
+  conversations   Conversation[]
+  messages        Message[]
+  projects        Project[]
+  bookings        Booking[]
+  services        Service[]
+  servicePackages ServicePackage[]
+  contentEntries  ContentEntry[]
+  articles        Article[]
+  mediaAssets     MediaAsset[]
+  websiteEvents   WebsiteEvent[]
+  searchMetrics   SearchMetric[]
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  settings        WorkspaceSetting[]
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime? @db.Timestamptz(3)
+  image         String?
+  passwordHash  String?
+  enabled       Boolean   @default(true)
+  lastLoginAt   DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @db.Timestamptz(3)
+
+  memberships Membership[]
+}
+
+model Membership {
+  id          String   @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        UserRole
+  enabled     Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, userId])
+  @@index([userId, enabled])
+}
+
+model Client {
+  id          String       @id @default(cuid())
+  workspaceId String
+  name        String
+  email       String
+  company     String?
+  phone       String?
+  website     String?
+  country     String?
+  notes       String?
+  status      ClientStatus @default(LEAD)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime     @updatedAt @db.Timestamptz(3)
+
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  conversations Conversation[]
+  projects      Project[]
+  bookings      Booking[]
+
+  @@unique([workspaceId, id])
+  @@unique([workspaceId, email])
+  @@index([workspaceId, status])
+  @@index([workspaceId, createdAt])
+}
+
+model Conversation {
+  id            String             @id @default(cuid())
+  workspaceId   String
+  clientId      String
+  subject       String
+  status        ConversationStatus @default(OPEN)
+  lastMessageAt DateTime           @default(now()) @db.Timestamptz(3)
+  createdAt     DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime           @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  client    Client    @relation(fields: [workspaceId, clientId], references: [workspaceId, id], onDelete: Restrict)
+  messages  Message[]
+
+  @@unique([workspaceId, id])
+  @@index([workspaceId, status, lastMessageAt])
+  @@index([workspaceId, clientId])
+}
+
+model Message {
+  id             String                @id @default(cuid())
+  workspaceId    String
+  conversationId String
+  senderUserId   String?
+  direction      MessageDirection
+  deliveryStatus MessageDeliveryStatus @default(PENDING)
+  body           String
+  externalId     String?
+  adminReadAt    DateTime?             @db.Timestamptz(3)
+  clientReadAt   DateTime?             @db.Timestamptz(3)
+  deliveredAt    DateTime?             @db.Timestamptz(3)
+  createdAt      DateTime              @default(now()) @db.Timestamptz(3)
+
+  workspace    Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  conversation Conversation @relation(fields: [workspaceId, conversationId], references: [workspaceId, id], onDelete: Restrict)
+
+  @@unique([workspaceId, externalId])
+  @@index([workspaceId, conversationId, createdAt])
+  @@index([workspaceId, direction, adminReadAt])
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  workspaceId String
+  clientId    String?
+  title       String
+  description String?
+  status      ProjectStatus @default(PROPOSED)
+  progress    Int           @default(0)
+  budget      Decimal?      @db.Decimal(14, 2)
+  currency    String        @default("USD")
+  startsAt    DateTime?     @db.Timestamptz(3)
+  deadline    DateTime?     @db.Timestamptz(3)
+  completedAt DateTime?     @db.Timestamptz(3)
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  client    Client?   @relation(fields: [workspaceId, clientId], references: [workspaceId, id], onDelete: Restrict)
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, deadline])
+  @@index([workspaceId, clientId])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  workspaceId String
+  clientId    String
+  topic       String
+  notes       String?
+  status      BookingStatus @default(REQUESTED)
+  requestedAt DateTime      @db.Timestamptz(3)
+  scheduledAt DateTime?     @db.Timestamptz(3)
+  timezone    String
+  durationMin Int?
+  meetingUrl  String?
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime      @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  client    Client    @relation(fields: [workspaceId, clientId], references: [workspaceId, id], onDelete: Restrict)
+
+  @@index([workspaceId, status, requestedAt])
+  @@index([workspaceId, scheduledAt])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  workspaceId String
+  slug        String
+  title       String
+  description String
+  enabled     Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  packages  ServicePackage[]
+
+  @@unique([workspaceId, id])
+  @@unique([workspaceId, slug])
+  @@index([workspaceId, enabled, sortOrder])
+}
+
+model ServicePackage {
+  id           String      @id @default(cuid())
+  workspaceId  String
+  serviceId    String
+  title        String
+  description  String?
+  pricingMode  PricingMode @default(QUOTE)
+  amount       Decimal?    @db.Decimal(14, 2)
+  currency     String      @default("USD")
+  deliverables String[]
+  enabled      Boolean     @default(true)
+  sortOrder    Int         @default(0)
+  createdAt    DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime    @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  service   Service   @relation(fields: [workspaceId, serviceId], references: [workspaceId, id], onDelete: Restrict)
+
+  @@index([workspaceId, serviceId, enabled])
+}
+
+model ContentEntry {
+  id          String            @id @default(cuid())
+  workspaceId String
+  key         String
+  draftData   Json
+  publicData  Json?
+  status      PublicationStatus @default(DRAFT)
+  version     Int               @default(1)
+  publishedAt DateTime?         @db.Timestamptz(3)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, key])
+  @@index([workspaceId, status])
+}
+
+model Article {
+  id          String            @id @default(cuid())
+  workspaceId String
+  slug        String
+  title       String
+  excerpt     String
+  category    String
+  tags        String[]
+  authorName  String?
+  draftBody   Json
+  publicBody  Json?
+  coverUrl    String?
+  coverAlt    String?
+  seoTitle    String?
+  seoDesc     String?
+  status      PublicationStatus @default(DRAFT)
+  publishedAt DateTime?         @db.Timestamptz(3)
+  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime          @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, slug])
+  @@index([workspaceId, status, publishedAt])
+}
+
+model MediaAsset {
+  id          String   @id @default(cuid())
+  workspaceId String
+  storageKey  String
+  fileName    String
+  mimeType    String
+  sizeBytes   Int
+  altText     String?
+  width       Int?
+  height      Int?
+  isPublic    Boolean  @default(false)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, storageKey])
+  @@index([workspaceId, createdAt])
+}
+
+model WebsiteEvent {
+  id          String           @id @default(cuid())
+  workspaceId String
+  eventId     String
+  type        WebsiteEventType
+  visitorId   String?
+  sessionId   String?
+  pathname    String
+  targetId    String?
+  source      String?
+  medium      String?
+  country     String?
+  deviceType  String?
+  isBot       Boolean          @default(false)
+  occurredAt  DateTime         @default(now()) @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, eventId])
+  @@index([workspaceId, occurredAt])
+  @@index([workspaceId, type, occurredAt])
+  @@index([workspaceId, visitorId, occurredAt])
+  @@index([workspaceId, pathname, occurredAt])
+}
+
+model SearchMetric {
+  id          String   @id @default(cuid())
+  workspaceId String
+  property    String
+  reportDate  DateTime @db.Date
+  searchType  String   @default("web")
+  dimension   String   @default("total")
+  page        String   @default("")
+  query       String   @default("")
+  country     String   @default("")
+  device      String   @default("")
+  impressions BigInt
+  clicks      BigInt
+  ctr         Float
+  position    Float
+  provisional Boolean  @default(false)
+  syncedAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, property, reportDate, searchType, dimension, page, query, country, device])
+  @@index([workspaceId, dimension, reportDate])
+  @@index([workspaceId, syncedAt])
+}
+
+model Notification {
+  id              String           @id @default(cuid())
+  workspaceId     String
+  recipientUserId String
+  type            NotificationType
+  title           String
+  body            String
+  targetId        String?
+  readAt          DateTime?        @db.Timestamptz(3)
+  createdAt       DateTime         @default(now()) @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId, recipientUserId, readAt, createdAt])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  workspaceId String
+  actorUserId String?
+  action      String
+  entityType  String
+  entityId    String?
+  metadata    Json?
+  requestId   String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@index([workspaceId, createdAt])
+  @@index([workspaceId, entityType, entityId])
+}
+
+model WorkspaceSetting {
+  id          String   @id @default(cuid())
+  workspaceId String
+  key         String
+  value       Json
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+
+  @@unique([workspaceId, key])
+}

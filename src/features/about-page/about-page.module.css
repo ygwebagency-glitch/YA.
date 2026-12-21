@@ -1,0 +1,597 @@
+.portrait {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.aboutHeroTitle.aboutHeroTitle { max-width: 100%; font-size: clamp(44px, 5vw, 72px); line-height: 1.04; letter-spacing: -.045em; white-space: pre-line; word-break: normal; overflow-wrap: normal; hyphens: none; text-wrap: balance; }
+
+@media (max-width: 767px) {
+  .aboutHeroTitle.aboutHeroTitle { font-size: clamp(32px, 9vw, 52px); line-height: 1.06; }
+}
+
+.portraitMedia {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  border: 1px solid #35484d;
+  border-radius: 24px;
+  background: #141d20;
+}
+
+.portraitImage,
+.workspaceImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.workspaceImage {
+  filter: saturate(.55) brightness(.75);
+}
+
+.portraitOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(11, 16, 18, .35) 55%,
+    rgba(11, 16, 18, .95)
+  );
+  pointer-events: none;
+}
+
+.portraitFallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #e8845c;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(232, 132, 92, .15),
+      transparent 65%
+    ),
+    #141d20;
+}
+
+.portraitMark {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.identityCard {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 22px;
+  border: 1px solid rgba(233, 216, 180, .25);
+  border-radius: 16px;
+  background: rgba(11, 16, 18, .85);
+}
+
+.identityLabel,
+.microLabel {
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: .09em;
+}
+
+.identityCard strong {
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.1;
+}
+
+.identityCard > span:last-child {
+  color: #a8b5b6;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.imageCaption {
+  margin-top: 8px;
+  color: #93a3a5;
+  font-size: 11px;
+  text-align: right;
+}
+
+.biographyGrid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(0, .7fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.biographyText {
+  display: grid;
+  gap: 16px;
+}
+
+.biographyText p {
+  margin: 0;
+  color: #a8b5b6;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.capabilities {
+  padding: 26px;
+  border: 1px solid #35484d;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0,
+      rgba(232, 132, 92, .07),
+      transparent 60%
+    ),
+    #141d20;
+}
+
+.capabilities h3 {
+  margin: 10px 0 18px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.capabilities ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilities li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 14px;
+  border-top: 1px solid #35484d;
+  color: #b0bdbc;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.capabilities li svg {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.valueCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #35484d;
+  border-radius: 18px;
+  background: #141d20;
+  transition:
+    transform 350ms ease,
+    border-color 350ms ease;
+}
+
+.valueTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.valueIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #805c49;
+  border-radius: 12px;
+  color: #e8845c;
+  background: rgba(232, 132, 92, .05);
+}
+
+.valueCard h3 {
+  margin: 24px 0 10px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.valueCard p {
+  margin: 0;
+  color: #93a3a5;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.journey {
+  position: relative;
+  max-width: 1000px;
+  display: grid;
+  gap: 14px;
+}
+
+.journey::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 17px;
+  width: 1px;
+  background: linear-gradient(
+    #e8845c,
+    #35484d
+  );
+}
+
+.journeyItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+.journeyNode {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  margin-top: 22px;
+  border: 1px solid #805c49;
+  border-radius: 50%;
+  background: #0b1012;
+}
+
+.journeyNode span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #805c49;
+  transition: background 300ms ease;
+}
+
+.journeyCard {
+  min-width: 0;
+  border: 1px solid #35484d;
+  border-radius: 16px;
+  background: #141d20;
+  transition: border-color 300ms ease;
+}
+
+.journeyItem[data-expanded="true"] .journeyCard {
+  border-color: #805c49;
+}
+
+.journeyItem[data-expanded="true"] .journeyNode span {
+  background: #e8845c;
+  box-shadow: 0 0 14px rgba(232, 132, 92, .3);
+}
+
+.journeyHeading {
+  margin: 0;
+}
+
+.journeyButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 80px;
+  padding: 20px 24px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: #f4efe8;
+  text-align: left;
+  cursor: pointer;
+}
+
+.journeyButton > span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.journeyTitle {
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(19px, 2.5vw, 27px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.journeyButton svg {
+  flex-shrink: 0;
+  color: #e8845c;
+  transition: transform 350ms ease;
+}
+
+.journeyItem[data-expanded="true"] .journeyButton svg {
+  transform: rotate(90deg);
+}
+
+.journeyPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 400ms ease,
+    opacity 250ms ease,
+    visibility 0s 400ms;
+}
+
+.journeyItem[data-expanded="true"] .journeyPanel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.journeyInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.journeyInner p {
+  margin: 0;
+  padding: 0 24px 18px;
+  color: #a8b5b6;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.journeyInner .tags {
+  padding: 0 24px 24px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 8px 12px;
+  border: 1px solid #35484d;
+  border-radius: 8px;
+  background: #1a2528;
+  color: #d0d8d7;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.toolkitGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.platformGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.platformCard { position: relative; min-width: 0; padding: clamp(22px, 3vw, 34px); border: 1px solid #35484d; border-radius: 20px; background: radial-gradient(ellipse at 100% 0, rgba(232, 132, 92, .07), transparent 64%), #141d20; }
+.platformCard[data-platform="ebay"] { background: radial-gradient(ellipse at 100% 0, rgba(233, 216, 180, .06), transparent 64%), #141d20; }
+.platformCard h3 { margin: 14px 0 0; color: #f4efe8; font: 600 clamp(24px, 3vw, 36px)/1.12 var(--font-heading, sans-serif); letter-spacing: -.035em; }
+.platformDescription { max-width: 580px; margin: 13px 0 0; color: #a8b5b6; font-size: 14px; line-height: 1.8; }
+.platformCard ul { display: grid; gap: 11px; margin: 23px 0 0; padding: 18px 0 0; border-top: 1px solid #35484d; list-style: none; }
+.platformCard li { display: flex; align-items: flex-start; gap: 10px; color: #d0d8d7; font-size: 13px; line-height: 1.6; }
+.platformCard li svg { flex: 0 0 auto; margin-top: 2px; color: #e8845c; }
+.platformNote { margin: 18px 0 0; color: #93a3a5; font-size: 11px; line-height: 1.7; }
+.platformCard > a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-top: 10px; color: #e9d8b4; font-size: 12px; text-decoration: none; }
+.platformCard > a svg { color: #e8845c; }
+.platformCard > a:focus-visible { outline: 2px solid #e8845c; outline-offset: 4px; }
+
+.toolkitCard {
+  padding: 24px;
+  border: 1px solid #35484d;
+  border-radius: 16px;
+  background: #141d20;
+}
+
+.toolkitCard h3 {
+  margin: 0 0 16px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 21px;
+}
+
+.toolkitAction {
+  display: flex;
+  margin-top: 24px;
+}
+
+.journeyButton:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .valueCard:hover {
+    transform: translateY(-4px);
+    border-color: #805c49;
+  }
+}
+
+@media (max-width: 1023px) {
+  .portrait {
+    max-width: 600px;
+  }
+
+  .portraitMedia {
+    aspect-ratio: 5 / 3.8;
+  }
+
+  .biographyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .valuesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .platformGrid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .platformCard { padding: 21px; border-radius: 16px; }
+  .portraitMedia {
+    aspect-ratio: 4 / 4;
+    border-radius: 18px;
+  }
+
+  .portraitMark {
+    top: 16px;
+    left: 16px;
+    font-size: 26px;
+  }
+
+  .identityCard {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  .biographyText p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .capabilities {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .valuesGrid {
+    gap: 10px;
+  }
+
+  .valueCard {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .valueIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .valueIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .valueCard h3 {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .valueCard p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .journey {
+    gap: 10px;
+  }
+
+  .journey::before {
+    left: 12px;
+  }
+
+  .journeyItem {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .journeyNode {
+    width: 25px;
+    height: 25px;
+  }
+
+  .journeyNode span {
+    width: 7px;
+    height: 7px;
+  }
+
+  .journeyButton {
+    min-height: 76px;
+    padding: 16px;
+  }
+
+  .journeyInner p {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+
+  .journeyInner .tags {
+    padding: 0 16px 18px;
+  }
+
+  .toolkitGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .toolkitCard {
+    padding: 18px;
+  }
+
+  .tags {
+    gap: 6px;
+  }
+
+  .tags li {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 374px) {
+  .valuesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valueCard,
+  .journeyCard,
+  .journeyNode span,
+  .journeyButton svg,
+  .journeyPanel {
+    transition: none !important;
+  }
+
+  .valueCard:hover {
+    transform: none;
+  }
+}

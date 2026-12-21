@@ -1,0 +1,26 @@
+.adminRoot {
+  min-height: 100dvh;
+  background: #0b1012;
+  color: #f4efe8;
+  cursor: auto;
+}
+
+:global(html:has([data-ya-admin-root])) {
+  padding-top: 0;
+  scroll-behavior: auto;
+}
+
+:global(body:has([data-ya-admin-root])) {
+  margin: 0;
+  padding-top: 0;
+}
+
+.adminRoot button {
+  cursor: pointer;
+}
+
+.adminRoot button:focus-visible,
+.adminRoot a:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 3px;
+}

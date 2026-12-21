@@ -1,0 +1,257 @@
+﻿/* =========================================
+   HERO STATISTICS
+   MIDNIGHT COPPER DESIGN SYSTEM
+========================================= */
+
+.stats {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+  max-width: 900px;
+
+  margin: 42px auto 0;
+  padding: 30px 0 0;
+
+  border-top: 1px solid var(--ya-border);
+}
+
+.stat {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 0;
+
+  gap: 9px;
+  padding: 5px 18px;
+
+  text-align: center;
+}
+
+.stat:not(:last-child)::after {
+  content: "";
+
+  position: absolute;
+  top: 12%;
+  right: 0;
+
+  width: 1px;
+  height: 76%;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--ya-border-strong),
+    transparent
+  );
+}
+
+.value {
+  order: -1;
+
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 600;
+
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+
+  font-variant-numeric: tabular-nums;
+
+  color: var(--ya-accent);
+
+  background: var(--ya-gradient-brand);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+.label {
+  color: var(--ya-text-muted);
+
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+
+  line-height: 1.6;
+  letter-spacing: 0.09em;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.scrollContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 36px;
+}
+
+.scrollIndicator {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 11px;
+  padding: 8px 14px;
+
+  border-radius: 12px;
+
+  color: var(--ya-text-muted);
+
+  transition: color 250ms ease;
+}
+
+a.scrollIndicator:hover {
+  color: var(--ya-accent);
+}
+
+.mouse {
+  position: relative;
+
+  display: block;
+
+  width: 22px;
+  height: 35px;
+
+  border: 1px solid var(--ya-border-strong);
+  border-radius: 9999px;
+
+  transition: border-color 250ms ease;
+}
+
+a.scrollIndicator:hover .mouse {
+  border-color: var(--ya-accent);
+}
+
+.mouseWheel {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+
+  width: 3px;
+  height: 6px;
+
+  margin-left: -1.5px;
+
+  border-radius: 9999px;
+
+  background: var(--ya-accent);
+
+  animation:
+    yaScrollWheel 2.4s ease-in-out infinite;
+}
+
+.scrollLabel {
+  font-family: var(--font-mono);
+  font-size: 9px;
+
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+@keyframes yaScrollWheel {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  65% {
+    transform: translateY(11px);
+    opacity: 0.3;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .stats {
+    margin-top: 34px;
+    padding-top: 24px;
+  }
+
+  .value {
+    font-size: clamp(23px, 3.5vw, 34px);
+  }
+
+  .label {
+    font-size: 9px;
+  }
+
+  .scrollContainer {
+    margin-top: 28px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .stats {
+    margin: 24px auto 26px;
+    padding-top: 20px;
+
+    gap: 0;
+  }
+
+  .stat {
+    gap: 7px;
+    padding: 5px 6px;
+  }
+
+  .value {
+    font-size: clamp(16px, 4.8vw, 24px);
+    letter-spacing: -0.04em;
+  }
+
+  .label {
+    font-size: 8px;
+    letter-spacing: 0.035em;
+  }
+
+  .scrollContainer {
+    margin-top: 20px;
+  }
+
+  .scrollLabel {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .mouseWheel {
+    animation: none;
+  }
+
+  .scrollIndicator,
+  .mouse {
+    transition: none;
+  }
+}
+

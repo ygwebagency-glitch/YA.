@@ -1,0 +1,105 @@
+.state {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 24px;
+  background: #0b1012;
+  color: #f4efe8;
+}
+
+.panel {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 460px;
+  padding: 36px 24px;
+  border: 1px solid #223034;
+  border-radius: 24px;
+  background: #141d20;
+  text-align: center;
+}
+
+.logo {
+  color: #e9d8b4;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -.08em;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: -.03em;
+}
+
+.panel p {
+  color: #93a3a5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.progress {
+  overflow: hidden;
+  width: min(100%, 240px);
+  height: 3px;
+  border-radius: 4px;
+  background: #35484d;
+}
+
+.progress::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #e8845c,
+    #e9d8b4
+  );
+  animation: progressMove 1.4s ease-in-out infinite;
+}
+
+@keyframes progressMove {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(390%);
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.actions button,
+.actions a {
+  padding: 12px 18px;
+  border: 1px solid #35484d;
+  border-radius: 9px;
+  background: #1a2528;
+  color: #f4efe8;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.actions button {
+  border-color: #e8845c;
+  color: #e8845c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress::after {
+    animation: none;
+    width: 100%;
+    opacity: .6;
+  }
+}

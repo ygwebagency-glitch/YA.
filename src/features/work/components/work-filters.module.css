@@ -1,0 +1,149 @@
+﻿.filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 32px;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 17px;
+  border: 1px solid #35484D;
+  border-radius: 999px;
+  background: #141D20;
+  color: #93A3A5;
+  font-family: var(--font-body, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 280ms ease,
+    border-color 280ms ease,
+    color 280ms ease,
+    transform 280ms ease;
+}
+
+.activeDot {
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  transition: opacity 280ms ease;
+}
+
+.filterCount {
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  opacity: 0.65;
+}
+
+.filterButton[data-active="true"] {
+  border-color: #E8845C;
+  background: #E8845C;
+  color: #1A0C06;
+}
+
+.filterButton[data-active="true"] .activeDot {
+  opacity: 1;
+}
+
+.filterButton[data-active="true"] .filterCount {
+  opacity: 0.8;
+}
+
+.filterButton:active {
+  transform: scale(0.97);
+}
+
+.filterButton:focus-visible {
+  outline: 2px solid #E8845C;
+  outline-offset: 4px;
+}
+
+.results {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  color: #93A3A5;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.resultsNumber {
+  color: #E8845C;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .filterButton[data-active="false"]:hover {
+    color: #F4EFE8;
+    border-color: #E8845C;
+    background: #1A2528;
+  }
+}
+
+@media (max-width: 1023px) {
+  .filters {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .filters {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .filterGroup {
+    gap: 8px;
+    width: 100%;
+  }
+
+  .filterButton {
+    min-height: 44px;
+    padding-inline: 13px;
+    font-size: 11px;
+  }
+
+  .filterCount {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterButton,
+  .activeDot {
+    transition: none;
+  }
+
+  .filterButton:active {
+    transform: none;
+  }
+}

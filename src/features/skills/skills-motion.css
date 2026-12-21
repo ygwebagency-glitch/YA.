@@ -1,0 +1,58 @@
+﻿[data-skills-section] {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  scroll-margin-top: 100px;
+}
+
+[data-skills-section]
+[data-skills-heading-line],
+
+[data-skills-section]
+[data-skills-reveal],
+
+[data-skills-section]
+[data-skills-marquee-row] {
+  transform-origin: center top;
+}
+
+[data-skills-section]
+[data-skills-results] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-skills-section]
+[data-skills-marquee] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  [data-skills-section] {
+    scroll-margin-top: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-skills-section]
+  [data-skills-heading-line],
+
+  [data-skills-section]
+  [data-skills-reveal],
+
+  [data-skills-section]
+  [data-skills-filter-button],
+
+  [data-skills-section]
+  [data-skills-marquee-row],
+
+  [data-skills-section]
+  [data-skills-results] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

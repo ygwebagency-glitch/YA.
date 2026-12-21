@@ -1,0 +1,316 @@
+﻿.navigation {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progressLabel {
+  color: #E8845C;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .11em;
+}
+
+.progressCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #93A3A5;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.currentNumber {
+  color: #E8845C;
+}
+
+.progressSlash {
+  color: #93A3A5;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #223034;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #E8845C,
+    #E9D8B4
+  );
+  transition: width 450ms
+    cubic-bezier(.22,1,.36,1);
+}
+
+.introduction {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.heading {
+  margin: 0;
+  color: #F4EFE8;
+  font-family: var(--font-heading);
+  font-size: clamp(26px,3vw,42px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.heading span {
+  color: #E8845C;
+}
+
+.description {
+  max-width: 340px;
+  margin: 0;
+  color: #93A3A5;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.navigationList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.listItem {
+  min-width: 0;
+}
+
+.navigationItem {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    25px minmax(0,1fr) 38px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 82px;
+  padding: 18px 0;
+  border: 0;
+  border-bottom: 1px solid #223034;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navigationItem::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #E8845C,
+    rgba(232,132,92,.15)
+  );
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 450ms
+    cubic-bezier(.22,1,.36,1);
+}
+
+.itemNumber {
+  color: #93A3A5;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  transition: color 250ms ease;
+}
+
+.itemContent {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+}
+
+.itemTitle {
+  color: #93A3A5;
+  font-family: var(--font-heading);
+  font-size: clamp(15px,1.3vw,19px);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  transition: color 250ms ease;
+}
+
+.itemCategory {
+  color: #93A3A5;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.itemArrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #35484D;
+  border-radius: 50%;
+  background: #141D20;
+  color: #93A3A5;
+  transition:
+    color 300ms ease,
+    border-color 300ms ease,
+    background-color 300ms ease,
+    transform 300ms ease;
+}
+
+.navigationItem[data-active="true"] .itemNumber {
+  color: #E8845C;
+}
+
+.navigationItem[data-active="true"] .itemTitle {
+  color: #F4EFE8;
+}
+
+.navigationItem[data-active="true"] .itemArrow {
+  color: #1A0C06;
+  background: #E8845C;
+  border-color: #E8845C;
+}
+
+.navigationItem[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.navigationItem:focus-visible {
+  outline: 2px solid #E8845C;
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+.scrollHint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #93A3A5;
+  font-size: 11px;
+}
+
+.scrollIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #223034;
+  border-radius: 50%;
+  color: #E8845C;
+}
+
+@media (hover:hover) {
+  .navigationItem:hover .itemTitle {
+    color: #F4EFE8;
+  }
+
+  .navigationItem:hover .itemNumber {
+    color: #E8845C;
+  }
+
+  .navigationItem:hover .itemArrow {
+    border-color: #E8845C;
+    transform: translate(2px,-2px);
+  }
+}
+
+@media (max-width:1023px),
+       (max-height:800px) {
+  .navigation {
+    position: relative;
+    top: auto;
+    gap: 22px;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}
+
+@media (max-width:1023px) {
+  .navigationItem {
+    gap: 9px;
+    grid-template-columns:
+      20px minmax(0,1fr) 34px;
+  }
+
+  .itemArrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width:767px) {
+  .navigation {
+    gap: 18px;
+  }
+
+  .introduction {
+    gap: 10px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .navigationItem {
+    min-height: 68px;
+    padding-block: 14px;
+    grid-template-columns:
+      24px minmax(0,1fr) 36px;
+    gap: 12px;
+  }
+
+  .itemTitle {
+    font-size: 16px;
+  }
+
+  .itemArrow {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .progressFill,
+  .navigationItem::after,
+  .itemNumber,
+  .itemTitle,
+  .itemArrow {
+    transition: none;
+  }
+
+  .navigationItem:hover .itemArrow {
+    transform: none;
+  }
+}

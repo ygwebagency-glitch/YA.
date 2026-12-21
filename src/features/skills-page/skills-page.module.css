@@ -1,0 +1,822 @@
+.micro {
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: .07em;
+}
+
+.overviewGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.practiceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.practicePanel { min-width: 0; padding: clamp(22px, 3vw, 34px); border: 1px solid #35484d; border-radius: 20px; background: radial-gradient(ellipse at 100% 0, rgba(232, 132, 92, .07), transparent 65%), #141d20; }
+.practicePanel[data-platform="ebay"] { background: radial-gradient(ellipse at 100% 0, rgba(233, 216, 180, .06), transparent 65%), #141d20; }
+.practicePanel h3 { margin: 13px 0 0; color: #f4efe8; font: 600 clamp(23px, 3vw, 34px)/1.15 var(--font-heading, sans-serif); letter-spacing: -.035em; }
+.practiceIntro { margin: 12px 0 0; color: #a8b5b6; font-size: 13px; line-height: 1.75; }
+.practicePanel ul { display: grid; gap: 10px; margin: 19px 0 0; padding: 16px 0 0; border-top: 1px solid #35484d; list-style: none; }
+.practicePanel li { display: flex; gap: 9px; color: #d0d8d7; font-size: 12px; line-height: 1.6; }
+.practicePanel li svg { flex: 0 0 auto; margin-top: 2px; color: #e8845c; }
+.practiceNote { margin: 16px 0 0; color: #93a3a5; font-size: 11px; line-height: 1.65; }
+.practicePanel > a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 7px; color: #e9d8b4; font-size: 12px; text-decoration: none; }
+.practicePanel > a svg { color: #e8845c; }
+.practicePanel > a:focus-visible { outline: 2px solid #e8845c; outline-offset: 4px; }
+
+.overviewCard {
+  min-width: 0;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid #35484d;
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0,
+      rgba(232, 132, 92, .06),
+      transparent 75%
+    ),
+    #141d20;
+  transition: border-color 300ms ease;
+}
+
+.overviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.iconFrame {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #805c49;
+  border-radius: 12px;
+  background: #1a2528;
+  color: #e8845c;
+}
+
+.overviewCard h3 {
+  margin: 20px 0 10px;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+
+.overviewCard p {
+  margin: 0;
+  color: #a8b5b6;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.explorer {
+  min-width: 0;
+}
+
+.toolbar {
+  display: grid;
+  gap: 16px;
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-inline: 16px;
+  border: 1px solid #35484d;
+  border-radius: 12px;
+  background: #141d20;
+  transition: border-color 250ms ease;
+}
+
+.searchField > svg {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.searchField input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 54px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #f4efe8;
+  font: inherit;
+  font-size: 14px;
+}
+
+.searchField input::placeholder {
+  color: #93a3a5;
+}
+
+.searchField input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.searchField:focus-within {
+  border-color: #e8845c;
+}
+
+.clearButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #93a3a5;
+  cursor: pointer;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #35484d;
+  border-radius: 999px;
+  background: #141d20;
+  color: #a8b5b6;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    border-color 250ms ease,
+    background 250ms ease,
+    color 250ms ease;
+}
+
+.filter span {
+  color: #93a3a5;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+}
+
+.filter[data-active="true"] {
+  border-color: #e8845c;
+  background: #30231f;
+  color: #e9d8b4;
+}
+
+.filter[data-active="true"] span {
+  color: #e8845c;
+}
+
+.resultsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block: 24px 18px;
+  padding-top: 18px;
+  border-top: 1px solid #223034;
+}
+
+.resultsHeader p,
+.resultsHeader > span {
+  margin: 0;
+  color: #93a3a5;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.resultsHeader strong {
+  color: #e8845c;
+}
+
+.technologyGrid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.technologyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 28px);
+  overflow: hidden;
+  border: 1px solid #35484d;
+  border-radius: 20px;
+  background: #141d20;
+  animation: technologyEnter 450ms
+    cubic-bezier(.22, 1, .36, 1) both;
+  transition: border-color 300ms ease;
+}
+
+.technologyCard::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background: radial-gradient(
+    ellipse at 15% 0,
+    rgba(232, 132, 92, .055),
+    transparent 75%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+@keyframes technologyEnter {
+  from {
+    opacity: .4;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.technologyCard[data-expanded="true"] {
+  border-color: #805c49;
+}
+
+.technologyTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.logoFrame {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border: 1px solid #35484d;
+  border-radius: 16px;
+  background: #0f1619;
+  transition: transform 400ms
+    cubic-bezier(.22, 1, .36, 1);
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.logoFrame > svg {
+  display: block;
+  width: 44px;
+  height: 44px;
+}
+
+.logoFallback {
+  color: var(--technology-color, #e8845c);
+  font-family: var(--font-heading, sans-serif);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.expandButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #35484d;
+  border-radius: 50%;
+  background: #1a2528;
+  color: #e8845c;
+  cursor: pointer;
+  transition:
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.categoryLabel {
+  margin: 22px 0 8px;
+  color: #e8845c;
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.technologyCard h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(25px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.technologyDescription {
+  flex-grow: 1;
+  margin: 12px 0 0;
+  color: #a8b5b6;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.detailsPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 450ms
+      cubic-bezier(.22, 1, .36, 1),
+    opacity 250ms ease,
+    visibility 0s 450ms;
+}
+
+.detailsPanel[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.detailsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detailsContent {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #35484d;
+  border-radius: 12px;
+  background: #0f1619;
+}
+
+.detailsContent h4 {
+  margin: 0 0 14px;
+  color: #e9d8b4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.detailsContent ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detailsContent li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #a8b5b6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.detailsContent li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: #e8845c;
+}
+
+.detailsButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding-top: 18px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid #35484d;
+  background: transparent;
+  color: #e9d8b4;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.detailsButton svg {
+  flex-shrink: 0;
+  color: #e8845c;
+}
+
+.emptyState {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: clamp(36px, 6vw, 72px) 20px;
+  border: 1px dashed #35484d;
+  border-radius: 18px;
+  background: #141d20;
+  text-align: center;
+}
+
+.emptyState svg {
+  color: #e8845c;
+}
+
+.emptyState h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 26px;
+}
+
+.emptyState p {
+  margin: 0;
+  color: #93a3a5;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.primaryButton {
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    135deg,
+    #e8845c,
+    #e9d8b4
+  );
+  color: #1a0c06;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.applications {
+  display: grid;
+  gap: 14px;
+}
+
+.applicationCard {
+  display: grid;
+  grid-template-columns:
+    80px
+    minmax(0, 1fr)
+    minmax(150px, 200px);
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(22px, 3vw, 36px);
+  border: 1px solid #35484d;
+  border-radius: 20px;
+  background: #141d20;
+  transition: border-color 300ms ease;
+}
+
+.applicationIcon {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 100px;
+  border: 1px solid #35484d;
+  border-radius: 14px;
+  background: #0f1619;
+  color: #e8845c;
+}
+
+.applicationContent {
+  min-width: 0;
+}
+
+.applicationContent h3 {
+  margin: 0;
+  color: #f4efe8;
+  font-family: var(--font-heading, sans-serif);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -.03em;
+}
+
+.applicationContent p {
+  margin: 12px 0 0;
+  color: #a8b5b6;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 7px 10px;
+  border: 1px solid #35484d;
+  border-radius: 7px;
+  background: #1a2528;
+  color: #d0d8d7;
+  font-size: 11px;
+}
+
+.applicationLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 44px;
+  color: #e9d8b4;
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.applicationLink svg {
+  flex-shrink: 0;
+  color: #e8845c;
+  transition: transform 300ms ease;
+}
+
+.filter:focus-visible,
+.clearButton:focus-visible,
+.expandButton:focus-visible,
+.detailsButton:focus-visible,
+.applicationLink:focus-visible,
+.primaryButton:focus-visible {
+  outline: 2px solid #e8845c;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .overviewCard:hover,
+  .technologyCard:hover,
+  .applicationCard:hover {
+    border-color: #805c49;
+  }
+
+  .technologyCard:hover .logoFrame {
+    transform: translateY(-3px);
+  }
+
+  .expandButton:hover {
+    border-color: #e8845c;
+    background: #30231f;
+  }
+
+  .filter:hover {
+    border-color: #805c49;
+  }
+
+  .applicationLink:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .overviewGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .technologyGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .applicationCard {
+    grid-template-columns:
+      72px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .applicationLink {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 767px) {
+  .practiceGrid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+  .practicePanel { padding: 21px; border-radius: 15px; }
+  .overviewGrid {
+    gap: 10px;
+  }
+
+  .overviewCard {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .overviewTop {
+    gap: 8px;
+  }
+
+  .iconFrame {
+    width: 42px;
+    height: 42px;
+  }
+
+  .overviewCard h3 {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+
+  .overviewCard p {
+    font-size: 12px;
+  }
+
+  .toolbar {
+    gap: 12px;
+  }
+
+  .searchField {
+    min-height: 50px;
+    padding-inline: 12px;
+  }
+
+  .searchField input {
+    min-height: 48px;
+    font-size: 13px;
+  }
+
+  .filters {
+    gap: 6px;
+  }
+
+  .filter {
+    gap: 6px;
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+
+  .resultsHeader {
+    margin-block: 18px 14px;
+    padding-top: 14px;
+  }
+
+  .technologyGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .technologyCard {
+    padding: 15px;
+    border-radius: 14px;
+  }
+
+  .technologyTop {
+    gap: 8px;
+  }
+
+  .logoFrame {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+
+  .logo {
+    width: 30px;
+    height: 30px;
+  }
+
+  .logoFrame > svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .logoFallback {
+    font-size: 17px;
+  }
+
+  .expandButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .categoryLabel {
+    margin-top: 16px;
+    font-size: 9px;
+  }
+
+  .technologyCard h3 {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+
+  .technologyDescription {
+    font-size: 12px;
+  }
+
+  .detailsContent {
+    padding: 10px;
+  }
+
+  .detailsContent li {
+    font-size: 11px;
+  }
+
+  .detailsButton {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .applicationCard {
+    grid-template-columns:
+      48px minmax(0, 1fr);
+    gap: 14px;
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .applicationIcon {
+    min-height: 64px;
+    border-radius: 10px;
+    gap: 6px;
+  }
+
+  .applicationIcon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .applicationContent h3 {
+    font-size: 21px;
+  }
+
+  .applicationContent p {
+    font-size: 13px;
+  }
+
+  .applicationLink {
+    grid-column: 1 / -1;
+    padding-top: 12px;
+    border-top: 1px solid #35484d;
+  }
+}
+
+@media (max-width: 389px) {
+  .technologyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .technologyCard {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technologyCard,
+  .overviewCard,
+  .logoFrame,
+  .expandButton,
+  .detailsPanel,
+  .filter,
+  .applicationCard,
+  .applicationLink svg {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .technologyCard:hover .logoFrame,
+  .applicationLink:hover svg {
+    transform: none;
+  }
+}
