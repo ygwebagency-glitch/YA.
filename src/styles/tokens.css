@@ -43,6 +43,14 @@
   --ya-container-wide: 1320px;
   --ya-container-padding: 32px;
 
+  --ya-hero-container: 1440px;
+  --ya-hero-content: 1100px;
+  --ya-hero-top: 165px;
+  --ya-hero-heading: 96px;
+  --ya-hero-description: 17px;
+  --ya-hero-availability: 34px;
+  --ya-hero-button: 52px;
+
   /* Section spacing */
   --ya-section-spacing: 112px;
 
@@ -89,6 +97,23 @@
   --ya-z-transition: 900;
   --ya-z-preloader: 1000;
   --ya-z-cursor: 1100;
+}
+
+@media (width: 1920px) {
+  :root {
+    --ya-container: 1080px;
+    --ya-container-wide: 1188px;
+    --ya-container-padding: 28.8px;
+    --ya-section-spacing: 100.8px;
+
+    --ya-hero-container: 1296px;
+    --ya-hero-content: 990px;
+    --ya-hero-top: 148.5px;
+    --ya-hero-heading: 86.4px;
+    --ya-hero-description: 15.3px;
+    --ya-hero-availability: 30.6px;
+    --ya-hero-button: 46.8px;
+  }
 }
 
 @media (max-width: 1023px) {

@@ -153,3 +153,25 @@
 @media (max-width: 374px) {
   .container { width: calc(100% - 32px); }
 }
+
+@media (width: 1920px) {
+  .expertise {
+    padding-block: 75.6px;
+  }
+
+  .container {
+    width: min(100% - 57.6px, 1152px);
+  }
+
+  .platforms h2 {
+    font-size: 37.8px;
+  }
+
+  .platformMark {
+    font-size: 18px;
+  }
+
+  .ebayMark {
+    font-size: 25.2px;
+  }
+}

@@ -11,9 +11,12 @@
 
 .container {
   width: 100%;
-  max-width: 1264px;
+  max-width: calc(
+    var(--ya-container) +
+    var(--ya-container-padding) * 2
+  );
   margin-inline: auto;
-  padding-inline: 32px;
+  padding-inline: var(--ya-container-padding);
   box-sizing: border-box;
 }
 
@@ -297,6 +300,37 @@
 
   .bottom p {
     font-size: 10px;
+  }
+}
+
+@media (width: 1920px) {
+  .footer {
+    padding-top: 32.4px;
+  }
+
+  .logo {
+    font-size: 32.4px;
+  }
+
+  .description {
+    font-size: 11.7px;
+  }
+
+  .backToTop {
+    width: 45px;
+    height: 45px;
+  }
+
+  .wordmarkStage {
+    height: 225px;
+  }
+
+  .wordmark {
+    font-size: 306px;
+  }
+
+  .bottom p {
+    font-size: 9.9px;
   }
 }
 

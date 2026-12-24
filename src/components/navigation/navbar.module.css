@@ -508,6 +508,40 @@
   }
 }
 
+@media (width: 1920px) {
+  .header {
+    top: calc(var(--navbar-top, 24px) * 0.9);
+    padding-inline: 28.8px;
+  }
+
+  .navbar {
+    max-width: 1062px;
+    height: calc(var(--navbar-height, 68px) * 0.9);
+    gap: 28.8px;
+    padding-inline: 23.4px 10.8px;
+  }
+
+  .logoText {
+    font-size: 30.6px;
+  }
+
+  .navigationList {
+    padding: 3.6px;
+  }
+
+  .navigationLink {
+    min-height: 30.6px;
+    padding: 7.2px 11.7px;
+    font-size: 10.8px;
+  }
+
+  .cta {
+    min-height: 37.8px;
+    padding: 9.9px 18.9px;
+    font-size: 10.8px;
+  }
+}
+
 /* =========================================
    FALLBACK / REDUCED MOTION
    ========================================= */

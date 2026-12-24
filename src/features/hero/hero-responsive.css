@@ -51,11 +51,11 @@
 
 @media (min-width: 1920px) {
   [data-hero-content-wrapper] {
-    max-width: 1440px;
+    max-width: var(--ya-hero-container, 1440px);
   }
 
   [data-hero-section] #hero-heading {
-    font-size: 96px;
+    font-size: var(--ya-hero-heading, 96px);
     line-height: 1.06;
   }
 

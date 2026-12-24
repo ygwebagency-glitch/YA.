@@ -73,3 +73,17 @@
     border-radius: 14px;
   }
 }
+
+@media (width: 1920px) {
+  .skills {
+    padding-block: 126px;
+  }
+
+  .container {
+    max-width: calc(
+      var(--ya-container) +
+      var(--ya-container-padding) * 2
+    );
+    padding-inline: var(--ya-container-padding);
+  }
+}

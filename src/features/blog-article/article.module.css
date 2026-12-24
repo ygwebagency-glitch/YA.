@@ -1,7 +1,7 @@
 .article {
   width: min(100%, 1264px);
   margin-inline: auto;
-  padding-inline: 32px;
+  padding-inline: var(--ya-container-padding);
 }
 
 .header {
@@ -644,6 +644,27 @@
 
   .loading {
     padding: 32px 20px;
+  }
+}
+
+@media (width: 1920px) {
+  .article {
+    width: min(100%, 1137.6px);
+  }
+
+  .header {
+    padding:
+      140.4px
+      0
+      37.8px;
+  }
+
+  .headerContent h1 {
+    font-size: 73.8px;
+  }
+
+  .excerpt {
+    font-size: 18px;
   }
 }
 

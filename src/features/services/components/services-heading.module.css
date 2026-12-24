@@ -198,6 +198,12 @@
   }
 }
 
+@media (width: 1920px) {
+  .heading {
+    font-size: 77.4px;
+  }
+}
+
 @media (prefers-reduced-motion:reduce) {
   .action,
   .actionIcon {

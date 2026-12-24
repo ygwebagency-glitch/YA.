@@ -6,6 +6,12 @@
 
 .aboutHeroTitle.aboutHeroTitle { max-width: 100%; font-size: clamp(44px, 5vw, 72px); line-height: 1.04; letter-spacing: -.045em; white-space: pre-line; word-break: normal; overflow-wrap: normal; hyphens: none; text-wrap: balance; }
 
+@media (width: 1920px) {
+  .aboutHeroTitle.aboutHeroTitle {
+    font-size: 64.8px;
+  }
+}
+
 @media (max-width: 767px) {
   .aboutHeroTitle.aboutHeroTitle { font-size: clamp(32px, 9vw, 52px); line-height: 1.06; }
 }

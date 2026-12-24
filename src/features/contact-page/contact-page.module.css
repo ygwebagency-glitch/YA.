@@ -164,6 +164,30 @@
   }
 }
 
+@media (width: 1920px) {
+  .contactHero.contactHero {
+    min-height: 684px;
+    padding-top: 151.2px;
+    padding-bottom: 93.6px;
+  }
+
+  .contactHeroTitle.contactHeroTitle {
+    font-size: 82.8px;
+  }
+
+  .contactHeroAccent.contactHeroAccent {
+    font-size: 54px;
+  }
+
+  .contactHeroDescription.contactHeroDescription {
+    font-size: 18px;
+  }
+
+  .contactHeroActions.contactHeroActions > a {
+    min-height: 48.6px;
+  }
+}
+
 .contactLayout {
   display: grid;
   grid-template-columns:

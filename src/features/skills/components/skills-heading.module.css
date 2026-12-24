@@ -196,3 +196,9 @@
     transition: none;
   }
 }
+
+@media (width: 1920px) {
+  .heading {
+    font-size: 77.4px;
+  }
+}
